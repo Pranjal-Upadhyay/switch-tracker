@@ -150,6 +150,7 @@
   .empty{color:var(--muted);padding:12px 0;font-size:14.5px;max-width:62ch}
 
   .bars{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:11px 14px;align-items:center;margin-top:16px;font-size:14.5px} .bars span:nth-child(3n){color:var(--muted);text-align:right}
+  .huntbar{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:18px;padding-block:14px} .huntbar p{margin:0}
   .res-grid{columns:2;column-gap:18px} .res{break-inside:avoid;margin-bottom:18px}
   .res ul{margin:10px 0 0;padding:0} .res li{list-style:none;padding:10px 0;border-top:1px solid var(--line);display:flex;gap:11px} .res li:first-child{border-top:0}
   .res .k{flex:none;margin-top:1px;color:var(--muted)} .res .k.yt{color:var(--yt)} .res a{font-weight:600} .res .why{display:block;color:var(--muted);font-size:14px;margin-top:2px}
@@ -210,6 +211,7 @@ const I=(n,extra="")=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${e
   The 4th arg true marks the top pick. */
 const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
 const Y=(l,q,top)=>["yt",l,yt(q),top], D=(l,u,top)=>["doc",l,u,top], C=(l,u,top)=>["course",l,u,top], X=(l,u,top)=>["prac",l,u,top];
+const V=(l,id,top)=>["yt",l,"https://www.youtube.com/watch?v="+id,top];
 const BD=(l,q)=>D("Baeldung: "+l,"https://www.google.com/search?q="+encodeURIComponent("site:baeldung.com "+q));
 
 /* ---------- plan ---------- */
@@ -259,8 +261,8 @@ const WEEKS = [
    "Singleton vs prototype scope. Is a singleton bean thread-safe?","Walk an HTTP request through Spring MVC","How do you return a 404 with a custom error body?"]},
  {t:"SQL, PostgreSQL & JPA: the big differentiator", gate:"A test proves concurrent transfers can’t make a balance negative, and you found and fixed one N+1 with EXPLAIN ANALYZE as evidence.",
   tasks:[
-   ["SQL","Joins, GROUP BY/HAVING, CTEs, window functions (ROW_NUMBER, RANK, LAG); solve 15 from LeetCode SQL 50",[X("LeetCode SQL 50","https://leetcode.com/studyplan/top-sql-50/",true),Y("techTFQ: window functions","techTFQ SQL window functions")]],
-   ["SQL","Indexes: B-tree, composite index & leftmost prefix, covering index, when indexes hurt writes",[D("Use The Index, Luke (free book)","https://use-the-index-luke.com/",true),Y("Hussein Nasser: indexing","Hussein Nasser database indexing")]],
+   ["SQL","Joins, GROUP BY/HAVING, CTEs, window functions (ROW_NUMBER, RANK, LAG); solve 15 from LeetCode SQL 50",[X("LeetCode SQL 50","https://leetcode.com/studyplan/top-sql-50/",true),V("Sumit Mittal: ROW_NUMBER","95YWgx6PR58"),V("Sumit Mittal: RANK vs DENSE_RANK","HeqmOAryf84"),V("Sumit Mittal: CTEs","zg9GNdX-Q9g"),V("Sumit Mittal: Nth highest salary","bnMvWZ1PZKA")]],
+   ["SQL","Indexes: B-tree, composite index & leftmost prefix, covering index, when indexes hurt writes",[D("Use The Index, Luke (free book)","https://use-the-index-luke.com/",true),Y("Hussein Nasser: indexing","Hussein Nasser database indexing"),V("Sumit Mittal: SQL internals and indexes","gZu2ZldwrK4")]],
    ["SQL","EXPLAIN ANALYZE: Seq Scan vs Index Scan vs Bitmap; read one real plan",[D("Postgres docs: Using EXPLAIN","https://www.postgresql.org/docs/current/using-explain.html",true)]],
    ["SQL","Transactions: ACID, isolation levels, dirty / non-repeatable / phantom reads, deadlocks",[Y("Hussein Nasser: isolation levels","Hussein Nasser transaction isolation levels",true),D("Postgres docs: isolation","https://www.postgresql.org/docs/current/transaction-iso.html")]],
    ["SQL","Locking: optimistic (@Version) vs pessimistic (SELECT … FOR UPDATE); apply to transfers",[D("Vlad Mihalcea (JPA & locking)","https://vladmihalcea.com/",true),BD("JPA locking","jpa optimistic pessimistic locking")]],
@@ -341,7 +343,7 @@ const WEEKS = [
  {t:"System design (HLD) fundamentals", gate:"Whiteboard 5 systems in 45 min each, with numbers, a diagram and trade-offs said out loud.",
   tasks:[
    ["HLD","Framework: requirements → estimates → API → data model → diagram → deep dive → bottlenecks",[D("Hello Interview: system design","https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction",true),D("System Design Primer","https://github.com/donnemartin/system-design-primer")]],
-   ["HLD","Building blocks: L4/L7 load balancers, API gateway, CDN, caches, replication, sharding, CAP & consistency",[Y("ByteByteGo: system design","ByteByteGo system design fundamentals",true),Y("Gaurav Sen: system design","Gaurav Sen system design")]],
+   ["HLD","Building blocks: L4/L7 load balancers, API gateway, CDN, caches, replication, sharding, CAP & consistency",[Y("ByteByteGo: system design","ByteByteGo system design fundamentals",true),Y("Gaurav Sen: system design","Gaurav Sen system design"),D("Meta: a proxy in front of a database","https://engineering.fb.com/2026/09/03/core-infra/zgateway-proxy-zippydb-meta/")]],
    ["HLD","Queues & streams, async processing, rate limiting, idempotency, retries, consistent hashing",[Y("Gaurav Sen: consistent hashing","Gaurav Sen consistent hashing",true),Y("Arpit Bhayani: system design","Arpit Bhayani system design")]],
    ["HLD","Case: URL shortener",[Y("Design a URL shortener","Hello Interview design url shortener bitly",true)]],
    ["HLD","Case: notification / document-generation pipeline",[Y("Design a notification system","ByteByteGo design notification system",true)]],
@@ -355,24 +357,24 @@ const WEEKS = [
   tasks:[
    ["AI","AI-assisted drill #1 (60 min): build a small feature with an AI assistant while narrating, then explain every line of the diff",[]],
    ["AI","AI-assisted drill #2: same, but catch and fix at least one wrong AI suggestion",[]],
-   ["AI","Code-review drill: review a ~200-line PR (your old code or open source) for bugs, security and missing tests",[D("Google: code review guide","https://google.github.io/eng-practices/review/",true)]],
+   ["AI","Code-review drill: review a ~200-line PR (your old code or open source) for bugs, security and missing tests",[D("Google: code review guide","https://google.github.io/eng-practices/review/",true),D("How a SQL injection exposed McKinsey’s AI platform","https://codewall.ai/research/how-we-hacked-mckinseys-ai-platform")]],
    ["AI","Debugging drill: break the wallet 3 ways (bad config, N+1, race) and fix each from logs and stack traces only",[]],
    ["AI","LLM engineering basics: tool calling, structured output, RAG (embeddings, chunking, vector DB), evals, prompt injection, cost & latency",[C("Anthropic courses (free)","https://github.com/anthropics/courses",true),C("DeepLearning.AI short courses","https://www.deeplearning.ai/courses/"),Y("Karpathy: Intro to LLMs","Andrej Karpathy intro to large language models")]],
    ["Career","6 STAR stories: hardest bug, taking ownership, a cross-team problem, learning fast, a mistake, a disagreement",[D("Tech Interview Handbook: Behavioral","https://www.techinterviewhandbook.org/behavioral-interview/",true)]],
    ["Career","Prepare a short, positive answer to “Why this role?”",[]],
    ["Career","Resume v3: A = Java backend (Wallet API), B = full-stack/AI (NomadAI, LinkMind)",[]],
-   ["Mock","Project deep-dive mock (45 min) with a friend, or recorded",[]]],
+   ["Mock","Project deep-dive mock (45 min) with a friend, or recorded",[D("What backend interviews look like after AI","https://x.com/mehulmpt/status/2092966591495573717",true),D("When the interviewer says your project is simple","https://x.com/packbropagated/status/2089643402342301712")]]],
   drills:["How do you verify AI-generated code before merging it?","Walk me through your project. What breaks at 10× traffic?",
    "What would you change if you rebuilt NomadAI?","How do you tell whether an LLM feature is working?","Tell me about a time you disagreed with a teammate"]},
  {t:"Mocks & launch the pipeline", gate:"Finish 4 mocks (DSA, LLD, HLD, behavioral), send 25+ referral requests and start the applications log.",
   tasks:[
-   ["Mock","DSA mock: 2 unseen mediums in 45 min, in Java, explaining before coding",[X("LeetCode mock assessments","https://leetcode.com/assessment/",true)]],
+   ["Mock","DSA mock: 2 unseen mediums in 45 min, in Java, explaining before coding",[X("LeetCode mock assessments","https://leetcode.com/assessment/",true),X("Grindmap: questions by company","https://grindmap.xevrion.dev/")]],
    ["Mock","LLD machine-coding mock, 90 min",[]],
-   ["Mock","HLD mock, 45 min",[]],
+   ["Mock","HLD mock, 45 min",[X("SystemDesign.io questions","https://systemdesign.io/",true)]],
    ["Mock","Behavioral mock + “why this role”",[]],
    ["Career","LinkedIn headline, About and Featured (Wallet API, NomadAI demo); refresh Naukri & Instahyre",[]],
-   ["Career","Target list: 30 companies in 3 tiers (reach / match / safe)",[]],
-   ["Career","Send 25+ personalised referral requests",[]],
+   ["Career","Target list: 30 companies in 3 tiers (reach / match / safe)",[X("Bangalore Startup Map","https://www.bangalorestartupmap.com/",true),X("Bengaluru jobs by domain","https://docs.google.com/spreadsheets/d/182mCYN2zibLJToZ3fDRYc-Ki0dFesZ0jD0EBHlsFzpk/htmlview"),X("WhereWeWork","https://wherewework.co.in/")]],
+   ["Career","Send 25+ personalised referral requests",[D("Psycho Level Job Hunting","https://opensox.ai/blog/psycho-level-job-hunting",true),D("A cold email that got 50 interviews","https://x.com/captaininsightx/status/2127971201591222314")]],
    ["Career","Get your paperwork ready: documents, dates and references",[]],
    ["Career","After week 12, keep going: 8 DSA/week, 1 mock/week, 1 LLD + 1 HLD/week until you have an offer",[]]],
   drills:["60-second “tell me about yourself”","Logistics questions: expectations and timelines","Three good questions to ask the interviewer"]}
@@ -406,7 +408,10 @@ const LIBRARY=[
    ["yt","NeetCode on YouTube",yt("NeetCode"),"Short walkthroughs of single problems. Watch only after 20 minutes of your own attempt."],
    ["prac","Striver’s A2Z sheet (takeUforward)","https://takeuforward.org/","Deeper, India-focused sheet. Use it for extra problems on a weak pattern, not a second full sheet."],
    ["yt","take U forward (Striver)",yt("take U forward striver graph series"),"His graph and DP series are long-form deep dives, worth it if those patterns stay weak."],
-   ["doc","VisuAlgo","https://visualgo.net/","Animated data structures. Useful for heaps, union-find and segment trees."]]],
+   ["doc","VisuAlgo","https://visualgo.net/","Animated data structures. Useful for heaps, union-find and segment trees."],
+   ["prac","Grindmap: questions by company","https://grindmap.xevrion.dev/","LeetCode questions asked at 470 companies, ranked by how often. Use it once you have an interview date."],
+   ["yt","Abdul Bari","https://www.youtube.com/@abdul_bari","Slow, clear explanations of algorithms. Good when a pattern still feels like magic."],
+   ["doc","How I mastered DSA (AlgoMaster)","https://blog.algomaster.io/p/how-i-mastered-data-structures-and-algorithms","A short read on practising well, by someone who cleared Amazon, Google and Microsoft interviews."]]],
  ["Java (coming from C++)","Learn the language, then the JDK internals interviewers ask about.",[
    ["yt","Coding with John",yt("Coding with John java"),"Short, precise videos on single Java concepts: == vs equals, generics, exceptions. The fastest way to fill specific gaps.",1,"free"],
    ["yt","Kunal Kushwaha: Java + DSA bootcamp",yt("Kunal Kushwaha java dsa bootcamp"),"Long, thorough and Indian-context. Pick individual episodes (collections, OOP) rather than the whole series."],
@@ -426,7 +431,8 @@ const LIBRARY=[
    ["doc","Use The Index, Luke","https://use-the-index-luke.com/","Free book on how indexes really work. Read the chapters on the WHERE clause and on sorting & pagination."],
    ["yt","Hussein Nasser",yt("Hussein Nasser database"),"Backend and database internals: isolation, indexing, connection pooling."],
    ["doc","Vlad Mihalcea","https://vladmihalcea.com/","The reference on JPA/Hibernate performance and locking."],
-   ["doc","Designing Data-Intensive Applications","https://dataintensive.net/","Read chapters 3, 5, 7 and 11 across the 12 weeks. It pays off in every system-design round.",0,"paid"]]],
+   ["doc","Designing Data-Intensive Applications","https://dataintensive.net/","Read chapters 3, 5, 7 and 11 across the 12 weeks. It pays off in every system-design round.",0,"paid"],
+   ["yt","Sumit Mittal: SQL from zero","https://www.youtube.com/watch?v=iOW5EWZSQPU","A 21-video path from basics to joins, window functions and LeetCode SQL. This is session 1."]]],
  ["Kafka & event-driven","Tie every concept back to a real pipeline.",[
    ["course","Confluent: Apache Kafka 101","https://developer.confluent.io/courses/apache-kafka/","Free, ~90 minutes, by Tim Berglund. Start here if partitions and offsets are still fuzzy.",1,"free"],
    ["course","Confluent: Spring for Apache Kafka","https://developer.confluent.io/courses/spring/apache-kafka-intro/","Hands-on Kafka from Spring Boot, close to how teams use it at work."],
@@ -435,13 +441,17 @@ const LIBRARY=[
    ["yt","TechWorld with Nana",yt("TechWorld with Nana"),"Docker and Kubernetes crash courses with clear diagrams.",1,"free"],
    ["doc","Docker: Get started","https://docs.docker.com/get-started/","Official, short, hands-on."],
    ["doc","Redis docs","https://redis.io/docs/latest/","Data types and patterns; skim, then use what the wallet needs."],
-   ["prac","Learn Git Branching","https://learngitbranching.js.org/","Interactive. Rebase and cherry-pick finally click."]]],
+   ["prac","Learn Git Branching","https://learngitbranching.js.org/","Interactive. Rebase and cherry-pick finally click."],
+   ["course","Learn to Cloud","https://learntocloud.guide/","A free cloud engineering curriculum: Linux, networking, cloud, DevOps."],
+   ["doc","Free for Developers","https://free-for.dev/","Hosting, databases and monitoring with free tiers. Check here before you deploy the wallet."]]],
  ["JavaScript, TypeScript, React, Next.js","You built with these. Now own them.",[
    ["yt","Akshay Saini: Namaste JavaScript",yt("Akshay Saini Namaste JavaScript"),"A series on JS internals: hoisting, closures, event loop.",1,"free"],
    ["doc","javascript.info","https://javascript.info/","A thorough written JS reference."],
    ["doc","react.dev","https://react.dev/learn","The official docs are excellent. Read “Escape hatches” on effects."],
    ["course","Next.js Learn","https://nextjs.org/learn","Official App Router course. Do it against NomadAI’s code."],
-   ["doc","TypeScript Handbook","https://www.typescriptlang.org/docs/handbook/intro.html","Generics and narrowing chapters."]]],
+   ["doc","TypeScript Handbook","https://www.typescriptlang.org/docs/handbook/intro.html","Generics and narrowing chapters."],
+   ["doc","Learn UI","https://learn-ui.com/","An interactive guide to why good interfaces feel right."],
+   ["doc","The Component Gallery","https://component.gallery/","How real design systems build each component."]]],
  ["Low-level design","Machine-coding rounds reward clean, runnable Java.",[
    ["yt","Concept && Coding: LLD",yt("Concept && Coding low level design"),"LLD series with Java solutions for the classic problems.",1,"free"],
    ["doc","Refactoring.Guru","https://refactoring.guru/design-patterns","Clearest design-pattern explanations, with Java examples."],
@@ -451,16 +461,75 @@ const LIBRARY=[
    ["doc","Hello Interview","https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction","Free written guides plus worked problems.",1,"free"],
    ["yt","ByteByteGo",yt("ByteByteGo"),"Short animated explainers of each building block."],
    ["yt","Gaurav Sen",yt("Gaurav Sen system design"),"Classic India-favourite system design videos."],
-   ["doc","System Design Primer","https://github.com/donnemartin/system-design-primer","Free reference covering every building block."]]],
+   ["doc","System Design Primer","https://github.com/donnemartin/system-design-primer","Free reference covering every building block."],
+   ["prac","SystemDesign.io","https://systemdesign.io/","Interview questions with worked solutions. Try each one yourself first."],
+   ["doc","15 engineering blogs worth reading","https://x.com/technmak/status/2091977224660656189","A list on X of company blogs that teach real system design."],
+   ["doc","Martin Kleppmann","https://martin.kleppmann.com/","Talks and articles by the author of Designing Data-Intensive Applications."]]],
+ ["Computer science basics","OS, networks and tools: the questions that catch self-taught developers out.",[
+   ["yt","Operating systems in one video (CodeHelp)","https://www.youtube.com/watch?v=3obEP8eLsCw","Made for placement interviews, with notes.",1,"free"],
+   ["prac","Protocol Explorer","https://protocol-explorer-alpha.vercel.app/","Watch DNS, TCP, TLS and HTTP packet by packet."],
+   ["doc","StudyAtlas","https://study.devatlas.site/","Backend notes: OS, networks, databases, Node, Docker, AWS."],
+   ["course","The Missing Semester (MIT)","https://missing.csail.mit.edu/","Shell, Git, debugging. The tools nobody teaches you."],
+   ["doc","Internals for Interns","https://internals-for-interns.com/","How real software works inside, in plain language."],
+   ["doc","Teach Yourself Computer Science","https://teachyourselfcs.com/","The best book or course per subject. For after the 12 weeks."]]],
  ["AI-era skills","Use AI fluently and stay the one who understands the code.",[
    ["course","Anthropic courses","https://github.com/anthropics/courses","Free notebooks: prompting, tool use, real-world API patterns.",1,"free"],
    ["course","DeepLearning.AI short courses","https://www.deeplearning.ai/courses/","1–2 hour courses on RAG, agents and evals."],
    ["yt","Andrej Karpathy: Intro to LLMs",yt("Andrej Karpathy intro to large language models"),"One hour that makes LLM behaviour make sense."],
-   ["doc","Google: code review practices","https://google.github.io/eng-practices/review/","How to review code. Directly useful for review and AI-assisted rounds."]]],
+   ["doc","Google: code review practices","https://google.github.io/eng-practices/review/","How to review code. Directly useful for review and AI-assisted rounds."],
+   ["yt","Andrej Karpathy: Deep dive into LLMs","https://www.youtube.com/watch?v=7xTGNNLPyMI","The longer version: how models like ChatGPT are trained and why they fail."],
+   ["course","AI Engineering from Scratch","https://aiengineeringfromscratch.com/","A free, very large course. Pick the agent, RAG and evals lessons."],
+   ["course","Microsoft: AI agents for beginners","https://github.com/microsoft/ai-agents-for-beginners","18 short lessons with code."],
+   ["course","AI Dev Tools Zoomcamp","https://github.com/DataTalksClub/ai-dev-tools-zoomcamp","Building and testing software with AI tools without losing engineering discipline."],
+   ["course","Claude Code courses (Anthropic)","https://anthropic.skilljar.com/","Official free courses on working with coding agents."],
+   ["doc","Just Talk To It (Peter Steinberger)","https://steipete.me/posts/just-talk-to-it","A practical, no-hype account of coding with agents."],
+   ["doc","roadmap.sh: AI Engineer","https://roadmap.sh/ai-engineer","A checklist to see what you haven’t covered."]]],
  ["Interviews & career","Stories, resume and the hiring process.",[
    ["doc","Tech Interview Handbook","https://www.techinterviewhandbook.org/","Free: resume, behavioral, negotiation.",1,"free"],
    ["doc","LeetCode Discuss: interview experiences","https://leetcode.com/discuss/interview-experience/","Read recent posts for each target company the week before you apply."],
    ["doc","Glassdoor / AmbitionBox","https://www.ambitionbox.com/","Round structure and salary bands for Indian companies."]]]
+];
+
+/* ---------- job hunt: in the order you use it ---------- */
+const HUNT=[
+ ["1. Find openings","Look here twice a week.",[
+   ["find","Bengaluru jobs by domain (Iris)","https://docs.google.com/spreadsheets/d/182mCYN2zibLJToZ3fDRYc-Ki0dFesZ0jD0EBHlsFzpk/htmlview","3,232 roles, 1,027 of them software, sorted from least experience needed. Updated 15 Dec 2026.",1],
+   ["find","Search company job boards on Google","https://www.google.com/search?q="+encodeURIComponent('(site:jobs.ashbyhq.com OR site:boards.greenhouse.io OR site:jobs.lever.co) ("backend" OR "software engineer") (India OR Bengaluru) java'),"Finds roles that never reach LinkedIn. Change the role or city in the search."],
+   ["find","NextLeap: engineering jobs","https://nextleap.app/jobs/engineering","Engineering roles at Indian companies and startups."],
+   ["doc","Bangalore Job Seekers Kit","https://docs.google.com/spreadsheets/d/1F76IAJ9661keW37wFZqutIXOQf1vBJNx/edit","A sheet of hiring companies, remote-friendly companies and jobs."],
+   ["doc","Jobs & Internships Updates (Telegram)","https://t.me/jobs_and_internships_updates","A channel for early-career openings in India."],
+   ["find","Layoffs & Hires","https://layoffsandhires.com/","Search open roles, and check whether a company is cutting staff before you apply."],
+   ["find","Only Frontend Jobs: Bengaluru","https://www.onlyfrontendjobs.com/bengaluru-frontend-jobs","For your React and Next.js side. Shows pay when it is listed."],
+   ["doc","Remote startups hiring (Remotive)","https://docs.google.com/spreadsheets/d/18bljq3y5YTxPLmA4xj10EaKxs1KWhIdLTr8bF1K5XKI/edit","About 150 companies with career pages. Last updated April 2026."],
+   ["doc","566 startups, 5,320 roles","https://docs.google.com/spreadsheets/d/1S4Oay-gs_MADuqFJF4zhDqlFu7Rv4jwy_0KII6hvhDQ/edit","Posted Nov to Dec 2026. Mostly US roles, so filter for remote."]]],
+ ["2. Choose who to target","Build your list of 30 companies.",[
+   ["find","Bangalore Startup Map","https://www.bangalorestartupmap.com/","880+ startups by area, stage and sector. Filter for fintech.",1],
+   ["find","WhereWeWork","https://wherewework.co.in/","943 companies in five Indian cities on a map, with live openings."],
+   ["doc","European companies that sponsor visas","https://docs.google.com/spreadsheets/d/13Q8-g51jan_e2ISx-yAFkXU2uW0SNR7G-TeoNYxPIBs/edit","100 companies with stack, experience needed and careers page."],
+   ["doc","Japanese companies that sponsor visas","https://docs.google.com/spreadsheets/d/1LGlwuZKe0-6UnHpX2ATUFmUZNKflLJEj/edit","100 companies, including which ones work in English."]]],
+ ["3. Reach a person","A referral or a good email beats another application.",[
+   ["doc","Psycho Level Job Hunting (Opensox)","https://opensox.ai/blog/psycho-level-job-hunting","Why quality beats volume, and how to do it.",1],
+   ["doc","A cold email that got 50 interviews","https://x.com/captaininsightx/status/2127971201591222314","One graduate’s result, so not a promise. Use the structure and write it in your own words."],
+   ["find","Hiredmail: YC hiring emails","https://gethiredmail.xyz/yc","Public hiring and founder emails for YC companies, collected from their sites, job posts and GitHub."],
+   ["find","Backdoor AI","https://backdoorai.app/","Reads your LinkedIn and suggests startups and founders to write to."],
+   ["find","Aarivi","https://aarivi.com/","Lists open roles and lets you email the people hiring."],
+   ["prac","Open-source issues that pay","https://github.com/search?q="+encodeURIComponent('label:"💎 Bounty" is:issue is:open language:TypeScript')+"&type=issues","About 210 open in TypeScript, but almost none in Java. A merged pull request is proof you can show, and a way to meet a team. Try one after week 8."]]],
+ ["4. Learn from real interviews","Read two or three before each interview.",[
+   ["doc","What backend interviews look like after AI","https://x.com/mehulmpt/status/2092966591495573717","A thread by someone interviewing backend engineers in 2026.",1],
+   ["doc","40 days, 20 companies: AI/ML hiring in India","https://x.com/sanyam0605/status/2106026225739391349","Lessons from a long run of interviews."],
+   ["doc","Sarvam AI interview experience","https://x.com/buzzy_bit/status/2096138888251375848","One candidate’s write-up. See also the questions another candidate shared."],
+   ["doc","Sarvam AI interview questions","https://x.com/gonnabenikhil/status/2091071126277615888","Screenshots of the questions asked."],
+   ["doc","Amazon tips from an interviewer","https://x.com/adamr_1776/status/2109197134369358278","How to prepare for the leadership principle questions."],
+   ["doc","An Amazon Bar Raiser round that got tense","https://x.com/packbropagated/status/2089643402342301712","The interviewer called the project simple. Practise answering that calmly about your own projects."],
+   ["doc","How Mechanize interviews engineers","https://www.mechanize.work/how-our-interview-process-works/","A company explaining its own process step by step."],
+   ["prac","AI engineering questions by company","https://github.com/pallavi-shekhar/ai-engineering-interview-questions-company-wise","For roles that mix backend and AI."],
+   ["doc","Job-search advice from a recruiter","https://x.com/akkiex007/status/2105547771029930474","Resumes, networking and pay, from someone with 10+ years in tech recruiting."]]],
+ ["5. Save time with AI","Use these to draft and track. Read everything before it goes out.",[
+   ["find","myjobb.ai","https://myjobb.ai/","Applies on Naukri, Instahyre, Workday and others. First 10 are free."],
+   ["doc","Dreamwork plugin for Claude","https://x.com/colindoeswork/status/2135069713667416234","Finds matching jobs, adjusts your resume and fills in the form."],
+   ["doc","Running a job search with an agent","https://x.com/i7solar/status/2132965700796911879","A workflow using Claude or Codex with job connectors."],
+   ["doc","A prompt that shortlists fresh jobs","https://x.com/soham_nayak04/status/2133095800293249347","Scores jobs from the last two days against your resume and drafts short notes. The post promotes a paid tool, so treat its reply rate as a claim. Use it from week 12."],
+   ["doc","Live job search inside Claude (Firecrawl)","https://x.com/firecrawl/status/2132941033256165466","A plugin that searches company career pages and gives direct apply links."]]]
 ];
 
 /* ---------- state ---------- */
@@ -556,7 +625,7 @@ function tick(k,v){const slug=k[1]===":"?k.slice(2):null;let msg;
 function flag(box,id){const on=!(S[box][id]||{}).flag;UI.sticky.add(id);act(on?"Added to Revisit.":"Removed from Revisit.",()=>{edit(box,id).flag=on;});}
 
 /* ---------- pieces ---------- */
-const KICON={yt:"play",doc:"book",course:"cap",prac:"code"};
+const KICON={yt:"play",doc:"book",course:"cap",prac:"code",find:"search"};
 const refPills=r=>r.length?`<div class="refs">${r.map(([k,l,u,top])=>`<a class="ref ${k} ${top?"top":""}" href="${esc(u)}" target="_blank" rel="noopener">${I(KICON[k])}${esc(l)}${top?"<small>Start here</small>":""}</a>`).join("")}</div>`:"";
 const box=(k,label)=>`<input type="checkbox" id="c-${esc(k)}" data-check="${esc(k)}" ${isDone(k)?"checked":""} ${label?`aria-label="${esc(label)}"`:""}>`;
 const flagBtn=(b,id,on)=>`<button class="flag ${on?"on":""}" data-flag="${b}/${id}" aria-pressed="${on}" title="${on?"On your Revisit list. Click to remove":"Add to your Revisit list"}" aria-label="Revisit">${I("mark")}${on?'<span class="hide-sm">Revisit</span>':""}</button>`;
@@ -615,7 +684,7 @@ function drawChart(){const el=$("#chart");if(!el)return;const W=el.clientWidth,H
 function tip(h,x,y){const t=$("#tip");if(!h){t.classList.remove("on");return;}t.innerHTML=h;t.classList.add("on");t.style.left=Math.max(8,Math.min(x+14,innerWidth-t.offsetWidth-8))+"px";t.style.top=Math.max(8,y-t.offsetHeight-12)+"px";}
 
 /* ---------- views ---------- */
-const TABS=[["today","Today"],["plan","Plan"],["dsa","DSA"],["revisit","Revisit"],["progress","Progress"],["learn","Resources"],["apps","Applications"],["guide","How to use"]];
+const TABS=[["today","Today"],["plan","Plan"],["dsa","DSA"],["revisit","Revisit"],["progress","Progress"],["learn","Resources"],["hunt","Job hunt"],["apps","Applications"],["guide","How to use"]];
 function renderTabs(){const n=flagged().length+DSA.filter(isDue).length;
   $("#tabs").innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${UI.tab===k?"on":""}" ${UI.tab===k?'aria-current="page"':""}>${l}${k==="revisit"&&n?`<span class="count">${n}</span>`:""}</button>`).join("");
   const n2=$("#tabs"),on=$(".on",n2);if(on)n2.scrollLeft=on.offsetLeft-n2.offsetLeft-60;}
@@ -678,8 +747,13 @@ function renderProgress(){const a=activity(),st=streak(a),tasks=ITEMS.filter(x=>
    <div class="stack"><div class="card"><h2>By skill</h2>${bars([...new Set(tasks.map(x=>x.tag))].map(t=>{const l=tasks.filter(x=>x.tag===t);return[names[t]||t,n(l),l.length];}))}</div>
    <div class="card"><h2>By problem pattern</h2>${bars(DSA_GROUPS.map(([g])=>{const l=DSA.filter(p=>p.group===g);return[g,l.filter(p=>dk(p.slug).done).length,l.length];}))}</div></div></div>`;}
 
-function renderLearn(){return `<div class="head"><h1>Resources</h1><span class="sub">Start with the pick marked “Start here” in each area. Use the rest to fill gaps.</span></div><div class="res-grid">${LIBRARY.map(([h,sub,l])=>`<section class="card res"><h2>${esc(h)}</h2><div class="sub">${esc(sub)}</div><ul>${l.map(([k,t,u,why,top,price])=>`<li><span class="k ${k}">${I(KICON[k])}</span><div><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>${top?'<span class="pill">Start here</span>':""}${price==="paid"?'<span class="pill paid">Paid book</span>':""}<span class="why">${esc(why)}</span></div></li>`).join("")}</ul></section>`).join("")}</div>
-  <p class="muted small" style="max-width:72ch">YouTube links open a search for that creator and topic, not one fixed video.</p>`;}
+const resGrid=L=>`<div class="res-grid">${L.map(([h,sub,l])=>`<section class="card res"><h2>${esc(h)}</h2><div class="sub">${esc(sub)}</div><ul>${l.map(([k,t,u,why,top,price])=>`<li><span class="k ${k}">${I(KICON[k])}</span><div><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>${top?'<span class="pill">Start here</span>':""}${price==="paid"?'<span class="pill paid">Paid book</span>':""}<span class="why">${esc(why)}</span></div></li>`).join("")}</ul></section>`).join("")}</div>`;
+function renderLearn(){return `<div class="head"><h1>Resources</h1><span class="sub">Start with the pick marked “Start here” in each area. Use the rest to fill gaps.</span></div>${resGrid(LIBRARY)}
+  <p class="muted small" style="max-width:72ch">Most YouTube links open a search for that creator and topic, so you always get their current videos.</p>`;}
+
+function renderHunt(){return `<div class="head"><h1>Job hunt</h1><span class="sub">From finding a role to the interview. Links checked 22 Dec 2026.</span></div>
+  <div class="card huntbar"><p>Applied somewhere, or asked for a referral? Log it so you know when to follow up.</p><button class="primary" data-tab="apps">Open Applications</button></div>${resGrid(HUNT)}
+  <p class="muted small" style="max-width:72ch">Never pay for a job, a referral or an interview slot. Before you give an auto-apply tool your resume or a login, check what it does with them.</p>`;}
 
 const STAGES=["Wishlist","Referral asked","Applied","OA / screen","Interviewing","Offer","Rejected","Withdrawn"];
 const stages=()=>{const c=STAGES.map(s=>[s,S.apps.filter(a=>(a.stage||"Wishlist")===s).length]).filter(x=>x[1]);return c.map(([s,n])=>`<span><b>${n}</b> ${esc(s)}</span>`).join("");};
@@ -694,7 +768,7 @@ function renderGuide(){return `<div class="card prose"><h2>What to do each day</
  <h2>Put it on GitHub Pages</h2><ol><li>Create a public repo called <code>switch-tracker</code> and add <code>index.html</code> at the root.</li><li>Open Settings, then Pages. Deploy from the <code>main</code> branch, root folder.</li><li>It goes live at <code>https://&lt;username&gt;.github.io/switch-tracker/</code>. Your ticks stay in your browser; the repo holds only the plan.</li></ol></div>`;}
 
 /* ---------- render ---------- */
-const VIEWS={today:renderToday,plan:renderPlan,dsa:renderDSA,revisit:renderRevisit,progress:renderProgress,learn:renderLearn,apps:renderApps,guide:renderGuide};
+const VIEWS={today:renderToday,plan:renderPlan,dsa:renderDSA,revisit:renderRevisit,progress:renderProgress,learn:renderLearn,hunt:renderHunt,apps:renderApps,guide:renderGuide};
 const sig=el=>{if(!el||!el.dataset)return null;for(const k of ["check","flag","re","more","filter","zoom","goweek","act","tab"])if(el.dataset[k]!==undefined)return`[data-${k}="${CSS.escape(el.dataset[k])}"]`;return null;};
 let shown=null;
 function render(){const f=sig(document.activeElement),th=S.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
