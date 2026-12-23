@@ -156,6 +156,12 @@
   .gap{font-size:12px;border:1px solid var(--line-2);border-radius:5px;padding:0 5px;color:var(--muted);margin-left:7px}
   .vid{display:inline-flex;padding:7px;border-radius:6px} .vid:hover{background:var(--panel-2)}
   td.note2 input{width:100%;min-width:130px;border-color:transparent;background:none} td.note2 input:hover{border-color:var(--line-2)} td.note2 input:focus{border-color:var(--line-2);background:var(--panel)}
+  textarea{display:block;width:100%;font:inherit;line-height:20px;color:inherit;background:var(--panel);border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;height:36px;resize:none;overflow:hidden;transition:border-color .15s}
+  textarea:placeholder-shown{white-space:nowrap} td.note2 textarea{min-width:180px;border-color:transparent;background:none} td.note2 textarea:hover{border-color:var(--line-2)} td.note2 textarea.open{border-color:var(--line-2);background:var(--panel)}
+  tr:has(textarea.open) td{vertical-align:top} .apps td.note2 input{min-width:92px} .apps td.note2 textarea{min-width:150px} .apps select{max-width:128px}
+  @media (min-width:641px){td.note2 textarea.open{position:relative;z-index:1;width:max(100%,380px);margin-left:min(0px,calc(100% - 380px));box-shadow:0 14px 34px -14px rgba(0,0,0,.45)}}
+  textarea.more{cursor:pointer;-webkit-mask-image:linear-gradient(#000 50%,rgba(0,0,0,.25));mask-image:linear-gradient(#000 50%,rgba(0,0,0,.25))}
+  #peek{position:fixed;z-index:4;left:0;top:0;pointer-events:none;visibility:hidden;opacity:0;background:var(--panel);color:var(--ink);border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;font-size:14.5px;line-height:20px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:calc(100vh - 16px);overflow:hidden;box-shadow:0 14px 34px -14px rgba(0,0,0,.45);transition:opacity .12s} #peek.on{visibility:visible;opacity:1}
   .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center} .filters input{flex:1;min-width:200px}
   .chip{border-radius:18px;padding:4px 14px;font-size:14px} .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .empty{color:var(--muted);padding:12px 0;font-size:14.5px;max-width:62ch}
@@ -172,7 +178,7 @@
   .stages{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px;color:var(--muted);font-size:14.5px} .stages b{color:var(--ink)}
   .prose p,.prose li{max-width:70ch} .prose h2{margin:30px 0 8px} .prose h2:first-child{margin-top:0} .prose li{margin-bottom:5px} .prose code{font-size:14px;background:var(--panel-2);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
 
-  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,24px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 12px 10px 18px;display:flex;gap:16px;align-items:center;z-index:15;max-width:calc(100vw - 28px);box-shadow:0 14px 34px -12px rgba(0,0,0,.5);transition:opacity .2s,transform .3s var(--ease),visibility .2s}
+  #toast{width:max-content;position:fixed;left:50%;bottom:26px;transform:translate(-50%,24px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 12px 10px 18px;display:flex;gap:16px;align-items:center;z-index:15;max-width:calc(100vw - 28px);box-shadow:0 14px 34px -12px rgba(0,0,0,.5);transition:opacity .2s,transform .3s var(--ease),visibility .2s}
   #toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
   #toast button{border-color:transparent;background:color-mix(in srgb,var(--bg) 18%,transparent);color:inherit;font-weight:600}
 
@@ -182,11 +188,11 @@
     main{padding:14px 14px 100px} .card{padding:17px 16px} .band{padding:20px 18px 12px;border-radius:14px} h1{font-size:24px}
     .hide-sm{display:none!important} .wk{width:auto} .wbar{width:62px;white-space:nowrap} .now{margin-left:0;margin-right:6px} details.week>summary{padding:14px;gap:11px} .wbody{padding:2px 14px 16px}
     .item{gap:11px} .flag{padding:0 6px} #setup{inset:54px 14px auto auto}
-    .bhead span{white-space:normal;min-width:0} .apps td,.apps td input,.apps td select{min-width:0!important}
+    .bhead span{white-space:normal;min-width:0} .apps td,.apps td input,.apps td select,.apps td textarea,td.note2 textarea{min-width:0!important}
     tr.grp{display:block} tr.grp td{display:block;border:0;border-radius:8px}
     tr.pr{display:grid;grid-template-columns:24px auto minmax(0,1fr) auto auto;gap:2px 11px;align-items:center;padding:11px 0;border-top:1px solid var(--line)} tr.pr td{padding:0;border:0}
-    tr.pr td:nth-child(1){grid-area:1/1} tr.pr td:nth-child(2){grid-area:1/2/2/4;line-height:1.35} tr.pr td:nth-child(6){grid-area:1/4} tr.pr td:nth-child(7){grid-area:1/5} tr.pr td:nth-child(3){grid-area:2/2} tr.pr td:nth-child(5){grid-area:2/3/3/6} tr.pr td:nth-child(8){grid-area:3/2/4/6} tr.pr td.note2 input{padding-left:0} table:has(tr.pr),table:has(tr.pr) tbody{display:block}
-    .apps,.apps tbody{display:block} .apps tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line)} .apps tr.h{display:none} .apps td{border:0;padding:0} .apps td input,.apps td select{width:100%;border-color:var(--line-2)!important}
+    tr.pr td:nth-child(1){grid-area:1/1} tr.pr td:nth-child(2){grid-area:1/2/2/4;line-height:1.35} tr.pr td:nth-child(6){grid-area:1/4} tr.pr td:nth-child(7){grid-area:1/5} tr.pr td:nth-child(3){grid-area:2/2} tr.pr td:nth-child(5){grid-area:2/3/3/6} tr.pr td:nth-child(8){grid-area:3/2/4/6} tr.pr td.note2 textarea:not(.open){padding-left:0} table:has(tr.pr),table:has(tr.pr) tbody{display:block}
+    .apps,.apps tbody{display:block} .apps tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 0;border-top:1px solid var(--line)} .apps tr.h{display:none} .apps td{border:0;padding:0} .apps td input,.apps td select,.apps td textarea{width:100%;max-width:none;border-color:var(--line-2)!important} .apps td:has(textarea){grid-column:1/-1}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -201,6 +207,7 @@
 </div>
 <input type="file" id="importFile" accept=".json,application/json" hidden aria-label="Backup file">
 <main id="view"></main>
+<div id="peek" aria-hidden="true"></div>
 <dialog id="ask" aria-labelledby="askh" aria-describedby="askp"><h2 id="askh"></h2><p id="askp"></p><div class="row"><button data-stay="1"></button><button class="primary" data-switch=""></button></div></dialog>
 <div id="toast" role="status"></div><div class="tip" id="tip"></div>
 <script>
@@ -835,7 +842,7 @@ function dsaItem(k){const p=bySlug[k.slice(2)],redo=k[0]==="r",d=isDone(k);
 function dsaRow(p,o={}){const s=dk(p.slug),k="p:"+p.slug;
   return `<tr class="pr ${s.done?"done":""} ${just(k)}"><td>${box(k,"Solved "+p.title)}</td><td><a class="ttl" href="${lc(p)}" target="_blank" rel="noopener">${esc(p.title)}</a>${p.added?'<span class="gap" title="Added to cover a pattern your original 100 missed">added</span>':""}</td>
    <td class="diff ${p.d}">${DN[p.d]}</td><td class="hide-sm muted small">${esc(p.tech)}</td><td>${reBtn(p)}</td><td>${vid(p)}</td><td>${flagBtn("dsa",p.slug,!!s.flag)}</td>
-   ${o.note===false?"":`<td class="note2"><input type="text" data-note="${p.slug}" value="${esc(s.note)}" placeholder="Add a note" aria-label="Note for ${esc(p.title)}"></td>`}</tr>`;}
+   ${o.note===false?"":`<td class="note2"><textarea rows="1" data-note="${p.slug}" placeholder="Add a note" aria-label="Note for ${esc(p.title)}">\n${esc(s.note)}</textarea></td>`}</tr>`;}
 const dsaHead=(note=true)=>`<tr class="hide-sm"><th aria-label="Solved"></th><th>Problem</th><th>Level</th><th class="hide-sm">Technique</th><th>Re-solve</th><th>Video</th><th aria-label="Revisit"></th>${note?'<th class="hide-sm">Note</th>':""}</tr>`;
 const meter=(n,t)=>`<div class="meter"><i style="width:${t?100*n/t:0}%"></i></div>`;
 const gateRow=n=>`<label class="gate ${just("g"+n)}">${box("g"+n)}<span><b>${isDone("g"+n)?"Milestone passed":"Milestone"}</b>${esc(WEEKS[n-1].gate)}</span></label>`;
@@ -955,12 +962,12 @@ function renderHunt(){return `<div class="head"><h1>Job hunt</h1><span class="su
 
 const STAGES=["Wishlist","Referral asked","Applied","OA / screen","Interviewing","Offer","Rejected","Withdrawn"];
 const stages=()=>{const c=STAGES.map(s=>[s,S.apps.filter(a=>(a.stage||"Wishlist")===s).length]).filter(x=>x[1]);return c.map(([s,n])=>`<span><b>${n}</b> ${esc(s)}</span>`).join("");};
-function renderApps(){const F=[["co","Company","text"],["role","Role","text"],["src","Referral or portal","text"],["stage"],["date","Date","date"],["pay","₹ lakh a year","text"],["notes","Rounds, contacts, next step","text"]];
-  return `<div class="head"><h1>Applications</h1><span class="sub">Start in week 12, or as soon as a referral comes up. Saved only in this browser.</span></div><div class="card">${S.apps.length?`<div class="stages" id="stages">${stages()}</div><div class="tbl" style="margin:12px 0"><table class="apps"><tr class="h"><th>Company</th><th>Role</th><th>Source</th><th>Stage</th><th>Date</th><th>Pay</th><th>Notes</th><th></th></tr>${S.apps.map((a,i)=>`<tr>${F.map(([f,l,t])=>f==="stage"?`<td><select data-app="${i}" data-f="stage" aria-label="Stage">${STAGES.map(s=>`<option ${a.stage===s?"selected":""}>${s}</option>`).join("")}</select></td>`:`<td class="${t==="text"?"note2":""}"><input type="${t}" data-app="${i}" data-f="${f}" value="${esc(a[f])}" placeholder="${l}" aria-label="${l}"></td>`).join("")}<td><button class="ghost" data-del="${i}" aria-label="Delete ${esc(a.co||"this row")}" title="Delete">${I("x")}</button></td></tr>`).join("")}</table></div>`:'<div class="empty">No companies yet. Add each one you\'re considering, then move it along from Wishlist to Offer.</div>'}<button class="primary" data-act="addapp">${I("plus")}Add company</button></div>`;}
+function renderApps(){const F=[["co","Company","text"],["role","Role","text"],["src","Referral or portal","text"],["stage"],["date","Date","date"],["pay","₹ lakh a year","text"],["notes","Rounds, contacts, next step","long"]];
+  return `<div class="head"><h1>Applications</h1><span class="sub">Start in week 12, or as soon as a referral comes up. Saved only in this browser.</span></div><div class="card">${S.apps.length?`<div class="stages" id="stages">${stages()}</div><div class="tbl" style="margin:12px 0"><table class="apps"><tr class="h"><th>Company</th><th>Role</th><th>Source</th><th>Stage</th><th>Date</th><th>Pay</th><th>Notes</th><th></th></tr>${S.apps.map((a,i)=>`<tr>${F.map(([f,l,t])=>f==="stage"?`<td><select data-app="${i}" data-f="stage" aria-label="Stage">${STAGES.map(s=>`<option ${a.stage===s?"selected":""}>${s}</option>`).join("")}</select></td>`:t==="long"?`<td class="note2"><textarea rows="1" data-app="${i}" data-f="${f}" placeholder="${l}" aria-label="${l}">\n${esc(a[f])}</textarea></td>`:`<td class="${t==="text"?"note2":""}"><input type="${t}" data-app="${i}" data-f="${f}" value="${esc(a[f])}" placeholder="${l}" aria-label="${l}"></td>`).join("")}<td><button class="ghost" data-del="${i}" aria-label="Delete ${esc(a.co||"this row")}" title="Delete">${I("x")}</button></td></tr>`).join("")}</table></div>`:'<div class="empty">No companies yet. Add each one you\'re considering, then move it along from Wishlist to Offer.</div>'}<button class="primary" data-act="addapp">${I("plus")}Add company</button></div>`;}
 
 function renderGuide(){return `<div class="card prose"><h2>What to do each day</h2><p>Open Today. It picks a short plan each morning and keeps it fixed until midnight, so what you tick stays where it is. Want more? Use “Add one”.</p>
  <ul><li><b>Weekday mornings, 45 min:</b> 2 problems in Java with AI turned off. Say the time and space complexity before you submit.</li><li><b>Weekday evenings, 75 min:</b> one topic. Open the “Start here” link first.</li><li><b>Saturday, about 4.5 hours:</b> build the Wallet API by hand, plus one timed set of 2 mediums.</li><li><b>Sunday, about 4.5 hours:</b> a design problem from week 5 on, re-solves, and the week's questions.</li></ul>
- <h2>What each control does</h2><ul><li><b>What to learn:</b> every task has two or three points on what to study, then a line that tells you when you know it well enough to tick. Click the heading to fold it away.</li><li><b>Tick box:</b> marks it done and dates it. Ticked by mistake? Click Undo, or untick it.</li><li><b>Bookmark:</b> puts anything you need to go over again on Revisit.</li><li><b>Re-solve date:</b> appears once a problem is solved. A week later it's due; solve it from memory in under 20 minutes, then mark it.</li><li><b>Milestone:</b> one test per week. Tick it only when you can really do it. These matter more than the count.</li><li><b>Your climb:</b> the green line is what you've done and the dashed line is the plan.</li></ul>
+ <h2>What each control does</h2><ul><li><b>What to learn:</b> every task has two or three points on what to study, then a line that tells you when you know it well enough to tick. Click the heading to fold it away.</li><li><b>Tick box:</b> marks it done and dates it. Ticked by mistake? Click Undo, or untick it.</li><li><b>Bookmark:</b> puts anything you need to go over again on Revisit.</li><li><b>Re-solve date:</b> appears once a problem is solved. A week later it's due; solve it from memory in under 20 minutes, then mark it.</li><li><b>Notes:</b> a long note shows its first two lines. Point at it to read all of it, or click it to open and edit. Press Enter for a new line.</li><li><b>Milestone:</b> one test per week. Tick it only when you can really do it. These matter more than the count.</li><li><b>Your climb:</b> the green line is what you've done and the dashed line is the plan.</li></ul>
  <h2>Two trackers</h2><p>Pjpants and Anfrock each have a full tracker. Click a name at the top, then confirm, to switch. A reminder shows whose tracker is open each time you load the page. Ticks, notes, applications, start date and backups are separate. Both are saved in this browser, so someone on another device won't see them.</p>
  <h2>Keep your progress safe</h2><p>Progress is saved in this browser on this device. Back up each tracker weekly from Settings, top right, and restore that file to move to another device. Clearing your browser data erases it.</p>
  <h2>Learning while you use AI tools</h2><ol><li>Write the API contract, schema and edge cases yourself before you prompt.</li><li>Spend 20 minutes on a bug alone before you paste it into an AI.</li><li>Never accept a diff you can't explain line by line.</li><li>Write the Wallet API's core by hand. Use AI afterwards for review and boilerplate.</li></ol>
@@ -968,14 +975,25 @@ function renderGuide(){return `<div class="card prose"><h2>What to do each day</
 
 /* ---------- render ---------- */
 const VIEWS={today:renderToday,plan:renderPlan,dsa:renderDSA,revisit:renderRevisit,progress:renderProgress,learn:renderLearn,hunt:renderHunt,apps:renderApps,guide:renderGuide};
-const sig=el=>{if(!el||!el.dataset)return null;for(const k of ["check","flag","re","more","filter","zoom","goweek","act","tab","who"])if(el.dataset[k]!==undefined)return`[data-${k}="${CSS.escape(el.dataset[k])}"]`;return null;};
+const sig=el=>{if(!el||!el.dataset)return null;for(const k of ["check","flag","re","more","filter","zoom","goweek","act","tab","who","note"])if(el.dataset[k]!==undefined)return`[data-${k}="${CSS.escape(el.dataset[k])}"]`;return null;};
 let shown=null;
 function render(){const f=sig(document.activeElement),th=S.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
   document.documentElement.dataset.theme=th;$("#theme").innerHTML=I(th==="dark"?"sun":"moon");$("#theme").title=$("#theme").ariaLabel=th==="dark"?"Switch to light mode":"Switch to dark mode";
   $("#start").value=S.start;$("#backed").textContent=S.lastExport?`Last backup: ${short(D8(S.lastExport))}.`:"No backup yet.";
   document.title=`${ME[1]} · Switch Tracker`;$("#who").innerHTML=PEOPLE.map(p=>`<button data-who="${p[0]}" class="${p===ME?"on":""}" aria-pressed="${p===ME}">${p[1]}</button>`).join("");$("#setwho").textContent=`${ME[1]}'s settings`;
   renderTabs();$("#view").innerHTML=(storageOK?"":'<div class="note">This browser is blocking storage, so your progress won\'t be kept after you close the page. Open the tracker in a normal window, or download a backup from Settings.</div>')+VIEWS[UI.tab]();
-  drawChart();shown=iso(today());if(f)$(f)?.focus({preventScroll:true});}
+  drawChart();peek();held=null;shown=iso(today());if(f)$(f)?.focus({preventScroll:true});fit();}
+/* Notes: two lines at rest, the full text on hover (a card over the box) or while editing (the box itself grows). */
+const REST=56;
+function fit(one){const y=scrollY,L=(one?[one]:[...document.querySelectorAll("textarea")]).filter(t=>t.offsetParent);
+  L.forEach(t=>{t.classList.toggle("open",t===document.activeElement||t===held);t.style.height="";});
+  const H=L.map(t=>t.value?t.scrollHeight+2:0);
+  L.forEach((t,i)=>{const open=t.classList.contains("open"),more=!open&&H[i]>REST;t.classList.toggle("more",more);t.style.height=H[i]?(more?REST:Math.max(36,H[i]))+"px":"";if(!open)t.scrollTop=0;});
+  if(scrollY!==y)scrollTo(0,y);}
+let held=null,pressed=false;
+function peek(t){const p=$("#peek");if(!t){p.classList.remove("on");return;}
+  const r=t.getBoundingClientRect(),w=Math.min(Math.max(r.width,380),innerWidth-16);p.textContent=t.value;p.style.width=w+"px";
+  p.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+"px";p.style.top=Math.max(8,Math.min(r.top,innerHeight-p.offsetHeight-8))+"px";p.classList.add("on");}
 function go(tab,week){UI.tab=VIEWS[tab]?tab:"today";UI.sticky.clear();UI.seen=null;UI.filter="all";UI.q="";UI.lq="";UI.area=null;if(week)UI.open=new Set([week]);
   if(location.hash.slice(1)!==UI.tab)try{history.pushState(null,"","#"+UI.tab)}catch(e){}
   tip();render();scrollTo(0,0);if(week)$(`details.week[data-week="${week}"]`)?.scrollIntoView();}
@@ -1005,9 +1023,9 @@ document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
   if(d.check)tick(d.check,t.checked);
   else if(t.id==="start"){if(isDate(t.value)&&t.value!==S.start){const v=t.value;act(`Week 1 starts ${short(D8(v))}.`,()=>{S.start=v;UI.open=null;});}}
   else if(t.id==="importFile"&&t.files[0])t.files[0].text().then(x=>{let o;try{o=JSON.parse(x);}catch(_){}if(!o||typeof o.tasks!=="object"||typeof o.dsa!=="object"||!o.tasks||!o.dsa){toast("That file isn't a tracker backup. Choose a .json file you downloaded from here.");return;}const from=person(o.who);if(from&&from!==ME){toast(`That backup is ${from[1]}'s. Switch to ${from[1]} first, then restore it.`);return;}act(`${ME[1]}'s backup restored.`,()=>{S=clean(o);});}).finally(()=>{t.value="";});});
-document.addEventListener("input",e=>{const t=e.target,d=t.dataset;
+document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(t.matches("textarea"))fit(t);
   if(t.id==="lq"){UI.lq=t.value;$("#links").innerHTML=linkList();}
-  if(t.id==="q"){UI.q=t.value;$("#dsaTable").innerHTML=dsaTable();}
+  if(t.id==="q"){UI.q=t.value;$("#dsaTable").innerHTML=dsaTable();fit();}
   else if(d.note!==undefined){edit("dsa",d.note).note=t.value;snap=null;save();}
   else if(d.app!==undefined){S.apps[+d.app][d.f]=t.value;snap=null;save();if(d.f==="stage")$("#stages").innerHTML=stages();}
   if(!snap&&(d.note!==undefined||d.app!==undefined))$("#toast").classList.remove("on");});
@@ -1019,10 +1037,19 @@ document.addEventListener("pointerover",e=>{const t=e.target.closest?.("[data-ti
 addEventListener("popstate",()=>{const h=location.hash.slice(1)||"today";if(h!==UI.tab)go(h);});
 addEventListener("storage",e=>{if(e.key===KEY||e.key===null){S=load();snap=null;render();}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&shown!==iso(today()))render();});
-setInterval(()=>{if(shown!==iso(today())&&!document.activeElement?.matches("input[type=text]"))render();},60000);
+setInterval(()=>{if(shown!==iso(today())&&!document.activeElement?.matches("input[type=text],textarea"))render();},60000);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
-new ResizeObserver(()=>drawChart()).observe($("#view"));
-document.fonts?.ready.then(drawChart);
+let viewW=0;new ResizeObserver(()=>{drawChart();const w=$("#view").clientWidth;if(w!==viewW){viewW=w;peek();fit();}}).observe($("#view"));
+document.addEventListener("pointerover",e=>{const t=e.target;peek(e.pointerType!=="touch"&&t.matches?.("textarea.more")?t:null);});
+document.documentElement.addEventListener("pointerleave",()=>peek());
+document.addEventListener("scroll",()=>peek(),{passive:true,capture:true});
+document.addEventListener("pointerdown",()=>{pressed=true;},true);
+for(const n of ["pointerup","pointercancel"])document.addEventListener(n,()=>{pressed=false;},true);
+document.addEventListener("focusin",e=>{if(e.target.matches("textarea")){peek();fit(e.target);}});
+/* Shrink only after the click that left the note has landed, so the button under the pointer does not move away. */
+document.addEventListener("focusout",e=>{const t=e.target;if(!t.matches("textarea"))return;held=t;
+  const shrink=()=>{if(pressed)return setTimeout(shrink,60);if(held===t)held=null;if(t.isConnected)fit(t);};setTimeout(shrink,120);});
+document.fonts?.ready.then(()=>{drawChart();fit();});
 UI.tab=VIEWS[location.hash.slice(1)]?location.hash.slice(1):"today";
 render();remind();
 </script>
