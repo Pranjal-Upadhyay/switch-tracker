@@ -51,9 +51,9 @@
   @keyframes tick{0%{transform:scale(.7);box-shadow:0 0 0 0 var(--accent-line)}45%{transform:scale(1.16)}100%{transform:scale(1);box-shadow:0 0 0 12px transparent}}
 
   header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-  .bar{max-width:1160px;margin:0 auto;padding:0 24px;display:flex;gap:18px;align-items:center}
+  .bar{max-width:1160px;margin:0 auto;padding:10px 24px 0;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center}
   .brand{font-weight:700;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
-  nav{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none} nav::-webkit-scrollbar{display:none}
+  nav{order:3;flex:0 0 100%;margin-left:-10px;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none} nav::-webkit-scrollbar{display:none}
   nav button{border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;border-radius:0;background:none;padding:14px 10px;color:var(--muted);white-space:nowrap}
   nav button:hover{color:var(--ink)} nav button:active{transform:none}
   nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
@@ -88,6 +88,10 @@
   .pace{color:var(--band-muted);font-size:14.5px;margin-top:4px;margin-bottom:8px}
   .chead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
   .chead b{font-size:15px}
+  .who{display:inline-flex;gap:2px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:9px;padding:3px;margin-right:auto}
+  .who button{border:0;background:none;color:var(--muted);min-height:32px;padding:4px 14px;font-size:14px;border-radius:6px} .who button:hover{color:var(--ink)} .who button.on{background:var(--accent);color:var(--panel);font-weight:700}
+  #setwho{display:block;margin-bottom:12px}
+  @media (max-width:480px){.brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
   .seg2{display:inline-flex;background:var(--band-2);border-radius:8px;padding:3px}
   .seg2 button{border:0;background:none;color:var(--band-muted);min-height:28px;padding:3px 11px;font-size:13px;border-radius:6px} .seg2 button:hover{color:var(--band-ink)}
   .seg2 button.on{background:var(--band-ink);color:var(--band);font-weight:600}
@@ -155,7 +159,7 @@
   .empty{color:var(--muted);padding:12px 0;font-size:14.5px;max-width:62ch}
 
   .bars{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:11px 14px;align-items:center;margin-top:16px;font-size:14.5px} .bars span:nth-child(3n){color:var(--muted);text-align:right}
-  .first{margin:16px 0 4px} .first p{margin:0 0 10px;font-size:14.5px;line-height:1.5;color:#dcefe7;max-width:44ch} .first p:last-child{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0} #first{scroll-margin-top:70px} .foldall{margin-left:auto} @media (min-width:1240px){nav button[data-gap]{margin-left:22px}}
+  .first{margin:16px 0 4px} .first p{margin:0 0 10px;font-size:14.5px;line-height:1.5;color:#dcefe7;max-width:44ch} .first p:last-child{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0} #first{scroll-margin-top:120px} .foldall{margin-left:auto} @media (min-width:1240px){nav button[data-gap]{margin-left:22px}}
   nav.more-r{mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)} nav.more-l{mask-image:linear-gradient(270deg,#000 calc(100% - 44px),transparent)} nav.more-l.more-r{mask-image:linear-gradient(90deg,transparent,#000 44px calc(100% - 44px),transparent)}
   .apps th:nth-child(1){width:17%} .apps th:nth-child(2){width:21%} .apps th:nth-child(3){width:15%} .apps th:nth-child(6){width:108px}
   .huntbar{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:18px;padding-block:14px} .huntbar p{margin:0}
@@ -171,7 +175,7 @@
   #toast button{border-color:transparent;background:color-mix(in srgb,var(--bg) 18%,transparent);color:inherit;font-weight:600}
 
   @media (max-width:900px){.cols,.band{grid-template-columns:minmax(0,1fr)} .segs{margin-top:0;padding-top:18px} .res-grid{display:flex;flex-direction:column;align-items:stretch} .res-col{display:contents}}
-  @media (max-width:760px){.bar{flex-wrap:wrap;gap:0 8px;padding:8px 14px 0} .brand{flex:1} nav{order:3;flex:0 0 100%} nav button{padding:9px 10px} header{position:static}}
+  @media (max-width:760px){.bar{flex-wrap:wrap;gap:0 8px;padding:8px 14px 0} nav button{padding:9px 10px} header{position:static}}
   @media (max-width:640px){
     main{padding:14px 14px 100px} .card{padding:17px 16px} .band{padding:20px 18px 12px;border-radius:14px} h1{font-size:24px}
     .hide-sm{display:none!important} .wk{width:auto} .wbar{width:62px;white-space:nowrap} .now{margin-left:0;margin-right:6px} details.week>summary{padding:14px;gap:11px} .wbody{padding:2px 14px 16px}
@@ -186,9 +190,10 @@
 </style>
 </head>
 <body>
-<header><div class="bar"><div class="brand">Switch Tracker</div><nav id="tabs" aria-label="Sections"></nav>
+<header><div class="bar"><div class="brand">Switch Tracker</div><div class="who" id="who" role="group" aria-label="Whose tracker"></div><nav id="tabs" aria-label="Sections"></nav>
   <button class="ghost icon" id="theme"></button><button popovertarget="setup">Settings</button></div></header>
 <div id="setup" popover aria-label="Settings">
+  <b id="setwho"></b>
   <label for="start">Week 1 starts on</label><input type="date" id="start" min="2025-01-01" max="2099-12-31"><p class="sub">Monday works best. Your ticks stay as they are if you change it.</p>
   <label>Backup</label><div class="sub" id="backed"></div><div class="row"><button data-act="export">Download</button><button data-act="import">Restore</button></div>
 </div>
@@ -564,7 +569,16 @@ const HUNT=[
 ];
 
 /* ---------- state ---------- */
-const KEY="switchTracker.v1", BLANK={start:"2027-01-04",theme:null,tasks:{},dsa:{},gates:{},apps:[],daily:null,lastExport:null};
+/* two people, one page. Each has a separate save; Pjpants keeps the original one, so ticks made before this still count */
+const PEOPLE=[["pjpants","Pjpants","switchTracker.v1"],["anfrock","Anfrock","switchTracker.v1.anfrock"]], LAST="switchTracker.who";
+const person=id=>PEOPLE.find(p=>p[0]===String(id||"").toLowerCase());
+/* a link ending in ?who=anfrock opens that tracker; after that the browser remembers the last one used */
+let ME=(()=>{let last=null;const link=person(new URLSearchParams(location.search).get("who"));
+  try{if(link)localStorage.setItem(LAST,link[0]);last=localStorage.getItem(LAST);}catch(e){}
+  if(link)try{const u=new URL(location.href);u.searchParams.delete("who");history.replaceState(null,"",u);}catch(e){}
+  return link||person(last)||PEOPLE[0];})();
+let KEY=ME[2];
+const BLANK={start:"2027-01-04",theme:null,tasks:{},dsa:{},gates:{},apps:[],daily:null,lastExport:null};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const obj=o=>o&&typeof o==="object"&&!Array.isArray(o)?o:{};
 const isDate=v=>/^20\d\d-\d\d-\d\d$/.test(v||"")&&!isNaN(new Date(v+"T00:00:00"));
@@ -770,6 +784,8 @@ function ensureDaily(){const d=iso(today());if(S.daily&&S.daily.date===d&&S.dail
 let snap=null,toastT=0;
 function act(msg,fn){snap=JSON.stringify(S);fn();save();render();toast(msg,true);}
 function toast(msg,undo){const t=$("#toast");t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-undo="1">Undo</button>':""}`;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(hideToast,7000);}
+function switchTo(id){const p=person(id);if(!p||p===ME)return;save();ME=p;KEY=p[2];try{localStorage.setItem(LAST,p[0]);}catch(e){}
+  S=load();snap=null;clearTimeout(toastT);UI.open=null;UI.learn.clear();UI.just=null;UI.party=false;UI.zoom="near";UI.fold=false;go(UI.tab);toast(`Showing ${p[1]}'s tracker.`);}
 function hideToast(){const t=$("#toast");if(t.matches(":hover")||t.contains(document.activeElement)){toastT=setTimeout(hideToast,2000);return;}t.classList.remove("on");}
 function nameOf(k){return k[1]===":"?bySlug[k.slice(2)].title:k[0]==="g"?`Week ${k.slice(1)} milestone`:byId[k].kind==="drill"?"Question":"Task";}
 function tick(k,v){const slug=k[1]===":"?k.slice(2):null;let msg;
@@ -873,7 +889,7 @@ function renderToday(){ensureDaily();const a=activity(),cw=curWeek(),fw=focusWee
     <div class="segs ${full?"full":""} ${UI.party?"party":""}" aria-hidden="true">${it.map((_,i)=>`<i class="${i<nd?"f":""}" style="--n:${i}"></i>`).join("")}</div>
     <div class="dayline" aria-live="polite">${full?"That's today's plan done.":nd?`${nd} of ${it.length} done today`:`${plural(it.length,"thing")} to do today`}</div><div class="pace">${full?"Stop here with a clear conscience, or add one more below.":paceText()}</div></div>
    <div><div class="chead"><b>Your climb: ${totalDone()} of ${TOTAL}</b><span class="seg2" role="group" aria-label="Chart range"><button data-zoom="near" class="${UI.zoom==="near"?"on":""}" aria-pressed="${UI.zoom==="near"}">Now</button><button data-zoom="all" class="${UI.zoom==="all"?"on":""}" aria-pressed="${UI.zoom==="all"}">All 12 weeks</button></span></div><div id="chart"></div></div></section>
-  <div class="cols"><div class="card" id="first" tabindex="-1"><h2>Today's plan</h2>${blocks}${extra.length?`<section class="block"><div class="bhead"><b>Also done today</b></div>${extra.map(row).join("")}</section>`:""}</div>
+  <div class="cols"><div class="card" id="first" tabindex="-1"><h2>Today's plan for ${ME[1]}</h2>${blocks}${extra.length?`<section class="block"><div class="bhead"><b>Also done today</b></div>${extra.map(row).join("")}</section>`:""}</div>
    <div class="stack"><div class="card"><h2>${st?`${plural(st,"day")} in a row`:"Start a streak today"}</h2><div class="sub">${st?(a[iso(t)]?bs>st?`Your best is ${plural(bs,"day")}.`:"This is your best run so far.":"Tick one thing today to keep it alive."):"Finish any one thing and today's square fills in."}</div>${calendar(a)}</div>
     <div class="card"><h2>${cw<1?"Week 1":`Week ${fw}`}: ${weekDone(fw)} of ${WEEK_N[fw-1]}</h2><div class="sub" style="margin:2px 0 12px">${esc(WEEKS[fw-1].t)}</div>${meter(weekDone(fw),WEEK_N[fw-1])}${gateRow(fw)}
      <p style="margin:14px 0 0"><button class="link" data-goweek="${fw}">Open week ${fw}</button></p>${late?`<p class="small muted" style="margin:10px 0 0">${plural(late,"task")} left over from earlier weeks. They come up here once this week's are done, or you can find them in the Plan.</p>`:""}</div></div></div>`;}
@@ -932,22 +948,24 @@ function renderHunt(){return `<div class="head"><h1>Job hunt</h1><span class="su
 const STAGES=["Wishlist","Referral asked","Applied","OA / screen","Interviewing","Offer","Rejected","Withdrawn"];
 const stages=()=>{const c=STAGES.map(s=>[s,S.apps.filter(a=>(a.stage||"Wishlist")===s).length]).filter(x=>x[1]);return c.map(([s,n])=>`<span><b>${n}</b> ${esc(s)}</span>`).join("");};
 function renderApps(){const F=[["co","Company","text"],["role","Role","text"],["src","Referral or portal","text"],["stage"],["date","Date","date"],["pay","₹ lakh a year","text"],["notes","Rounds, contacts, next step","text"]];
-  return `<div class="head"><h1>Applications</h1><span class="sub">Start in week 12, or as soon as a referral comes up. Only you can see this.</span></div><div class="card">${S.apps.length?`<div class="stages" id="stages">${stages()}</div><div class="tbl" style="margin:12px 0"><table class="apps"><tr class="h"><th>Company</th><th>Role</th><th>Source</th><th>Stage</th><th>Date</th><th>Pay</th><th>Notes</th><th></th></tr>${S.apps.map((a,i)=>`<tr>${F.map(([f,l,t])=>f==="stage"?`<td><select data-app="${i}" data-f="stage" aria-label="Stage">${STAGES.map(s=>`<option ${a.stage===s?"selected":""}>${s}</option>`).join("")}</select></td>`:`<td class="${t==="text"?"note2":""}"><input type="${t}" data-app="${i}" data-f="${f}" value="${esc(a[f])}" placeholder="${l}" aria-label="${l}"></td>`).join("")}<td><button class="ghost" data-del="${i}" aria-label="Delete ${esc(a.co||"this row")}" title="Delete">${I("x")}</button></td></tr>`).join("")}</table></div>`:'<div class="empty">No companies yet. Add each one you\'re considering, then move it along from Wishlist to Offer.</div>'}<button class="primary" data-act="addapp">${I("plus")}Add company</button></div>`;}
+  return `<div class="head"><h1>Applications</h1><span class="sub">Start in week 12, or as soon as a referral comes up. Saved only in this browser.</span></div><div class="card">${S.apps.length?`<div class="stages" id="stages">${stages()}</div><div class="tbl" style="margin:12px 0"><table class="apps"><tr class="h"><th>Company</th><th>Role</th><th>Source</th><th>Stage</th><th>Date</th><th>Pay</th><th>Notes</th><th></th></tr>${S.apps.map((a,i)=>`<tr>${F.map(([f,l,t])=>f==="stage"?`<td><select data-app="${i}" data-f="stage" aria-label="Stage">${STAGES.map(s=>`<option ${a.stage===s?"selected":""}>${s}</option>`).join("")}</select></td>`:`<td class="${t==="text"?"note2":""}"><input type="${t}" data-app="${i}" data-f="${f}" value="${esc(a[f])}" placeholder="${l}" aria-label="${l}"></td>`).join("")}<td><button class="ghost" data-del="${i}" aria-label="Delete ${esc(a.co||"this row")}" title="Delete">${I("x")}</button></td></tr>`).join("")}</table></div>`:'<div class="empty">No companies yet. Add each one you\'re considering, then move it along from Wishlist to Offer.</div>'}<button class="primary" data-act="addapp">${I("plus")}Add company</button></div>`;}
 
 function renderGuide(){return `<div class="card prose"><h2>What to do each day</h2><p>Open Today. It picks a short plan each morning and keeps it fixed until midnight, so what you tick stays where it is. Want more? Use “Add one”.</p>
  <ul><li><b>Weekday mornings, 45 min:</b> 2 problems in Java with AI turned off. Say the time and space complexity before you submit.</li><li><b>Weekday evenings, 75 min:</b> one topic. Open the “Start here” link first.</li><li><b>Saturday, about 4.5 hours:</b> build the Wallet API by hand, plus one timed set of 2 mediums.</li><li><b>Sunday, about 4.5 hours:</b> a design problem from week 5 on, re-solves, and the week's questions.</li></ul>
  <h2>What each control does</h2><ul><li><b>What to learn:</b> every task has two or three points on what to study, then a line that tells you when you know it well enough to tick. Click the heading to fold it away.</li><li><b>Tick box:</b> marks it done and dates it. Ticked by mistake? Click Undo, or untick it.</li><li><b>Bookmark:</b> puts anything you need to go over again on Revisit.</li><li><b>Re-solve date:</b> appears once a problem is solved. A week later it's due; solve it from memory in under 20 minutes, then mark it.</li><li><b>Milestone:</b> one test per week. Tick it only when you can really do it. These matter more than the count.</li><li><b>Your climb:</b> the green line is what you've done and the dashed line is the plan.</li></ul>
- <h2>Keep your progress safe</h2><p>Progress is saved in this browser on this device. Back it up weekly from Settings, top right, and restore that file to move to another device. Clearing your browser data erases it.</p>
+ <h2>Two trackers</h2><p>Pjpants and Anfrock each have a full tracker. Click a name at the top to switch. Ticks, notes, applications, start date and backups are separate. Both are saved in this browser, so someone on another device won't see them.</p>
+ <h2>Keep your progress safe</h2><p>Progress is saved in this browser on this device. Back up each tracker weekly from Settings, top right, and restore that file to move to another device. Clearing your browser data erases it.</p>
  <h2>Learning while you use AI tools</h2><ol><li>Write the API contract, schema and edge cases yourself before you prompt.</li><li>Spend 20 minutes on a bug alone before you paste it into an AI.</li><li>Never accept a diff you can't explain line by line.</li><li>Write the Wallet API's core by hand. Use AI afterwards for review and boilerplate.</li></ol>
  <h2>Put it on GitHub Pages</h2><ol><li>Create a public repo called <code>switch-tracker</code> and add <code>index.html</code> at the root.</li><li>Open Settings, then Pages. Deploy from the <code>main</code> branch, root folder.</li><li>It goes live at <code>https://&lt;username&gt;.github.io/switch-tracker/</code>. Your ticks stay in your browser; the repo holds only the plan.</li></ol></div>`;}
 
 /* ---------- render ---------- */
 const VIEWS={today:renderToday,plan:renderPlan,dsa:renderDSA,revisit:renderRevisit,progress:renderProgress,learn:renderLearn,hunt:renderHunt,apps:renderApps,guide:renderGuide};
-const sig=el=>{if(!el||!el.dataset)return null;for(const k of ["check","flag","re","more","filter","zoom","goweek","act","tab"])if(el.dataset[k]!==undefined)return`[data-${k}="${CSS.escape(el.dataset[k])}"]`;return null;};
+const sig=el=>{if(!el||!el.dataset)return null;for(const k of ["check","flag","re","more","filter","zoom","goweek","act","tab","who"])if(el.dataset[k]!==undefined)return`[data-${k}="${CSS.escape(el.dataset[k])}"]`;return null;};
 let shown=null;
 function render(){const f=sig(document.activeElement),th=S.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
   document.documentElement.dataset.theme=th;$("#theme").innerHTML=I(th==="dark"?"sun":"moon");$("#theme").title=$("#theme").ariaLabel=th==="dark"?"Switch to light mode":"Switch to dark mode";
   $("#start").value=S.start;$("#backed").textContent=S.lastExport?`Last backup: ${short(D8(S.lastExport))}.`:"No backup yet.";
+  document.title=`${ME[1]} · Switch Tracker`;$("#who").innerHTML=PEOPLE.map(p=>`<button data-who="${p[0]}" class="${p===ME?"on":""}" aria-pressed="${p===ME}">${p[1]}</button>`).join("");$("#setwho").textContent=`${ME[1]}'s settings`;
   renderTabs();$("#view").innerHTML=(storageOK?"":'<div class="note">This browser is blocking storage, so your progress won\'t be kept after you close the page. Open the tracker in a normal window, or download a backup from Settings.</div>')+VIEWS[UI.tab]();
   drawChart();shown=iso(today());if(f)$(f)?.focus({preventScroll:true});}
 function go(tab,week){UI.tab=VIEWS[tab]?tab:"today";UI.sticky.clear();UI.seen=null;UI.filter="all";UI.q="";UI.lq="";UI.area=null;if(week)UI.open=new Set([week]);
@@ -955,7 +973,7 @@ function go(tab,week){UI.tab=VIEWS[tab]?tab:"today";UI.sticky.clear();UI.seen=nu
   tip();render();scrollTo(0,0);if(week)$(`details.week[data-week="${week}"]`)?.scrollIntoView();}
 
 /* ---------- events ---------- */
-function exportFile(){S.lastExport=iso(today());save();const u=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=`switch-tracker-${iso(today())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);render();toast("Backup downloaded. Keep the file somewhere safe.");}
+function exportFile(){S.lastExport=iso(today());save();const u=URL.createObjectURL(new Blob([JSON.stringify({who:ME[0],...S},null,1)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=`switch-tracker-${ME[0]}-${iso(today())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);render();toast(`${ME[1]}'s backup downloaded. Keep the file somewhere safe.`);}
 const ACTS={export:exportFile,import:()=>$("#importFile").click(),startnow:()=>act("Week 1 starts today.",()=>{S.start=iso(today());UI.open=null;}),
   first:()=>{const c=$("#first [data-check]:not(:checked)");if(!c)return;c.closest(".item").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});c.focus({preventScroll:true});},
   foldall:()=>{UI.fold=!UI.fold;UI.learn.clear();render();},
@@ -967,6 +985,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
   else if(d.more){const k=pools[d.more]().find(k=>!S.daily.items.includes(k));if(k)act("Added to today.",()=>{S.daily.items.push(k);});}
   else if(d.filter){UI.filter=d.filter;UI.sticky.clear();render();}
   else if(d.area!==undefined){UI.area=d.area===""?null:+d.area;UI.lq="";render();}
+  else if(d.who)switchTo(d.who);
   else if(d.zoom){UI.zoom=d.zoom;render();}
   else if(d.del!==undefined){const a=S.apps[+d.del];act(`${a.co||"Row"} deleted.`,()=>S.apps.splice(+d.del,1));}
   else if(d.undo){if(snap){S=clean(JSON.parse(snap));snap=null;save();render();toast("Undone.");}}
@@ -975,7 +994,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
 document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
   if(d.check)tick(d.check,t.checked);
   else if(t.id==="start"){if(isDate(t.value)&&t.value!==S.start){const v=t.value;act(`Week 1 starts ${short(D8(v))}.`,()=>{S.start=v;UI.open=null;});}}
-  else if(t.id==="importFile"&&t.files[0])t.files[0].text().then(x=>{let o;try{o=JSON.parse(x);}catch(_){}if(!o||typeof o.tasks!=="object"||typeof o.dsa!=="object"||!o.tasks||!o.dsa){toast("That file isn't a tracker backup. Choose a .json file you downloaded from here.");return;}act("Backup restored.",()=>{S=clean(o);});}).finally(()=>{t.value="";});});
+  else if(t.id==="importFile"&&t.files[0])t.files[0].text().then(x=>{let o;try{o=JSON.parse(x);}catch(_){}if(!o||typeof o.tasks!=="object"||typeof o.dsa!=="object"||!o.tasks||!o.dsa){toast("That file isn't a tracker backup. Choose a .json file you downloaded from here.");return;}const from=person(o.who);if(from&&from!==ME){toast(`That backup is ${from[1]}'s. Switch to ${from[1]} first, then restore it.`);return;}act(`${ME[1]}'s backup restored.`,()=>{S=clean(o);});}).finally(()=>{t.value="";});});
 document.addEventListener("input",e=>{const t=e.target,d=t.dataset;
   if(t.id==="lq"){UI.lq=t.value;$("#links").innerHTML=linkList();}
   if(t.id==="q"){UI.q=t.value;$("#dsaTable").innerHTML=dsaTable();}
