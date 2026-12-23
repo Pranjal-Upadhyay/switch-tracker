@@ -90,6 +90,8 @@
   .chead b{font-size:15px}
   .who{display:inline-flex;gap:2px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:9px;padding:3px;margin-right:auto}
   .who button{border:0;background:none;color:var(--muted);min-height:32px;padding:4px 14px;font-size:14px;border-radius:6px} .who button:hover{color:var(--ink)} .who button.on{background:var(--accent);color:var(--panel);font-weight:700}
+  #ask{width:min(400px,calc(100vw - 32px));margin:auto;border:1px solid var(--line-2);border-radius:var(--r);background:var(--panel);color:var(--ink);padding:22px} #ask::backdrop{background:rgba(4,20,14,.55)}
+  #ask h2{margin:0 0 8px;font-size:19px} #ask p{margin:0 0 20px;color:var(--muted)} #ask .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end} #toast button{white-space:nowrap}
   #setwho{display:block;margin-bottom:12px}
   @media (max-width:480px){.brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
   .seg2{display:inline-flex;background:var(--band-2);border-radius:8px;padding:3px}
@@ -199,6 +201,7 @@
 </div>
 <input type="file" id="importFile" accept=".json,application/json" hidden aria-label="Backup file">
 <main id="view"></main>
+<dialog id="ask" aria-labelledby="askh" aria-describedby="askp"><h2 id="askh"></h2><p id="askp"></p><div class="row"><button data-stay="1"></button><button class="primary" data-switch=""></button></div></dialog>
 <div id="toast" role="status"></div><div class="tip" id="tip"></div>
 <script>
 /* ---------- icons (authored, 24px grid, 1.8 stroke) ---------- */
@@ -783,7 +786,12 @@ function ensureDaily(){const d=iso(today());if(S.daily&&S.daily.date===d&&S.dail
 /* ---------- one way to change anything: snapshot, change, save, say what happened, offer undo ---------- */
 let snap=null,toastT=0;
 function act(msg,fn){snap=JSON.stringify(S);fn();save();render();toast(msg,true);}
-function toast(msg,undo){const t=$("#toast");t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-undo="1">Undo</button>':""}`;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(hideToast,7000);}
+function toast(msg,undo,more=""){const t=$("#toast");t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-undo="1">Undo</button>':more}`;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(hideToast,7000);}
+/* on open or refresh: say whose tracker this is */
+function remind(){const o=PEOPLE.find(p=>p!==ME);toast(`This is ${ME[1]}'s tracker.`,false,`<button data-who="${o[0]}">Switch to ${o[1]}</button>`);}
+function askSwitch(id){const p=person(id),d=$("#ask");if(!p||p===ME||d.open)return;
+  $("#askh").textContent=`Switch to ${p[1]}'s tracker?`;$("#askp").textContent=`You're on ${ME[1]}'s tracker now. Everything on it is saved.`;
+  $("[data-stay]",d).textContent=`Stay on ${ME[1]}`;const y=$("[data-switch]",d);y.textContent=`Switch to ${p[1]}`;y.dataset.switch=p[0];d.showModal();}
 function switchTo(id){const p=person(id);if(!p||p===ME)return;save();ME=p;KEY=p[2];try{localStorage.setItem(LAST,p[0]);}catch(e){}
   S=load();snap=null;clearTimeout(toastT);UI.open=null;UI.learn.clear();UI.just=null;UI.party=false;UI.zoom="near";UI.fold=false;go(UI.tab);toast(`Showing ${p[1]}'s tracker.`);}
 function hideToast(){const t=$("#toast");if(t.matches(":hover")||t.contains(document.activeElement)){toastT=setTimeout(hideToast,2000);return;}t.classList.remove("on");}
@@ -953,7 +961,7 @@ function renderApps(){const F=[["co","Company","text"],["role","Role","text"],["
 function renderGuide(){return `<div class="card prose"><h2>What to do each day</h2><p>Open Today. It picks a short plan each morning and keeps it fixed until midnight, so what you tick stays where it is. Want more? Use “Add one”.</p>
  <ul><li><b>Weekday mornings, 45 min:</b> 2 problems in Java with AI turned off. Say the time and space complexity before you submit.</li><li><b>Weekday evenings, 75 min:</b> one topic. Open the “Start here” link first.</li><li><b>Saturday, about 4.5 hours:</b> build the Wallet API by hand, plus one timed set of 2 mediums.</li><li><b>Sunday, about 4.5 hours:</b> a design problem from week 5 on, re-solves, and the week's questions.</li></ul>
  <h2>What each control does</h2><ul><li><b>What to learn:</b> every task has two or three points on what to study, then a line that tells you when you know it well enough to tick. Click the heading to fold it away.</li><li><b>Tick box:</b> marks it done and dates it. Ticked by mistake? Click Undo, or untick it.</li><li><b>Bookmark:</b> puts anything you need to go over again on Revisit.</li><li><b>Re-solve date:</b> appears once a problem is solved. A week later it's due; solve it from memory in under 20 minutes, then mark it.</li><li><b>Milestone:</b> one test per week. Tick it only when you can really do it. These matter more than the count.</li><li><b>Your climb:</b> the green line is what you've done and the dashed line is the plan.</li></ul>
- <h2>Two trackers</h2><p>Pjpants and Anfrock each have a full tracker. Click a name at the top to switch. Ticks, notes, applications, start date and backups are separate. Both are saved in this browser, so someone on another device won't see them.</p>
+ <h2>Two trackers</h2><p>Pjpants and Anfrock each have a full tracker. Click a name at the top, then confirm, to switch. A reminder shows whose tracker is open each time you load the page. Ticks, notes, applications, start date and backups are separate. Both are saved in this browser, so someone on another device won't see them.</p>
  <h2>Keep your progress safe</h2><p>Progress is saved in this browser on this device. Back up each tracker weekly from Settings, top right, and restore that file to move to another device. Clearing your browser data erases it.</p>
  <h2>Learning while you use AI tools</h2><ol><li>Write the API contract, schema and edge cases yourself before you prompt.</li><li>Spend 20 minutes on a bug alone before you paste it into an AI.</li><li>Never accept a diff you can't explain line by line.</li><li>Write the Wallet API's core by hand. Use AI afterwards for review and boilerplate.</li></ol>
  <h2>Put it on GitHub Pages</h2><ol><li>Create a public repo called <code>switch-tracker</code> and add <code>index.html</code> at the root.</li><li>Open Settings, then Pages. Deploy from the <code>main</code> branch, root folder.</li><li>It goes live at <code>https://&lt;username&gt;.github.io/switch-tracker/</code>. Your ticks stay in your browser; the repo holds only the plan.</li></ol></div>`;}
@@ -985,7 +993,9 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
   else if(d.more){const k=pools[d.more]().find(k=>!S.daily.items.includes(k));if(k)act("Added to today.",()=>{S.daily.items.push(k);});}
   else if(d.filter){UI.filter=d.filter;UI.sticky.clear();render();}
   else if(d.area!==undefined){UI.area=d.area===""?null:+d.area;UI.lq="";render();}
-  else if(d.who)switchTo(d.who);
+  else if(d.stay)$("#ask").close();
+  else if(d.switch){$("#ask").close();switchTo(d.switch);}
+  else if(d.who)askSwitch(d.who);
   else if(d.zoom){UI.zoom=d.zoom;render();}
   else if(d.del!==undefined){const a=S.apps[+d.del];act(`${a.co||"Row"} deleted.`,()=>S.apps.splice(+d.del,1));}
   else if(d.undo){if(snap){S=clean(JSON.parse(snap));snap=null;save();render();toast("Undone.");}}
@@ -1014,7 +1024,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
 new ResizeObserver(()=>drawChart()).observe($("#view"));
 document.fonts?.ready.then(drawChart);
 UI.tab=VIEWS[location.hash.slice(1)]?location.hash.slice(1):"today";
-render();
+render();remind();
 </script>
 </body>
 </html>
