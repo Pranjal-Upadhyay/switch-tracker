@@ -134,6 +134,31 @@
   .cal i.cur{outline:2px solid var(--ink);outline-offset:1px} .cal i.fut{opacity:.55} .cal i.pre{background:none}
   .key{display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--muted)} .key i{width:11px;height:11px;border-radius:3px}
 
+  /* core topics */
+  .pt .why{color:var(--ink-2);font-size:15px;line-height:1.55;max-width:70ch;margin-top:2px} .item.done.pt .why{color:var(--muted)}
+  .why code,.w code,.label code,.gate code,.wbody code{font-size:.89em;padding:1px 5px;border-radius:4px;background:var(--panel-2);color:inherit;overflow-wrap:anywhere} .gate code{background:color-mix(in srgb,var(--accent) 13%,transparent)}
+  .shk{flex:none;font-size:13px;min-height:30px;padding:2px 10px;border-color:var(--line);background:none;color:var(--muted)} .shk:hover{color:var(--ink)}
+  .shk.on{background:var(--warn-soft);border-color:var(--warn-line);color:var(--warn);font-weight:600}
+  .st{color:var(--muted);font-size:13.5px;white-space:nowrap}
+  .tp{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;padding:9px 0 0} .tp .link{text-align:left} .tp+.item{border-top:0} .refs+.tp,.refs+.item{margin-top:10px;border-top:1px solid var(--line)} .tlist{margin:8px 0 14px} .tlist .tp{padding:6px 0}
+  .block .gate{margin:12px 0}
+  details.topic{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;box-shadow:var(--shadow);scroll-margin-top:120px}
+  details.topic>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px 16px;padding:14px 20px;border-radius:var(--r)} details.topic>summary:hover{background:var(--panel-2)}
+  .topic>summary::-webkit-details-marker,.deep>summary::-webkit-details-marker,.road>summary::-webkit-details-marker{display:none}
+  .tname{min-width:0} .tname b{font-weight:600} .tbody{padding:0 20px 16px} .tbody h4{font-size:13.5px;font-weight:600;color:var(--muted);margin:18px 0 0}
+  .tbody>.item .tag{display:none} .topic+.gate{margin-bottom:10px}
+  .deep{margin-top:16px;border-top:1px solid var(--line);padding-top:8px} .deep>summary,.road>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px}
+  .deep>summary{font-weight:600;font-size:14.5px;color:var(--accent);padding:6px 0}
+  .deep>summary::before,.road>summary::before{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s} .deep[open]>summary::before,.road[open]>summary::before{transform:rotate(45deg)}
+  .road{margin-top:30px} .road>summary{padding:10px 0;margin-bottom:8px} .road>summary h2{flex:1}
+  .wbody details.topic{box-shadow:none}
+  .lock{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;border-top:1px solid var(--line-2);margin-top:18px;padding-top:16px} .lock p{margin:0;max-width:62ch}
+  .next{border-top:1px solid var(--band-2);padding-top:12px;margin-top:4px} .next p{margin:0 0 10px;font-size:14.5px;line-height:1.45;color:#dcefe7} .next button{background:var(--band-2);border-color:transparent;color:var(--band-ink);font-weight:600} .next button:hover{border-color:var(--band-muted)}
+  #log{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 40px);margin:auto;border:1px solid var(--line-2);border-radius:var(--r);background:var(--panel);color:var(--ink);padding:22px} #log::backdrop{background:rgba(4,20,14,.55)}
+  #log[open]{display:flex;flex-direction:column} #log h2{font-size:19px} #log .sub{margin:4px 0 14px} #loglist{overflow-y:auto;min-height:120px;margin:8px -4px 0 0;padding-right:4px;border-bottom:1px solid var(--line)} #log label[for=lognote]{font-weight:600;margin:14px 0 6px} #lognote{flex:none} #lognext{margin:14px 0;color:var(--ink-2)} #log .row{display:flex;justify-content:flex-end}
+  .logs p{margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere} .logs b{display:block;font-size:13.5px;color:var(--muted);font-weight:600}
+  @media (max-width:640px){details.topic>summary{padding:13px 14px} .tbody{padding:0 14px 14px} details.topic>summary,.tp{flex-wrap:wrap} .shk{padding:2px 8px} #log{padding:17px 16px}}
+
   /* plan */
   details.week{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;box-shadow:var(--shadow);scroll-margin-top:70px}
   details.week>summary{list-style:none;cursor:pointer;padding:15px 20px;display:flex;gap:16px;align-items:center;border-radius:var(--r)}
@@ -167,7 +192,7 @@
   .empty{color:var(--muted);padding:12px 0;font-size:14.5px;max-width:62ch}
 
   .bars{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:11px 14px;align-items:center;margin-top:16px;font-size:14.5px} .bars span:nth-child(3n){color:var(--muted);text-align:right}
-  .first{margin:16px 0 4px} .first p{margin:0 0 10px;font-size:14.5px;line-height:1.5;color:#dcefe7;max-width:44ch} .first p:last-child{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0} #first{scroll-margin-top:120px} .foldall{margin-left:auto} @media (min-width:1240px){nav button[data-gap]{margin-left:22px}}
+  .first{margin:16px 0 4px} .first p{margin:0 0 10px;font-size:14.5px;line-height:1.5;color:#dcefe7;max-width:44ch} .first p:last-child{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0} #first{scroll-margin-top:120px} @media (min-width:1240px){nav button[data-gap]{margin-left:22px}}
   nav.more-r{mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)} nav.more-l{mask-image:linear-gradient(270deg,#000 calc(100% - 44px),transparent)} nav.more-l.more-r{mask-image:linear-gradient(90deg,transparent,#000 44px calc(100% - 44px),transparent)}
   .apps th:nth-child(1){width:17%} .apps th:nth-child(2){width:21%} .apps th:nth-child(3){width:15%} .apps th:nth-child(6){width:108px}
   .huntbar{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:18px;padding-block:14px} .huntbar p{margin:0}
@@ -188,7 +213,7 @@
     main{padding:14px 14px 100px} .card{padding:17px 16px} .band{padding:20px 18px 12px;border-radius:14px} h1{font-size:24px}
     .hide-sm{display:none!important} .wk{width:auto} .wbar{width:62px;white-space:nowrap} .now{margin-left:0;margin-right:6px} details.week>summary{padding:14px;gap:11px} .wbody{padding:2px 14px 16px}
     .item{gap:11px} .flag{padding:0 6px} #setup{inset:54px 14px auto auto}
-    .bhead span{white-space:normal;min-width:0} .apps td,.apps td input,.apps td select,.apps td textarea,td.note2 textarea{min-width:0!important}
+    .bhead{flex-wrap:wrap;gap:0 10px} .bhead span{white-space:normal;order:3;flex:0 0 100%} .apps td,.apps td input,.apps td select,.apps td textarea,td.note2 textarea{min-width:0!important}
     tr.grp{display:block} tr.grp td{display:block;border:0;border-radius:8px}
     tr.pr{display:grid;grid-template-columns:24px auto minmax(0,1fr) auto auto;gap:2px 11px;align-items:center;padding:11px 0;border-top:1px solid var(--line)} tr.pr td{padding:0;border:0}
     tr.pr td:nth-child(1){grid-area:1/1} tr.pr td:nth-child(2){grid-area:1/2/2/4;line-height:1.35} tr.pr td:nth-child(6){grid-area:1/4} tr.pr td:nth-child(7){grid-area:1/5} tr.pr td:nth-child(3){grid-area:2/2} tr.pr td:nth-child(5){grid-area:2/3/3/6} tr.pr td:nth-child(8){grid-area:3/2/4/6} tr.pr td.note2 textarea:not(.open){padding-left:0} table:has(tr.pr),table:has(tr.pr) tbody{display:block}
@@ -209,6 +234,9 @@
 <main id="view"></main>
 <div id="peek" aria-hidden="true"></div>
 <dialog id="ask" aria-labelledby="askh" aria-describedby="askp"><h2 id="askh"></h2><p id="askp"></p><div class="row"><button data-stay="1"></button><button class="primary" data-switch=""></button></div></dialog>
+<dialog id="log" aria-labelledby="logh"><h2 id="logh">What did you learn today?</h2><p class="sub">Tick a point if you could explain it to a friend. Mark it Shaky if not, and it comes back first tomorrow.</p>
+ <input type="text" id="logq" placeholder="Search every point, such as HashMap or useEffect" aria-label="Search every point in the plan"><div id="loglist"></div>
+ <label for="lognote">Anything else?</label><textarea id="lognote" data-log="1" rows="1" placeholder="Something you learned that isn't in the plan"></textarea><p id="lognext"></p><div class="row"><button class="primary" data-act="logdone">Done</button></div></dialog>
 <div id="toast" role="status"></div><div class="tip" id="tip"></div>
 <script>
 /* ---------- icons (authored, 24px grid, 1.8 stroke) ---------- */
@@ -237,8 +265,8 @@ const Y=(l,q,top)=>["yt",l,yt(q),top], D=(l,u,top)=>["doc",l,u,top], C=(l,u,top)
 const V=(l,id,top)=>["yt",l,"https://www.youtube.com/watch?v="+id,top];
 const BD=(l,q)=>D("Baeldung: "+l,"https://www.google.com/search?q="+encodeURIComponent("site:baeldung.com "+q));
 
-/* ---------- plan ---------- */
-const WEEKS = [
+/* ---------- the first plan: its tasks are now the optional "go deeper" tasks, its questions are spread over the new weeks ---------- */
+const OLD = [
  {t:"Reset: Java for a C++ brain + a sharper resume", gate:"Solve 5 LeetCode problems in Java without looking up syntax, and finish resume v2.",
   tasks:[
    ["Java","Install JDK 21 + IntelliJ; generate a Spring Boot app on start.spring.io and run it",[D("Spring Initializr","https://start.spring.io"),D("dev.java: Learn Java","https://dev.java/learn/")]],
@@ -473,6 +501,8 @@ const LIBRARY=[
    ["doc","javascript.info","https://javascript.info/","A thorough written JS reference."],
    ["doc","react.dev","https://react.dev/learn","The official docs are excellent. Read “Escape hatches” on effects."],
    ["course","Next.js Learn","https://nextjs.org/learn","Official App Router course. Do it against NomadAI’s code."],
+   ["doc","Express guide","https://expressjs.com/en/guide/writing-middleware.html","Short official pages on routes, middleware and error handling."],
+   ["doc","Node.js: Learn","https://nodejs.org/en/learn/getting-started/introduction-to-nodejs","The official introduction. Read it with the event loop topic."],
    ["doc","TypeScript Handbook","https://www.typescriptlang.org/docs/handbook/intro.html","Generics and narrowing chapters."],
    ["doc","Learn UI","https://learn-ui.com/","An interactive guide to why good interfaces feel right."],
    ["doc","The Component Gallery","https://component.gallery/","How real design systems build each component."]]],
@@ -588,7 +618,7 @@ let ME=(()=>{let last=null;const link=person(new URLSearchParams(location.search
   if(link)try{const u=new URL(location.href);u.searchParams.delete("who");history.replaceState(null,"",u);}catch(e){}
   return link||person(last)||PEOPLE[0];})();
 let KEY=ME[2];
-const BLANK={start:"2027-01-04",theme:null,tasks:{},dsa:{},gates:{},apps:[],daily:null,lastExport:null};
+const BLANK={start:"2027-01-04",theme:null,tasks:{},dsa:{},gates:{},apps:[],daily:null,lastExport:null,from:1,log:{}};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const obj=o=>o&&typeof o==="object"&&!Array.isArray(o)?o:{};
 const isDate=v=>/^20\d\d-\d\d-\d\d$/.test(v||"")&&!isNaN(new Date(v+"T00:00:00"));
@@ -596,13 +626,14 @@ function clean(o){o=obj(o);const n={...BLANK};
   if(isDate(o.start))n.start=o.start; if(o.theme==="dark"||o.theme==="light")n.theme=o.theme;
   for(const k of ["tasks","dsa","gates"]){n[k]={};for(const [id,v] of Object.entries(obj(o[k])))n[k][id]=obj(v);}
   n.apps=Array.isArray(o.apps)?o.apps.map(obj):[]; n.daily=o.daily&&Array.isArray(o.daily.items)?o.daily:null;
-  n.lastExport=isDate(o.lastExport)?o.lastExport:null; return n;}
+  n.lastExport=isDate(o.lastExport)?o.lastExport:null;
+  n.from=Number.isInteger(o.from)&&o.from>=1&&o.from<=12?o.from:1; n.log=Object.fromEntries(Object.entries(obj(o.log)).filter(([d,v])=>isDate(d)&&typeof v==="string")); return n;}
 let storageOK=true;
 function load(){try{return clean(JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){try{localStorage.getItem(KEY)}catch(_){storageOK=false}return clean({});}}
 let S=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));storageOK=true;}catch(e){storageOK=false;}}
 /* screen state: never saved, so a filter can't hide rows next time you open the page */
-const UI={tab:"today",filter:"all",q:"",open:null,sticky:new Set(),just:null,party:false,zoom:"near",learn:new Map(),lq:"",area:null,fold:false};
+const UI={tab:"today",filter:"all",q:"",open:null,sticky:new Set(),just:null,party:false,zoom:"near",learn:new Map(),tp:new Map(),log:[],lq:"",area:null};
 
 /* ---------- dates ---------- */
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -744,28 +775,295 @@ const LEARN=[
  ["Look up five of your target companies for your years of experience. Compare the parts separately: fixed pay, bonus, stock and joining bonus. A big total with little fixed pay can be worth less than it looks.","Pick two numbers: what you will ask for and the lowest you would accept. If HR asks early, say you would like to understand the role first, or give a range from your research.","When the offer comes, thank them, ask for it in writing, then ask once for more, with a reason. Be honest about your current pay and never invent another offer. Don't resign until you have the written offer.","You can say your number and your reason aloud in two sentences without apologising."]]
 ];
 
+/* ---------- the 12-week core plan ----------
+   Topic: [id, block, area, title, points, prove-it check, spoken checks, links, deeper tasks]. Block L = language, F = framework and systems.
+   A link is "w3t0.0" (task w3t0's first link) or [kind, label, url]. Saved progress uses position, so only ever add to the END of a list. */
+const WEEKS=[
+{t:"Java from zero and your first Spring Boot API",gate:"Build a Spring Boot app from start.spring.io with 3 working endpoints (GET, POST, DELETE) that store data in a HashMap. Test them in Postman, with AI off.",extra:["w1d1","w1d2","w1d3","w3d1","w3d2"],topics:[
+["1.1","L","Java","Java fundamentals",[
+ ["Set up and run Java","Install JDK 21 and IntelliJ. Know what `main`, a package, compiling and running each mean."],
+ ["Types, overflow and ==","`int` and `long` hold values; `Integer` is an object. `int` overflows past about 2.1 billion, so use `long` for big sums. `==` on objects asks “same object?”, `.equals()` asks “same value?”. `Integer` caches -128 to 127, which is why `==` sometimes seems to work."],
+ ["Strings never change","Every edit to a `String` makes a new one. Joining text in a loop is slow for that reason, so use `StringBuilder`."],
+ ["Classes and interfaces","Constructors, `static`, `final` and access modifiers. An interface says what a class can do; an abstract class also shares code and fields between related classes."],
+ ["Containers for daily DSA","Type these from memory: `ArrayList`, `HashMap` with `getOrDefault`, `HashSet`, `ArrayDeque` (stack and queue) and `PriorityQueue` (heap)."]],
+ "Write a `PaymentMethod` interface with 2 classes, and a word counter using `HashMap`, with AI off.",
+ ["Why is String immutable?","When do you use an interface instead of an abstract class?"],["w1t3.0","w1t2.0","w1t1.0","w1t0.1"],["w1t0","w1t1","w1t2","w1t3"]],
+["1.2","F","Spring","How Spring Boot creates and connects your objects",[
+ ["What @SpringBootApplication does","It scans your packages for classes to manage, and sets up sensible defaults based on the libraries you added (auto-configuration)."],
+ ["IoC, DI and beans","A bean is an object Spring creates and looks after. Inversion of control means Spring builds objects, not you. Dependency injection means it hands each object the others it needs."],
+ ["@Component or @Bean","Put `@Component`, `@Service` or `@Repository` on classes you wrote. Use a `@Bean` method inside a `@Configuration` class for objects from a library."],
+ ["Constructor injection","Ask for what you need in the constructor, not with `@Autowired` on a field. Fields can be `final`, nothing is missing at start-up, and tests can pass in fakes."]],
+ "Inject a `GreetingService` into a controller through its constructor, without writing `new`.",
+ ["What does Spring's IoC container do for you?","Why is constructor injection better than field injection?"],["w3t0.0","w3t2.0",["doc","Spring docs: dependency injection","https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html"]],["w3t0","w3t1","w3t2","w3t3"]],
+["1.3","F","Spring","REST controllers",[
+ ["@RestController and JSON","`@RestController` sends back data; plain `@Controller` usually sends back a page. A library called Jackson turns Java objects into JSON and back."],
+ ["One annotation per action","`@GetMapping` reads, `@PostMapping` creates, `@PutMapping` replaces, `@DeleteMapping` removes."],
+ ["Read the input","`@RequestBody` is the JSON sent, `@PathVariable` is part of the path (`/accounts/5`), `@RequestParam` is after the `?`."],
+ ["Send the right status","Use `ResponseEntity`: `200` OK, `201` created, `400` bad input, `404` not found."]],
+ "Build `POST /accounts`, `GET /accounts/{id}` and `GET /accounts` with an in-memory store, and check each in Postman.",
+ ["What happens from the moment Postman sends POST /accounts until JSON comes back?"],["w3t6.0","w3t5.0"],["w3t5","w3t6","w5t4","w1t5"]],
+["1.4","F","Career","Check every skill on your resume (30 min, once)",[
+ ["Sort your skills","Mark each skill “can code”, “can explain” or “trim”. Anything you leave on the page can be asked about."],
+ ["Draft your 2-minute answers","Write short notes for your work stories and your research project: the problem, your exact part, how it was measured, and the result."]],
+ "Every skill left on your resume has an answer you could give today.",[],["w1t6.0"],["w1t6","w1t7"]]]},
+
+{t:"Collections, exceptions, layers and a real database",gate:"Your API saves to PostgreSQL (or H2) through Controller, Service and Repository. Then answer 10 Java and Spring Boot questions out loud: you should now be ready for a first Java interview.",extra:["w1d0","w1d4","w3d5","w3d4"],topics:[
+["2.1","L","Java","Inside collections, and exceptions",[
+ ["How HashMap works","`hashCode()` picks a bucket, then `equals()` finds the key inside it. Two keys in one bucket is a collision. When the map is 75% full it doubles in size."],
+ ["equals and hashCode together","Equal objects must have equal hash codes. Override only `equals` and a `HashMap` may not find a key you just put in."],
+ ["Pick the right collection","`ArrayList` for most lists, `HashSet` for “seen it before?”, `TreeMap` for sorted keys. `LinkedList` is rarely the best choice."],
+ ["Exceptions and Optional","The compiler makes you handle checked exceptions, not unchecked ones (`RuntimeException`). `try-with-resources` closes files for you. `Optional` says “this may be empty”."]],
+ "Draw a `HashMap` collision on paper, and write your own unchecked `InsufficientBalanceException`.",
+ ["How does HashMap.put() work?","Should your own business exceptions be checked or unchecked?"],["w2t0.0","w2t1.0","w2t2.0"],["w2t0","w2t1","w2t2"]],
+["2.2","F","Spring","Three layers and DTOs",[
+ ["Controller, Service, Repository","The controller deals with HTTP, the service holds the business rules, the repository talks to the database. Each does only its own job."],
+ ["Return DTOs, not entities","A DTO is a small class for what goes in or out of the API; a Java `record` is ideal. Returning a database `@Entity` can leak fields and ties your API to your tables."],
+ ["Settings and profiles","Keep settings in `application.yml`, with separate `dev` and `prod` profiles. Passwords come from environment variables, never from code."]],
+ "Split last week's API into Controller, Service and Repository, with `record` DTOs for requests and responses.",
+ ["Why should you never return a JPA entity directly from a REST endpoint?"],["w3t6.1","w1t4.1","w3t4.0"],["w3t4","w1t9"]],
+["2.3","F","Spring","Spring Data JPA and basic SQL",[
+ ["Map a class to a table","`@Entity`, `@Id`, `@GeneratedValue` and `@Column`. Use `BigDecimal` for money, because `double` can't store 0.1 exactly."],
+ ["JpaRepository","Extend `JpaRepository<Account, Long>` and you get save, find and delete for free. A method named `findByEmail` becomes a query by itself."],
+ ["Core SQL","`SELECT`, `WHERE`, `GROUP BY`, primary and foreign keys. `INNER JOIN` keeps only matching rows; `LEFT JOIN` keeps every row on the left."],
+ ["JDBC underneath","JDBC is Java's plain way to run SQL. JPA writes that code for you. `PreparedStatement` sends values separately from the SQL, which stops SQL injection."]],
+ "Save accounts and transfers through `JpaRepository`, then see the rows with your own SQL query.",
+ ["INNER JOIN or LEFT JOIN: what is the difference?","What does Spring Data JPA write for you?"],[["doc","Spring guide: accessing data with JPA","https://spring.io/guides/gs/accessing-data-jpa"],"w3t8.0"],["w3t8","w3t9"]],
+["2.4","F","Career","First interview check",[
+ ["Describe your work honestly and well","Explain what you do today as understanding how a whole system fits together, and say you are also building Spring Boot APIs yourself."],
+ ["Answer 10 questions aloud","Take the questions from weeks 1 and 2. Keep each answer under 90 seconds, without notes."]],
+ "You can explain dependency injection, REST layers, JPA, HashMap and your current work without notes.",[],[],["w1t8"]]]},
+
+{t:"Streams, validation, errors and safe transactions",gate:"Wallet API v1: bad input is rejected with `@Valid`, every error has the same JSON shape, transfers use `@Transactional`, and you found and fixed one N+1 query.",extra:["w2d5","w3d0","w3d3","w4d2","w4d3"],topics:[
+["3.1","L","Java","Lambdas, streams and Optional",[
+ ["Lambdas","A lambda is a short function you can pass around, such as `x -> x * 2`. It fits any interface with exactly one abstract method."],
+ ["The stream pipeline","`filter` keeps some items, `map` changes each one, `collect` gathers them, `groupingBy` sorts them into groups, `reduce` boils them down to one value."],
+ ["Streams are lazy","`filter` and `map` do nothing until a final step such as `collect` asks for a result."],
+ ["Use Optional well","`ofNullable` wraps a value that may be null. `orElse` gives a default; `orElseThrow` fails with a clear error."]],
+ "From a list of transactions, get the total per account with one stream, without AI.",
+ ["What does it mean that Java streams are lazy?"],["w1t4.0","w1t4.2"],["w1t4"]],
+["3.2","F","Spring","Validation and error handling",[
+ ["Check input at the door","Put `@NotBlank`, `@NotNull` and `@Positive` on DTO fields, and `@Valid` on the controller parameter to switch them on."],
+ ["One place for errors","`@RestControllerAdvice` with `@ExceptionHandler` methods catches errors from every controller and returns one JSON shape: `code`, `message`, `timestamp`."],
+ ["Log it, don't leak it","Never send a stack trace to the caller. Write it to the log with SLF4J (`log.info`, `log.error`)."]],
+ "A negative amount returns a clean `400`, and an unknown account returns a clean `404`.",
+ ["How do you handle errors in one place for all controllers?"],["w3t7.0"],["w3t7"]],
+["3.3","F","Spring","Transactions, locking and the N+1 problem",[
+ ["All or nothing","ACID means a transfer either fully happens or doesn't happen. `@Transactional` makes the debit and the credit succeed or fail together."],
+ ["Two @Transactional traps","Spring wraps your bean in a proxy that starts the transaction. Calling the method from inside the same class skips that wrapper. Checked exceptions also don't roll back by default."],
+ ["Lazy loading and N+1","You load 100 orders, then touching each order's customer runs 100 more queries. Fix it by loading both at once with `JOIN FETCH`."],
+ ["Two people, one balance","Optimistic locking (`@Version`) notices a clash when saving, so you retry. Pessimistic locking (`SELECT ... FOR UPDATE`) makes the second person wait."]],
+ "Build `/transfers` with `@Transactional`, and explain how two transfers at once can't push a balance below zero.",
+ ["Why can @Transactional silently do nothing on a call inside the same class?","How do you find and fix an N+1 problem?"],["w4t6.0","w4t5.0","w4t4.0"],["w4t3","w4t4","w4t5","w4t6","w4t8"]]]},
+
+{t:"Threads, login with JWT, and Kafka",gate:"The Wallet API needs a JWT, and a repeated transfer moves money only once. You can also explain an event-driven pipeline out loud in 3 minutes.",extra:["w2d0","w2d3","w5d5","w6d1"],topics:[
+["4.1","L","Java","Threads and the JVM, the parts interviews ask",[
+ ["Threads and pools","A process is a running program; threads are workers inside it that share memory. `Runnable` returns nothing, `Callable` returns a value. `ExecutorService` reuses a fixed set of threads."],
+ ["Race conditions","`count++` is three steps, so two threads can lose an update. `synchronized` lets one in at a time, `AtomicInteger` does the update in one step, `volatile` only makes the newest value visible. `ConcurrentHashMap` is the shared map to use."],
+ ["Deadlocks","Two threads each hold a lock the other needs, so both wait forever. Always take locks in the same order."],
+ ["Memory","Each thread has a stack for method calls; objects live on the shared heap. Endless recursion gives `StackOverflowError`, too many live objects give `OutOfMemoryError`. The garbage collector frees objects nothing points to."]],
+ "Explain `volatile`, `synchronized` and `AtomicInteger` aloud, and write a small program where 2 threads lose updates.",
+ ["Why doesn't volatile make count++ safe?","Stack or heap: what lives where?"],["w2t3.0","w2t6.0"],["w2t3","w2t4","w2t5","w2t6","w2t7","w2t8"]],
+["4.2","F","Spring","Login, JWT and safe retries",[
+ ["The security filter chain","Every request passes through filters before your controller. A `SecurityFilterChain` bean sets the rules. Stateless means no session: each request brings its own token."],
+ ["JWT and passwords","A JWT has a header, a payload and a signature. Anyone can read it, but nobody can change it unnoticed. Store passwords with BCrypt. `401` means “who are you?”, `403` means “not allowed”. Also check that the account belongs to this user."],
+ ["Idempotency keys","The client sends a unique key with `POST /transfers`. Save it with a unique constraint; if the key comes again, return the saved answer. A retry then never charges twice."]],
+ "Protect the wallet routes with JWT, and show that sending one `Idempotency-Key` twice moves money once.",
+ ["What happens, step by step, when a request with a JWT reaches a Spring Boot app?","How do you make payments safe to retry?"],["w5t0.0","w5t1.0","w5t5.0"],["w5t0","w5t1","w5t2","w5t3","w5t5","w5t7"]],
+["4.3","F","Kafka","Kafka and event-driven systems",[
+ ["Topics, partitions and order","Brokers store topics, and each topic is split into partitions. Order holds only inside one partition, so give related messages the same key."],
+ ["Consumer groups","Each partition is read by one consumer in a group. An offset marks how far it has read. If a consumer dies, its partitions move to others (a rebalance). Extra consumers sit idle."],
+ ["Duplicates and bad messages","At-least-once delivery means a message can arrive twice, so remember event IDs and skip repeats. A message that keeps failing goes to a dead letter queue (DLQ)."],
+ ["Your 3-minute pipeline story","Pick a pipeline you know. Name the stages, where a message can fail, and how you find the fault from logs."]],
+ "Tell the 3-minute pipeline story aloud while drawing it as boxes and arrows.",
+ ["What happens with 3 partitions and 4 consumers in one group?","How do you stop an event being processed twice?"],["w6t0.0","w6t1.0","w6t3.0"],["w6t0","w6t1","w6t2","w6t3","w6t4","w6t5","w6t7","w6t8"]]]},
+
+{t:"JavaScript from zero and React basics",gate:"From a blank file, with AI off, write a React counter and a todo list you can search.",extra:["w2d4","w4d1","w6d0","w5d3","w2d2","w2d1"],topics:[
+["5.1","L","JS","JavaScript basics",[
+ ["Values and comparing","Use `const` by default and `let` when it changes. Numbers and strings are copied; objects and arrays are shared by reference. Use `===`, because `==` converts types first. `0`, `\"\"`, `null`, `undefined` and `NaN` count as false."],
+ ["Functions","Normal and arrow functions, default parameters, and template strings with backticks and `${name}`."],
+ ["Array methods","`map` changes each item, `filter` keeps some, `reduce` makes one value, `find` gets the first match, `some` and `every` ask a yes/no question. None of these change the original array."],
+ ["Objects","Pull fields out with destructuring, copy with spread (`...`), gather leftovers with rest, and use `?.` when something may be missing."]],
+ "In Node, take a list of orders, keep the paid ones, get each total and add them up. No AI.",
+ ["Why do we avoid changing arrays directly in React, and how do map and filter help?"],[["doc","javascript.info: first steps","https://javascript.info/first-steps"],["doc","javascript.info: array methods","https://javascript.info/array-methods"],"w8t0.0"],[]],
+["5.2","F","React","React basics",[
+ ["Components and props","A component is a function that returns JSX, which looks like HTML inside JavaScript. A parent passes data down through props."],
+ ["useState","State is data the screen depends on. Setting it draws the component again. Use `setCount(prev => prev + 1)` when the new value depends on the old one, and make a new array or object instead of changing the old one."],
+ ["Conditions and lists","Show things with `&&` or `? :`. Give each list item a stable `key`; using the index mixes items up when the list is reordered."],
+ ["Forms","A controlled input takes its `value` from state and updates it in `onChange`. Call `e.preventDefault()` in `onSubmit` to stop the page reloading."]],
+ "Build a todo app from scratch: add, complete, delete and live search.",
+ ["What makes a React component render again?","Why shouldn't an array index be the key in a list that changes?"],[["doc","react.dev: quick start","https://react.dev/learn"],["prac","react.dev: build tic-tac-toe","https://react.dev/learn/tutorial-tic-tac-toe"]],["x1"]]]},
+
+{t:"Async JavaScript, TypeScript and Next.js",gate:"Build a React page in TypeScript that loads a public API, shows loading and error states, and filters the results. No AI.",extra:["w8d1","w8d2","w5d0","w6d2","w5d1"],topics:[
+["6.1","L","JS","Async code and TypeScript",[
+ ["Promises and async/await","A promise is a result that arrives later. `await` pauses the function until it does. Catch failures with `try/catch`."],
+ ["fetch","Check `res.ok`, because `fetch` does not fail on a 404 or 500. Then `await res.json()`. `Promise.all` runs several calls at the same time."],
+ ["Types","`interface` and `type` both describe an object. A union such as `\"paid\" | \"open\"` allows only those values, and `?` marks an optional field. Type what goes in and out of functions."],
+ ["Narrowing","Check with `typeof` or `in`, and TypeScript then knows the exact type. Use `unknown` instead of `any`, so you must check first. Learn `Partial`, `Pick`, `Omit` and `Record`."]],
+ "Write a typed `fetchUsers()` that handles both a lost connection and a 500 error.",
+ ["Why doesn't fetch() reject on a 404 or 500?","When do you use unknown instead of any?"],[["doc","javascript.info: promises and async","https://javascript.info/async"],["doc","TypeScript: everyday types","https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"],"w8t1.1"],["w8t1"]],
+["6.2","F","React","Effects, shared state and Next.js",[
+ ["useEffect","It syncs your component with something outside React. It runs again when a value in the dependency list changes. Return a function to clean up. Setting state that is also a dependency can loop forever."],
+ ["Share state","Move state up to the nearest shared parent. Context avoids passing props through many levels, but everything reading it renders again when it changes."],
+ ["useMemo and useCallback","They remember a value or a function between renders. Add them only when something is measurably slow."],
+ ["Next.js App Router","Folders become routes. Components run on the server unless the file says `\"use client\"`, which you need for state and clicks. `route.ts` files are API endpoints. SSR builds the page per request, SSG at build time, CSR in the browser."]],
+ "Take 3 pages in NomadAI and explain which parts run on the server, which in the browser, and why.",
+ ["Why does useEffect run twice in development?","When does a component need \"use client\"?"],["w8t3.0","w8t2.1","w8t3.1"],["w8t2","w8t3"]]]},
+
+{t:"How JavaScript works inside, and Express",gate:"From a blank file, write an Express API with 4 routes (GET, POST, PUT, DELETE), input checks and one error handler. No AI.",extra:["w8d0","w5d2","w6d3","w6d4","w4d0","w6d6"],topics:[
+["7.1","L","JS","JavaScript internals",[
+ ["Scope and hoisting","Code can see variables from where it was written. `var` is lifted to the top as `undefined`; `let` and `const` can't be used before their line."],
+ ["Closures","A function remembers the variables around it, even after the outer function has finished. That is how private counters and debounce work."],
+ ["The event loop","Normal code runs first. Then all waiting promise callbacks (microtasks), then one timer or other task (macrotask), and round again."],
+ ["this","In a normal function `this` depends on how it is called. An arrow function uses the `this` from around it."]],
+ "Predict the exact print order of 3 snippets that mix normal logs, `Promise.resolve().then` and `setTimeout`.",
+ ["How does Node.js serve thousands of requests with one main thread?"],["w8t0.0","w8t0.1",["doc","javascript.info: event loop","https://javascript.info/event-loop"]],["w8t0"]],
+["7.2","F","Node","Node.js and Express",[
+ ["Routes and input","Set up an app with `express.json()`. Read `req.params` (path), `req.query` (after the `?`) and `req.body` (JSON)."],
+ ["Middleware","Functions with `(req, res, next)` that run in the order you add them. Each one replies or calls `next()`."],
+ ["One error handler","A middleware with four arguments, `(err, req, res, next)`, placed last. Make sure errors in async routes reach it."],
+ ["Compare with Spring Boot","A route is like a controller method. Middleware is like a filter or interceptor. This comparison is a good interview answer."]],
+ "Build a 4-route Express API with a request logger and a central error handler.",
+ ["What happens if middleware neither calls next() nor sends a response?"],[["doc","Express: getting started","https://expressjs.com/en/starter/installing.html"],["doc","Express: writing middleware","https://expressjs.com/en/guide/writing-middleware.html"],["doc","Express: error handling","https://expressjs.com/en/guide/error-handling.html"]],["x2"]]]},
+
+{t:"Own the projects on your resume",gate:"Rebuild Clubify's login and role middleware by hand, draw NomadAI's “generate itinerary” request from memory, and defend MatsyaMitra's offline sync.",extra:["w8d3","w8d4","w8d5","w11d2","w6d5"],topics:[
+["8.1","L","SQL","SQL practice: the first 10 of LeetCode SQL 50",[
+ ["Joins with totals","Combine `INNER` or `LEFT JOIN` with `COUNT`, `SUM` and `AVG`."],
+ ["WHERE or HAVING","`WHERE` filters rows before grouping. `HAVING` filters groups after it."],
+ ["Subqueries and CASE","Use one query's result inside another. `CASE WHEN` is SQL's if/else."]],
+ "Solve 10 easy or medium SQL problems without looking up syntax.",
+ ["What is the difference between WHERE and HAVING?"],["w4t0.0"],["w4t0"]],
+["8.2","F","Project","Clubify: rebuild the login check by hand",[
+ ["Read it, close it, rewrite it","Write the JWT and role middleware yourself: `jwt.verify`, attach `req.user`, then `401` for no valid token and `403` for the wrong role."],
+ ["Test 3 failures","In Postman: no token, an expired token, and a Member calling a Board-only route."],
+ ["Why MongoDB here?","Prepare a 60-second answer on why Clubify uses MongoDB and NomadAI uses PostgreSQL. Say honestly what you'd choose today."]],
+ "Your version passes all 3 failure tests, and you can explain every line.",[],["w5t1.0",["doc","Express: writing middleware","https://expressjs.com/en/guide/writing-middleware.html"]],["w8t6"]],
+["8.3","F","Project","NomadAI: trace one request end to end",[
+ ["Follow “generate itinerary”","Click, Next.js API route, Groq model call, Zod check of the JSON, save to Supabase, show on screen."],
+ ["Name 5 ways it breaks","Model timeout, broken JSON, rate limit, a travel API error, and one user reading another's trip. Know the fix for each."],
+ ["Test row-level security","Make 2 test accounts and prove that user B can't read user A's trip."]],
+ "Draw the whole request from memory, with 5 failures and their fixes.",[],["w8t5.0","w8t5.1"],["w8t4","w8t5"]],
+["8.4","F","Project","MatsyaMitra and LinkMind: defend your choices",[
+ ["Offline sync","Two phones edit the same record offline, then reconnect. Explain how the app finds the clash and which edit wins, and why."],
+ ["Why X and not Y","Write 3 honest lines each for React Native with Expo, WatermelonDB, Groq and the Notion API, including what you gave up."]],
+ "Answer “why not something else?” for every tool without hesitating.",[],["w8t7.0"],["w8t7"]]]},
+
+{t:"SQL depth, Docker, caching and tests",gate:"One `docker compose up` starts the Wallet API and PostgreSQL. It has 10 or more passing tests and a clear README.",extra:["w4d4","w4d5","w5d4","w7d0","w7d1","w7d2","w7d4"],topics:[
+["9.1","L","SQL","SQL interview queries and indexes",[
+ ["Window functions","`WITH` names a query so you can reuse it. `ROW_NUMBER`, `RANK` and `DENSE_RANK` number rows inside each group; `LAG` looks at the row before."],
+ ["Indexes","A B-tree index is like a sorted phone book. An index on `(user_id, created_at)` helps only if you filter by `user_id` first. Every index makes writes a little slower."],
+ ["Read a query plan","`EXPLAIN ANALYZE` shows what really ran. A Seq Scan reads the whole table; an Index Scan goes straight to the rows."]],
+ "Write “second-highest salary per department” with a window function, from memory.",
+ ["Why doesn't an index on (user_id, created_at) help a filter on created_at alone?"],["w4t0.1","w4t1.0","w4t2.0"],["w4t1","w4t2","w4t7"]],
+["9.2","F","DevOps","Docker and Compose",[
+ ["Images and layers","An image is the recipe, a container is it running. Docker reuses unchanged layers, so copy `pom.xml` before `src/`. A multi-stage build leaves build tools out of the final image."],
+ ["Compose","One file starts all your services. They reach each other by service name, such as `postgres:5432`. A volume keeps the database's data after a restart."]],
+ "`docker compose up` starts the Wallet API and PostgreSQL from nothing.",
+ ["Why use a multi-stage Dockerfile for a Spring Boot app?"],["w7t3.0","w7t3.1"],["w7t3","w7t4","w7t5","w7t6","w7t8"]],
+["9.3","F","Arch","Caching, rate limits and tests",[
+ ["Cache-aside with Redis","Look in the cache first; on a miss, read the database and store the result. A TTL makes it expire, LRU drops the least recently used. Delete the key when the data changes. Know String, Hash, List, Set and Sorted Set."],
+ ["Rate limiting","A fixed window counts requests per minute. A token bucket refills slowly, so it allows short bursts. Over the limit returns `429`."],
+ ["JUnit and Mockito","Test the service rules with a fake repository: a normal transfer, too little balance, and a repeated idempotency key."]],
+ "10 passing tests, failures included, and you can explain what happens to the cache when a balance changes.",
+ ["When a balance changes, why is deleting the cached value safer than updating it?"],["w5t6.1","w7t0.0","w7t1.0"],["w7t0","w7t1","w7t2","w7t7","w5t6","w5t8"]]]},
+
+{t:"Low-level design and system design",gate:"Code 2 design problems in Java, 90 minutes each, that run from `main`. Then explain 3 systems at a whiteboard, 45 minutes each.",extra:["w7d3","w7d5","w9d0","w9d1","w9d2","w9d3","w9d4","w10d0","w10d1"],topics:[
+["10.1","L","Core","Find bugs by reading",[
+ ["Trace 2 snippets a day","Work through short Java or JavaScript code on paper before running it: loops, recursion, async order and nulls."]],
+ "You regularly spot off-by-one, null and scope bugs on paper.",[],[],["w10t8"]],
+["10.2","F","LLD","Low-level design: 2 classic problems",[
+ ["SOLID in your own code","Find one example of each principle in your Wallet API, or a place that breaks it."],
+ ["5 patterns","Strategy swaps an algorithm, Factory decides what to create, Observer tells others about a change, State changes behaviour by stage, Builder makes complex objects step by step."],
+ ["A 60-minute routine","Agree the scope (10 min), list classes and interfaces (10), write the core (30), then edge cases and a `main` that shows it working (10)."],
+ ["Code both by hand","Parking lot: pricing as a Strategy, and two cars never get one spot. Rate limiter: token bucket and sliding window behind one interface."]],
+ "Both run from `main`, and you can add a new pricing rule or limiter without editing existing code.",[],["w9t2.0","w9t0.0","w9t1.0","w9t3.0"],["w9t0","w9t1","w9t2","w9t3","w9t4","w9t5","w9t6","w9t7","w5t9","w6t9","w7t9","w8t8"]],
+["10.3","F","HLD","System design: 3 core systems",[
+ ["A fixed 45-minute order","Requirements, rough numbers, API, data model, main diagram, then one deep dive with trade-offs."],
+ ["Building blocks","Load balancer, API gateway, cache, queue. Replication copies data for safety and faster reads; sharding splits it to grow. CAP: when the network splits, choose between always answering and always being right."],
+ ["Three systems aloud","A URL shortener, a notification or document pipeline, and a payment wallet with a double-entry ledger and idempotency."]],
+ "Present all 3 aloud, 45 minutes each, without freezing.",[],["w10t0.0","w10t3.0","w10t5.0"],["w10t0","w10t1","w10t2","w10t3","w10t4","w10t5","w10t6","w10t7","w6t6"]]]},
+
+{t:"Working with AI, your stories and your resume",gate:"Finish 1 AI-assisted build, 1 debugging drill and 6 spoken stories, and have two 1-page resumes ready.",extra:["w10d2","w10d3","w10d4","w11d0","w11d1","w11d3","w11d4"],topics:[
+["11.1","L","Core","Keep both languages fresh",[
+ ["15 + 15 minutes a day","One small Java exercise and one small JavaScript or TypeScript exercise, so neither goes rusty."]],
+ "You did both on at least 5 days this week.",[],[],[]],
+["11.2","F","AI","Interview drills for the AI era",[
+ ["Build with AI for 60 minutes","Say your plan first. Catch and fix at least one bug or missed case in what the AI writes. Then close the AI and explain every line."],
+ ["Debug from logs only","Break the wallet 3 ways: a bad setting, an N+1, and a race or null bug. Find each from the stack trace, starting at the last `Caused by`."],
+ ["Review someone's code","Read about 200 lines and look for SQL injection, missing permission checks, null bugs and missing tests."],
+ ["How LLM features work","Tool calling, JSON output checked with Zod, RAG (split text, embed it, search it, add it to the prompt), evals to measure quality, and prompt injection."]],
+ "You have one true story of catching an AI mistake, and can draw RAG in 2 minutes.",[],["w11t0.0","w11t2.0","w11t4.0"],["w11t0","w11t1","w11t2","w11t3","w11t4"]],
+["11.3","F","Career","6 stories and 2 resumes",[
+ ["Six 2-minute stories","Situation, task, action, result. Say “I”, not “we”: hardest bug, taking ownership, a cross-team problem, learning fast, a mistake, a disagreement."],
+ ["“Why this role?”","A positive 45-second answer about the hands-on work you want to own. Never criticise anyone."],
+ ["Two 1-page resumes","A: Java backend, with the Wallet API first. B: full-stack and AI, with NomadAI first. Cut every word you can't defend."]],
+ "All 6 stories told without reading, and both resumes fit one page with working links.",[],["w11t5.0"],["w11t5","w11t6","w11t7"]]]},
+
+{t:"Mock interviews and applications",gate:"Finish 4 full mocks (DSA, low-level design, system design, behavioural), list 30 companies and send 25 or more personal referral requests.",extra:["w12d0","w12d1","w12d2"],topics:[
+["12.1","F","Mock","Four full mocks",[
+ ["DSA, 45 min","2 new mediums in Java. Say the simple solution, then the better one with its complexity, before you code."],
+ ["Low-level design, 90 min","A problem you haven't seen, such as a vending machine or library, with a working `main`."],
+ ["System and project, 45 min","Defend the Wallet API and NomadAI against “why?” and “what breaks at 10 times the traffic?”"],
+ ["Behavioural, 30 min","5 random story questions, plus a 60-second “tell me about yourself”."]],
+ "All 4 done, and your weak spots written down.",[],["w12t0.0","w12t2.0"],["w12t0","w12t1","w12t2","w12t3","w11t8"]],
+["12.2","F","Career","Profile, companies and referrals",[
+ ["Refresh your profiles","LinkedIn headline, About and Featured (Wallet API and NomadAI), plus Naukri and Instahyre."],
+ ["List 30 companies","8 you'd love, 15 good matches, 7 safe. Apply to the good matches first, so early interviews warm you up."],
+ ["Send 25 referral requests","Under 100 words each: who you are, the exact job link, one reason you fit, and your resume."],
+ ["Paperwork and pay","Collect ID, degree and payslips. Look up market pay, then decide your target and the lowest you'd accept."]],
+ "25 requests logged in Applications, and your first interview loop started.",[],["w12t9.0","w12t5.0","w12t6.1"],["w12t4","w12t5","w12t6","w12t7","w12t8","w12t9"]]]}
+];
+/* two deeper tasks that are new in this version: [area, text, links, points + self-check] */
+const NEW_DEEP={
+x1:["React","Custom hooks: write useDebounce and useLocalStorage",[["doc","react.dev: custom hooks","https://react.dev/learn/reusing-logic-with-custom-hooks"]],["A custom hook is a function whose name starts with `use` and which calls other hooks. It shares logic, not state.","`useDebounce` waits until typing stops before it updates. Clear the timer in the effect's clean-up.","`useLocalStorage` reads the saved value once, then saves on every change.","Your todo search uses `useDebounce`, and the list survives a refresh."]],
+x2:["Node","Node streams and buffers: read a large file without loading it all",[["doc","Node.js: how to use streams","https://nodejs.org/en/learn/modules/how-to-use-streams"]],["A buffer is a chunk of raw bytes. A stream passes a big file along chunk by chunk.","Use `pipeline` to join streams, because it handles errors and closes everything.","Backpressure means the reader slows down when the writer can't keep up.","You can count the lines in a 1 GB file while memory use stays low."]]};
+
 /* ---------- items: every tickable thing has one key ----------
-   w1t0 task · w1d0 drill · p:slug first solve · r:slug re-solve · g1 weekly milestone */
-const ITEMS=[];WEEKS.forEach((w,i)=>{w.tasks.forEach((t,j)=>ITEMS.push({id:`w${i+1}t${j}`,w:i+1,kind:"task",tag:t[0],text:t[1],refs:t[2]||[],learn:LEARN[i][j]}));
-  w.drills.forEach((t,j)=>ITEMS.push({id:`w${i+1}d${j}`,w:i+1,kind:"drill",tag:"Question",text:t,refs:[]}));});
-const byId=Object.fromEntries(ITEMS.map(x=>[x.id,x])), bySlug=Object.fromEntries(DSA.map(p=>[p.slug,p]));
-const tk=id=>S.tasks[id]||{}, dk=s=>S.dsa[s]||{};
+   t1.1p0 core point · t1.1x prove-it check · t1.1q0 spoken check · w1d0 more questions · w1t0 deeper task (optional, from the first version)
+   p:slug first solve · r:slug re-solve · g1 weekly milestone. Points can also be shaky: tasks[id].shaky holds the date. */
+const TOPICS=[],ITEMS=[];
+OLD.forEach((w,i)=>w.tasks.forEach((t,j)=>ITEMS.push({id:`w${i+1}t${j}`,kind:"deep",tag:t[0],text:t[1],refs:t[2]||[],learn:LEARN[i][j]})));
+Object.entries(NEW_DEEP).forEach(([id,[tag,text,refs,learn]])=>ITEMS.push({id,kind:"deep",tag,text,refs,learn}));
+const refOf=(r,i)=>{if(typeof r==="string"){const [,w,t,n]=r.match(/^w(\d+)t(\d+)\.(\d+)$/);r=OLD[w-1].tasks[t][2][n];}return[r[0],r[1],r[2],i===0];};
+WEEKS.forEach((w,i)=>{w.topics.forEach(([no,block,area,title,pts,proof,checks,links,deep])=>{const t={no,w:i+1,block,area,title,deep,refs:links.map(refOf)};
+    const add=(k,x)=>{ITEMS.push({id:`t${no}${k}`,w:i+1,topic:t,refs:[],...x});return`t${no}${k}`;};
+    t.points=pts.map((p,j)=>add("p"+j,{kind:"point",tag:area,text:p[0],why:p[1]}));t.proof=add("x",{kind:"proof",tag:"Prove it",text:proof});
+    t.checks=checks.map((q,j)=>add("q"+j,{kind:"check",tag:"Say it",text:q}));TOPICS.push(t);
+    deep.forEach(id=>Object.assign(ITEMS.find(x=>x.id===id),{w:i+1,topic:t}));});
+  w.extra.forEach(id=>{const [,a,b]=id.match(/^w(\d+)d(\d+)$/);ITEMS.push({id,w:i+1,kind:"drill",tag:"Say it",text:OLD[a-1].drills[b],refs:[]});});});
+const byId=Object.fromEntries(ITEMS.map(x=>[x.id,x])), bySlug=Object.fromEntries(DSA.map(p=>[p.slug,p])), CORE=ITEMS.filter(x=>x.kind!=="deep"), DEEP=ITEMS.filter(x=>x.kind==="deep");
+const tk=id=>S.tasks[id]||{}, dk=s=>S.dsa[s]||{}, gk=k=>"v2"+k; /* milestones changed with the new plan, so they are saved under new names */
 const edit=(box,id)=>S[box][id]||(S[box][id]={});
-const isDone=k=>k[1]===":"?!!dk(k.slice(2))[k[0]==="p"?"done":"rev"]:k[0]==="g"?!!obj(S.gates[k]).done:!!tk(k).done;
-const doneOn=k=>k[1]===":"?dk(k.slice(2))[k[0]==="p"?"date":"revDate"]:k[0]==="g"?obj(S.gates[k]).date:tk(k).date;
+const isDone=k=>k[1]===":"?!!dk(k.slice(2))[k[0]==="p"?"done":"rev"]:k[0]==="g"?!!obj(S.gates[gk(k)]).done:!!tk(k).done;
+const doneOn=k=>k[1]===":"?dk(k.slice(2))[k[0]==="p"?"date":"revDate"]:k[0]==="g"?obj(S.gates[gk(k)]).date:tk(k).date;
+const shaky=k=>!!tk(k).shaky&&!isDone(k), worked=k=>isDone(k)||shaky(k)&&tk(k).shaky===iso(today());
 function setDone(k,v){const d=v?iso(today()):"";
   if(k[1]===":"){const s=edit("dsa",k.slice(2));if(k[0]==="p"){s.done=v;s.date=d;if(!v){s.rev=false;s.revDate="";}}else{s.rev=v;s.revDate=d;if(v)s.flag=false;}}
-  else{const s=k[0]==="g"?edit("gates",k):edit("tasks",k);s.done=v;s.date=d;}}
-const PLAN_KEYS=[...ITEMS.map(x=>[x.id,x.w]),...DSA.map(p=>["p:"+p.slug,p.week])];
+  else{const s=k[0]==="g"?edit("gates",gk(k)):edit("tasks",k);s.done=v;s.date=d;if(v)delete s.shaky;}}
+const PLAN_KEYS=[...CORE.map(x=>[x.id,x.w]),...DSA.map(p=>["p:"+p.slug,p.week])];
 const TOTAL=PLAN_KEYS.length, WEEK_N=WEEKS.map((_,i)=>PLAN_KEYS.filter(x=>x[1]===i+1).length);
-const weekDone=n=>PLAN_KEYS.filter(([k,w])=>w===n&&isDone(k)).length, weekPct=n=>Math.floor(100*weekDone(n)/WEEK_N[n-1]);
+const weekDone=n=>PLAN_KEYS.filter(([k,w])=>w===n&&isDone(k)).length;
 const totalDone=()=>PLAN_KEYS.filter(([k])=>isDone(k)).length;
 const dueDate=p=>plus(D8(dk(p.slug).date||iso(today())),7);
 const isDue=p=>{const s=dk(p.slug);return !!s.done&&!s.rev&&dueDate(p)<=today();};
-const flagged=()=>[...ITEMS.filter(x=>tk(x.id).flag),...DSA.filter(p=>dk(p.slug).flag)];
+const flagged=()=>[...ITEMS.filter(x=>tk(x.id).flag||shaky(x.id)),...DSA.filter(p=>dk(p.slug).flag)];
+
+/* ---------- which week is open: 80% of the week's points solid plus its milestone opens the next one ---------- */
+const solid=t=>t.points.filter(isDone).length, allSolid=t=>solid(t)===t.points.length, proven=t=>allSolid(t)&&isDone(t.proof);
+const topicsOf=n=>TOPICS.filter(t=>t.w===n), pointsOf=n=>topicsOf(n).flatMap(t=>t.points), solidIn=n=>pointsOf(n).filter(isDone).length, needIn=n=>Math.ceil(pointsOf(n).length*.8);
+const ready=n=>solidIn(n)>=needIn(n)&&isDone("g"+n);
+function openWeek(){let m=S.from;while(m<12&&ready(m))m++;return m;}
+/* topics in learning order: a week you opened early comes before the ones you skipped */
+const order=()=>{const m=openWeek();return[...TOPICS.filter(t=>t.w>=S.from&&t.w<=m),...TOPICS.filter(t=>t.w<S.from)];};
+const started=t=>[...t.points,t.proof].some(k=>isDone(k)||shaky(k));
+const todo=t=>[...t.points.filter(shaky),...t.points.filter(k=>!isDone(k)&&!shaky(k)),...(isDone(t.proof)?[]:[t.proof])];
+/* one next step: shaky points first, then the topic already started, then a new one */
+function nextUp(){const open=order().filter(t=>!proven(t)),t=open.find(t=>t.points.some(shaky))||open.find(started)||open[0],m=openWeek();
+  if(!t)return isDone("g"+m)?{say:"Every core topic is proven. Keep your interviews and re-solves going."}:{say:`Week ${m}'s topics are all proven. Pass its milestone${m<12?` to open week ${m+1}`:""}.`,week:m};
+  const sh=t.points.filter(shaky),left=t.points.filter(k=>!isDone(k)),name=k=>`“${byId[k].text}”`;
+  return{t,say:sh.length?`Go over ${sh.slice(0,2).map(name).join(" and ")} again, in ${t.title}.`:!left.length?`Do the no-AI check for ${t.title}.`:started(t)?`Finish ${t.title}: ${left.length>2?plural(left.length,"point")+" left, starting with "+name(left[0]):left.map(name).join(" and ")}.`:`Start ${t.title}, with ${name(left[0])}.`};}
 
 /* activity is worked out from the items themselves, so un-ticking always corrects it */
-function activity(){const m={};const add=k=>{const d=doneOn(k);if(isDone(k)&&d)m[d]=(m[d]||0)+1;};
+function activity(){const m={};const add=k=>{const d=isDone(k)?doneOn(k):k[1]!==":"&&shaky(k)?tk(k).shaky:"";if(d)m[d]=(m[d]||0)+1;};
   ITEMS.forEach(x=>add(x.id));DSA.forEach(p=>{add("p:"+p.slug);add("r:"+p.slug);});WEEKS.forEach((_,i)=>add("g"+(i+1)));return m;}
 function streak(a){let d=today(),n=0;if(!a[iso(d)])d=plus(d,-1);while(a[iso(d)]){n++;d=plus(d,-1);}return n;}
 function best(a){let b=0;Object.keys(a).forEach(k=>{if(a[iso(plus(D8(k),-1))])return;let n=0,d=D8(k);while(a[iso(d)]){n++;d=plus(d,1);}b=Math.max(b,n);});return b;}
@@ -773,61 +1071,62 @@ function best(a){let b=0;Object.keys(a).forEach(k=>{if(a[iso(plus(D8(k),-1))])re
 function planned(d){if(d<=0)return 0;let s=0;for(let i=0;i<12;i++){const f=Math.min(1,Math.max(0,(d-i*7)/7));s+=WEEK_N[i]*f;}return s;}
 
 /* ---------- today's plan: picked once a day, then fixed until midnight ---------- */
-function topicPool(){const fw=focusWeek(),dow=today().getDay(),open=ITEMS.filter(x=>x.kind==="task"&&!isDone(x.id));
-  const like=dow===6?["Project","Build","DevOps"]:dow===0?["LLD","HLD","Career","Mock","Work"]:null, hold=["Project","LLD"];
-  const rank=x=>(x.w===fw?0:x.w<fw?10:20+x.w)+(like?(like.includes(x.tag)?0:1):(hold.includes(x.tag)?1:0));
-  return open.sort((a,b)=>rank(a)-rank(b)).map(x=>x.id);}
+const weekend=()=>[0,6].includes(today().getDay());
+const blockPool=b=>order().filter(t=>b==="B"||t.block===b).sort((x,y)=>b==="B"?started(y)-started(x):0).flatMap(todo);
+const gateDue=()=>{const m=openWeek();return solidIn(m)>=needIn(m)&&!isDone("g"+m)?["g"+m]:[];};
 const pools={
+  L:()=>blockPool("L"), F:()=>[...blockPool("F"),...gateDue()], B:()=>[...gateDue(),...blockPool("B")],
+  say:()=>{const m=openWeek(),o=CORE.filter(x=>(x.kind==="check"||x.kind==="drill")&&x.w<=m&&!isDone(x.id)),hot=x=>x.topic?solid(x.topic)*2>=x.topic.points.length?0:2:1;return o.sort((a,b)=>hot(a)-hot(b)).map(x=>x.id);},
   dsa:()=>DSA.filter(p=>!isDone("p:"+p.slug)).map(p=>"p:"+p.slug),
-  redo:()=>DSA.filter(isDue).sort((a,b)=>dueDate(a)-dueDate(b)).map(p=>"r:"+p.slug),
-  topic:topicPool,
-  drill:()=>{const fw=focusWeek();const o=ITEMS.filter(x=>x.kind==="drill"&&!isDone(x.id));return[...o.filter(x=>x.w===fw),...o.filter(x=>x.w<fw),...o.filter(x=>x.w>fw)].map(x=>x.id);}};
-const kindOf=k=>k[1]===":"?(k[0]==="p"?"dsa":"redo"):byId[k]?.kind==="drill"?"drill":"topic";
-const valid=k=>k[1]===":"?!!bySlug[k.slice(2)]:!!byId[k];
-function ensureDaily(){const d=iso(today());if(S.daily&&S.daily.date===d&&S.daily.start===S.start){S.daily.items=S.daily.items.filter(valid);return;}
-  const keep=S.daily&&S.daily.date===d?S.daily.items.filter(k=>valid(k)&&isDone(k)):[];
-  const we=[0,6].includes(today().getDay()),want={dsa:2,redo:3,topic:we?3:1,drill:2},items=[...keep];
-  for(const k in want){let n=want[k]-keep.filter(x=>kindOf(x)===k).length;for(const id of pools[k]()){if(n<=0)break;if(!items.includes(id)){items.push(id);n--;}}}
-  S.daily={date:d,start:S.start,items};save();}
+  redo:()=>DSA.filter(isDue).sort((a,b)=>dueDate(a)-dueDate(b)).map(p=>"r:"+p.slug)};
+const kindOf=k=>k[1]===":"?(k[0]==="p"?"dsa":"redo"):k[0]==="g"?(weekend()?"B":"F"):["check","drill"].includes(byId[k].kind)?"say":weekend()?"B":byId[k].topic.block;
+const valid=k=>k[1]===":"?!!bySlug[k.slice(2)]:/^g\d+$/.test(k)?+k.slice(1)<=12:!!byId[k]&&byId[k].kind!=="deep";
+/* spread what is left of the open week over its remaining days, so a light week with a big build isn't rushed */
+const share=(b,most)=>Math.min(most,Math.max(1,Math.ceil(pools[b]().length/Math.max(1,openWeek()*7-days(D8(S.start),today())))));
+function ensureDaily(){const d=iso(today()),D=S.daily;if(D&&D.date===d&&D.start===S.start&&D.v===2&&D.from===S.from){D.items=D.items.filter(valid);return;}
+  const items=D&&D.date===d?D.items.filter(k=>valid(k)&&worked(k)):[],want=weekend()?{B:share("B",3),say:2,dsa:1,redo:4}:{L:1,F:share("F",pools.L().length?2:3),say:1,dsa:2,redo:3},had=items.filter(k=>D.from===S.from||k[1]===":"); /* opening another week adds fresh points today */
+  for(const k in want){let n=want[k]-had.filter(x=>kindOf(x)===k).length;for(const id of pools[k]()){if(n<=0)break;if(!items.includes(id)){items.push(id);n--;}}}
+  S.daily={v:2,date:d,start:S.start,from:S.from,items};save();}
 
 /* ---------- one way to change anything: snapshot, change, save, say what happened, offer undo ---------- */
 let snap=null,toastT=0;
-function act(msg,fn){snap=JSON.stringify(S);fn();save();render();toast(msg,true);}
-function toast(msg,undo,more=""){const t=$("#toast");t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-undo="1">Undo</button>':more}`;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(hideToast,7000);}
+function act(msg,fn){snap=JSON.stringify(S);fn();save();render();toast(typeof msg==="function"?msg():msg,true);}
+function toast(msg,undo,more=""){if(logOpen())return;const t=$("#toast");t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-undo="1">Undo</button>':more}`;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(hideToast,7000);}
 /* on open or refresh: say whose tracker this is */
 function remind(){const o=PEOPLE.find(p=>p!==ME);toast(`This is ${ME[1]}'s tracker.`,false,`<button data-who="${o[0]}">Switch to ${o[1]}</button>`);}
 function askSwitch(id){const p=person(id),d=$("#ask");if(!p||p===ME||d.open)return;
   $("#askh").textContent=`Switch to ${p[1]}'s tracker?`;$("#askp").textContent=`You're on ${ME[1]}'s tracker now. Everything on it is saved.`;
   $("[data-stay]",d).textContent=`Stay on ${ME[1]}`;const y=$("[data-switch]",d);y.textContent=`Switch to ${p[1]}`;y.dataset.switch=p[0];d.showModal();}
 function switchTo(id){const p=person(id);if(!p||p===ME)return;save();ME=p;KEY=p[2];try{localStorage.setItem(LAST,p[0]);}catch(e){}
-  S=load();snap=null;clearTimeout(toastT);UI.open=null;UI.learn.clear();UI.just=null;UI.party=false;UI.zoom="near";UI.fold=false;go(UI.tab);toast(`Showing ${p[1]}'s tracker.`);}
+  S=load();snap=null;clearTimeout(toastT);UI.open=null;UI.learn.clear();UI.just=null;UI.party=false;UI.zoom="near";go(UI.tab);toast(`Showing ${p[1]}'s tracker.`);}
 function hideToast(){const t=$("#toast");if(t.matches(":hover")||t.contains(document.activeElement)){toastT=setTimeout(hideToast,2000);return;}t.classList.remove("on");}
-function nameOf(k){return k[1]===":"?bySlug[k.slice(2)].title:k[0]==="g"?`Week ${k.slice(1)} milestone`:byId[k].kind==="drill"?"Question":"Task";}
-function tick(k,v){const slug=k[1]===":"?k.slice(2):null;let msg;
-  if(!v)msg=`${nameOf(k)} set back to not done.`;
-  else if(k[0]==="p"&&slug)msg=`${nameOf(k)} solved. Re-solve it from memory on ${short(plus(today(),7))}.`;
-  else if(k[0]==="r"&&slug)msg=`${nameOf(k)} re-solved from memory.`;
-  else if(k[0]==="g")msg=`Week ${k.slice(1)} milestone passed.`;
-  else msg=byId[k].kind==="drill"?"Question answered.":"Task done.";
-  ensureDaily();const was=S.daily.items.every(isDone);
-  UI.sticky.add(slug||k);UI.just=v?k:null;
-  act(msg,()=>{setDone(k,v);UI.party=v&&!was&&S.daily.items.length>0&&S.daily.items.every(isDone);});
+function nameOf(k){return k[1]===":"?bySlug[k.slice(2)].title:k[0]==="g"?`Week ${k.slice(1)} milestone`:{point:"Point",proof:"Check",check:"Question",drill:"Question",deep:"Extra task"}[byId[k].kind];}
+/* run a change, then notice what it opened or finished */
+function change(k,msg,fn){ensureDaily();const was=S.daily.items.every(worked),wk=openWeek(),t=byId[k]?.topic,pr=t&&proven(t);UI.sticky.add(k[1]===":"?k.slice(2):k);
+  act(()=>{const m=openWeek();return m>wk?`Week ${m} is open: ${WEEKS[m-1].t}.`:t&&!pr&&proven(t)?`Topic proven: ${t.title}.`:msg;},()=>{fn();UI.party=!was&&S.daily.items.length>0&&S.daily.items.every(worked);});
   UI.just=null;UI.party=false;}
+function tick(k,v){let msg;const x=byId[k];
+  if(!v)msg=`${nameOf(k)} set back to not done.`;
+  else if(k[1]===":")msg=k[0]==="p"?`${nameOf(k)} solved. Re-solve it from memory on ${short(plus(today(),7))}.`:`${nameOf(k)} re-solved from memory.`;
+  else if(k[0]==="g")msg=`Week ${k.slice(1)} milestone passed.`;
+  else if(x.kind==="point"){const n=x.topic.points.filter(p=>p!==k&&!isDone(p)).length;msg=n?`Solid. ${plural(n,"point")} left in ${x.topic.title}.`:`All points solid. Now do the no-AI check.`;}
+  else msg={proof:"Check done.",deep:"Extra done. It counts toward your streak."}[x.kind]||"Question answered.";
+  UI.just=v?k:null;change(k,msg,()=>setDone(k,v));}
+function setShaky(k){const on=!shaky(k);change(k,on?"Marked shaky. It comes back first tomorrow.":"No longer marked shaky.",()=>{const s=edit("tasks",k);if(on){s.done=false;s.date="";s.shaky=iso(today());}else delete s.shaky;});}
 function flag(box,id){const on=!(S[box][id]||{}).flag;UI.sticky.add(id);act(on?"Added to Revisit.":"Removed from Revisit.",()=>{edit(box,id).flag=on;});}
 
 /* ---------- pieces ---------- */
 const KICON={yt:"play",doc:"book",course:"cap",prac:"code",find:"search"};
 const refPills=r=>r.length?`<div class="refs">${r.map(([k,l,u,top])=>`<a class="ref ${k} ${top?"top":""}" href="${esc(u)}" target="_blank" rel="noopener">${I(KICON[k])}${esc(l)}${top?"<small>Start here</small>":""}</a>`).join("")}</div>`:"";
-const box=(k,label)=>`<input type="checkbox" id="c-${esc(k)}" data-check="${esc(k)}" ${isDone(k)?"checked":""} ${label?`aria-label="${esc(label)}"`:""}>`;
+const box=(k,label,pre="c-")=>`<input type="checkbox" id="${pre}${esc(k)}" data-check="${esc(k)}" ${isDone(k)?"checked":""} ${label?`aria-label="${esc(label)}"`:""}>`;
 const flagBtn=(b,id,on)=>`<button class="flag ${on?"on":""}" data-flag="${b}/${id}" aria-pressed="${on}" title="${on?"On your Revisit list. Click to remove":"Add to your Revisit list"}" aria-label="Revisit">${I("mark")}${on?'<span class="hide-sm">Revisit</span>':""}</button>`;
 const just=k=>UI.just===k?"just":"";
 function stamp(k){const d=doneOn(k);return isDone(k)?`<span class="stamp">${d===iso(today())?"Done today":d?"Done "+short(D8(d)):"Done"}</span>`:"";}
-/* open until the task is ticked; a manual open or close wins */
 const rich=t=>esc(t).replace(/`([^`]+)`/g,"<code>$1</code>");
-const learnBox=x=>{if(!x.learn)return"";const p=x.learn.slice(0,-1),open=UI.learn.has(x.id)?UI.learn.get(x.id):!isDone(x.id)&&!(UI.fold&&UI.tab==="plan");
+const learnBox=x=>{if(!x.learn)return"";const p=x.learn.slice(0,-1),open=!!UI.learn.get(x.id);
   return `<details class="learn" data-learn="${x.id}" ${open?"open":""}><summary>What to learn</summary><ul>${p.map(t=>`<li>${rich(t)}</li>`).join("")}</ul><p>${I("tick")}<span><b>Tick it when:</b> ${rich(x.learn.at(-1))}</span></p></details>`;};
 function itemRow(x,wk){const k=x.id;
-  return `<div class="item ${isDone(k)?"done":""} ${just(k)}">${box(k)}<div class="txt"><label class="label" for="c-${k}"><span class="tag">${esc(x.tag)}</span><span class="w">${esc(x.text)}</span></label>
+  return `<div class="item ${isDone(k)?"done":""} ${just(k)}">${box(k)}<div class="txt"><label class="label" for="c-${k}"><span class="tag">${esc(x.tag)}</span><span class="w">${rich(x.text)}</span></label>
    ${isDone(k)||wk?`<div class="meta">${wk?`<span>Week ${x.w}</span>`:""}${stamp(k)}</div>`:""}${learnBox(x)}${refPills(x.refs)}</div>${flagBtn("tasks",k,!!tk(k).flag)}</div>`;}
 const DN={E:"Easy",M:"Medium",H:"Hard"};
 const lc=p=>`https://leetcode.com/problems/${p.slug}/`;
@@ -845,7 +1144,7 @@ function dsaRow(p,o={}){const s=dk(p.slug),k="p:"+p.slug;
    ${o.note===false?"":`<td class="note2"><textarea rows="1" data-note="${p.slug}" placeholder="Add a note" aria-label="Note for ${esc(p.title)}">\n${esc(s.note)}</textarea></td>`}</tr>`;}
 const dsaHead=(note=true)=>`<tr class="hide-sm"><th aria-label="Solved"></th><th>Problem</th><th>Level</th><th class="hide-sm">Technique</th><th>Re-solve</th><th>Video</th><th aria-label="Revisit"></th>${note?'<th class="hide-sm">Note</th>':""}</tr>`;
 const meter=(n,t)=>`<div class="meter"><i style="width:${t?100*n/t:0}%"></i></div>`;
-const gateRow=n=>`<label class="gate ${just("g"+n)}">${box("g"+n)}<span><b>${isDone("g"+n)?"Milestone passed":"Milestone"}</b>${esc(WEEKS[n-1].gate)}</span></label>`;
+const gateRow=n=>`<label class="gate ${just("g"+n)}">${box("g"+n)}<span><b>${isDone("g"+n)?"Milestone passed":`Week ${n} milestone`}</b>${rich(WEEKS[n-1].gate)}</span></label>`;
 
 /* ---------- calendar ---------- */
 function calendar(a){const st=D8(S.start),first=Object.keys(a).sort()[0];const back=first?Math.max(0,Math.ceil(-days(st,D8(first))/7)):0,b=Math.min(back,8),from=plus(st,-7*b),cols=12+b,t=iso(today());
@@ -889,33 +1188,65 @@ function paceText(){const cw=curWeek(),d=totalDone();if(cw<1)return`The plan sta
   if(cw>12)return d>=TOTAL?"Every item in the plan is done.":`The 12 weeks are up with ${plural(TOTAL-d,"item")} left. Keep going at your own pace.`;
   const gap=d-Math.floor(planned(days(D8(S.start),today())));return gap>0?`You're ${plural(gap,"item")} ahead of plan.`:gap===0?"You're right on plan.":`You're ${plural(-gap,"item")} behind plan. ${Math.ceil(-gap/7)} extra a day closes that in a week.`;}
 
-function renderToday(){ensureDaily();const a=activity(),cw=curWeek(),fw=focusWeek(),t=today(),dow=t.getDay(),we=[0,6].includes(dow),it=S.daily.items,nd=it.filter(isDone).length,full=it.length>0&&nd===it.length;
-  const sect={dsa:["Problems",we?"45 min, timed":"45 min, morning"],redo:["Re-solve","from memory, 20 min each"],topic:[dow===6?"Build":dow===0?"Design and review":"Topic",we?"up to 4 hours":"75 min, evening"],drill:["Say it aloud","10 min, no notes"]};
-  const none={dsa:"Every problem is solved.",redo:"",topic:"Every task in the plan is done.",drill:"Every question is answered."};
-  const row=k=>k[1]===":"?dsaItem(k):itemRow(byId[k]);
-  const blocks=Object.keys(sect).map(s=>{const ks=it.filter(k=>kindOf(k)===s);if(!ks.length&&s==="redo")return"";const more=pools[s]().some(k=>!it.includes(k));
-    return`<section class="block"><div class="bhead"><b>${sect[s][0]}</b><span>${sect[s][1]}</span>${more?`<button class="ghost" data-more="${s}">${I("plus")}Add one</button>`:""}</div>${ks.map(row).join("")||`<div class="empty">${none[s]}</div>`}</section>`;}).join("");
+/* ---------- core plan pieces ---------- */
+const shaker=k=>`<button class="shk ${shaky(k)?"on":""}" data-shk="${k}" aria-pressed="${shaky(k)}" title="${shaky(k)?"Marked shaky. Click to clear":"Can't explain it yet? Mark it shaky and it comes back first tomorrow"}">Shaky</button>`;
+const pointRow=(k,o={})=>{const x=byId[k];return `<div class="item pt ${isDone(k)?"done":""} ${just(k)}">${box(k,"",o.pre)}<div class="txt"><label class="label" for="${o.pre||"c-"}${k}"><b>${rich(x.text)}</b></label>${o.where?`<div class="meta"><span>Week ${x.w}, ${esc(x.topic.title)}</span></div>`:""}<div class="why">${rich(x.why)}</div>${isDone(k)?`<div class="meta">${stamp(k)}</div>`:""}</div>${shaker(k)}</div>`;};
+const anyRow=(k,wk)=>k[1]===":"?dsaItem(k):k[0]==="g"?gateRow(+k.slice(1)):byId[k].kind==="point"?pointRow(k,{where:wk}):itemRow(byId[k],wk);
+const stateOf=t=>proven(t)?`<span class="now ok">Proven</span>`:`<span class="st">${solid(t)} of ${t.points.length} solid${t.points.some(shaky)?`, ${t.points.filter(shaky).length} shaky`:""}</span>`;
+/* a fold remembers being opened or closed for as long as you stay on the page */
+const fold=(key,open,cls,head,body)=>{if(!UI.tp.has(key))UI.tp.set(key,open);return `<details class="${cls}" data-keep="${key}" ${UI.tp.get(key)?"open":""}><summary>${head}</summary>${body}</details>`;};
+function topicCard(t,open){return fold(t.no,open,"topic",`<span class="tname"><span class="tag">${esc(t.area)}</span><b>${esc(t.title)}</b></span>${stateOf(t)}`,`<div class="tbody">${t.points.map(k=>pointRow(k)).join("")}
+   ${t.refs.length?`<h4>Learn it from</h4>${refPills(t.refs)}`:""}<h4>Prove it, with AI off</h4>${itemRow(byId[t.proof])}${t.checks.length?`<h4>Say it aloud in 60 seconds</h4>${t.checks.map(k=>itemRow(byId[k])).join("")}`:""}
+   ${t.deep.length?fold("d"+t.no,false,"deep",`Go deeper: ${plural(t.deep.length,"optional task")}${t.deep.some(isDone)?`, ${t.deep.filter(isDone).length} done`:""}`,t.deep.map(k=>itemRow(byId[k])).join("")):""}</div>`);}
+function weekBody(n,next){const q=CORE.filter(x=>x.kind==="drill"&&x.w===n),ps=DSA.filter(p=>p.week===n),g=[...new Set(ps.map(p=>p.group))];
+  return topicsOf(n).map(t=>topicCard(t,t===next)).join("")+gateRow(n)
+   +fold("q"+n,false,"topic",`<span class="tname"><b>More interview questions</b></span><span class="st">${q.filter(x=>isDone(x.id)).length} of ${q.length}</span>`,`<div class="tbody"><div class="sub">Tick one when you can answer it aloud without notes. Some go back to earlier weeks on purpose, so you don't forget them.</div>${q.map(x=>itemRow(x)).join("")}</div>`)
+   +(ps.length?fold("p"+n,false,"topic",`<span class="tname"><b>Problems: ${esc(g.join(", "))}</b></span><span class="st">${ps.filter(p=>dk(p.slug).done).length} of ${ps.length}</span>`,`<div class="tbody tbl"><table>${dsaHead(false)}${ps.map(p=>dsaRow(p,{note:false})).join("")}</table></div>`)
+    :'<div class="empty">No new problems this week. Clear what is due on Revisit, and do two timed sets: 2 mediums in 45 minutes.</div>');}
+
+/* ---------- what I learned today ---------- */
+const logOpen=()=>$("#log").open;
+function openLog(){const now=["L","F"].map(b=>order().find(t=>t.block===b&&!proven(t))).filter(Boolean);ensureDaily();
+  UI.log=[...new Set([...S.daily.items.filter(k=>byId[k]?.kind==="point"),...ITEMS.filter(x=>shaky(x.id)).map(x=>x.id),...now.flatMap(t=>t.points.filter(k=>!isDone(k)))])];
+  $("#logq").value="";$("#lognote").value=S.log[iso(today())]||"";drawLog();$("#log").showModal();fit();}
+function drawLog(){const w=$("#logq").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const all=w.length?CORE.filter(x=>x.kind==="point"&&w.every(s=>(x.text+" "+x.why+" "+x.topic.title+" "+x.topic.area).toLowerCase().includes(s))).map(x=>x.id):UI.log,ks=all.slice(0,20);
+  $("#loglist").innerHTML=ks.map(k=>pointRow(k,{pre:"l-",where:true})).join("")||`<div class="empty">${w.length?"No point in the plan matches that. Write it in the box below instead.":"Every open point is solid."}</div>`;
+  if(all.length>20)$("#loglist").innerHTML+=`<div class="empty">${all.length-20} more match. Type another word to narrow it down.</div>`;
+  $("#lognext").innerHTML=`<b>Next:</b> ${esc(nextUp().say)}`;}
+
+function renderToday(){ensureDaily();const a=activity(),cw=curWeek(),m=openWeek(),t=today(),we=weekend(),it=S.daily.items,nd=it.filter(worked).length,full=it.length>0&&nd===it.length,nx=nextUp();
+  const list=ks=>{let h="",cur=null;const close=()=>{if(cur&&cur.refs.length)h+=refPills(cur.refs);};
+    ks.forEach(k=>{const x=byId[k],tp=x&&["point","proof"].includes(x.kind)?x.topic:null;if(tp!==cur){close();cur=tp;if(tp)h+=`<div class="tp"><button class="link" data-topic="${tp.no}">${esc(tp.title)}</button>${stateOf(tp)}</div>`;}h+=anyRow(k);});close();return h;};
+  const block=(key,title,sub,kinds,none)=>{const ks=kinds.flatMap(s=>it.filter(k=>kindOf(k)===s)),more=pools[key]().some(k=>!it.includes(k));
+    return `<section class="block"><div class="bhead"><b>${title}</b><span>${sub}</span>${more?`<button class="ghost" data-more="${key}">${I("plus")}Add one</button>`:""}</div>${list(ks)||`<div class="empty">${none}</div>`}</section>`;};
+  const D=block("dsa","Problems in Java",we?"1 hour, AI off, re-solves first":"1 hour, AI off",we?["redo","dsa"]:["dsa","redo"],"Every problem is solved, and nothing is due again today.");
+  const blocks=we?block("B","Build and finish","2 to 3 hours, AI only to review",["B","say"],"Every open topic is proven.")+D
+   :block("L","Language basics","30 to 45 min, AI off",["L"],"The language topics you've opened are proven. Use this time to retype one example from memory.")
+    +block("F","Framework and systems","1.5 to 2 hours, AI hints only after 15 min stuck",["F","say"],"Every open topic is proven.")+D;
   const extra=[...ITEMS.map(x=>x.id),...DSA.flatMap(p=>["p:"+p.slug,"r:"+p.slug])].filter(k=>isDone(k)&&doneOn(k)===iso(t)&&!it.includes(k));
-  const late=ITEMS.filter(x=>x.w<cw&&x.kind==="task"&&!isDone(x.id)).length,st=streak(a),bs=best(a),any=totalDone()>0;
+  const late=TOPICS.filter(x=>x.w<m&&!proven(x)).length,st=streak(a),bs=best(a),any=totalDone()>0,oldN=DEEP.filter(x=>isDone(x.id)).length;
   const old=any&&(!S.lastExport||days(D8(S.lastExport),t)>=7)&&Object.keys(a).length>=3;
   return `${old?`<div class="note"><span>${S.lastExport?`Your last backup was ${short(D8(S.lastExport))}.`:"You haven't backed up yet."} Your progress lives only in this browser.</span><button data-act="export">${I("down")}Back up now</button></div>`:""}
-  <section class="band"><div class="left"><h1>${t.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</h1><div class="sub">${cw<1?`${plural(days(t,D8(S.start)),"day")} until week 1. <button class="link" data-act="startnow">Start today instead</button>`:cw>12?"After week 12: keep the habit going":`Week ${cw} of 12: ${esc(WEEKS[cw-1].t)}`}</div>
-    ${any?"":`<div class="first"><p>New here? Do the first item below, then tick its box. Your line starts to climb, and tomorrow brings a new short list.</p><p><button class="primary" data-act="first">Go to the first item</button><button class="link" data-tab="guide">How this works</button></p></div>`}
+  ${oldN&&!CORE.some(x=>x.topic&&(isDone(x.id)||shaky(x.id)))?`<div class="note"><span><b>The plan is new.</b> It now has 35 core topics, a few points at a time. The ${plural(oldN,"task")} you ticked before ${oldN===1?"is":"are"} saved in the Plan, under “Go deeper”.</span></div>`:""}
+  <section class="band"><div class="left"><h1>${t.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</h1><div class="sub">${cw<1?`${plural(days(t,D8(S.start)),"day")} until week 1. <button class="link" data-act="startnow">Start today instead</button>`:cw>12?"After week 12: keep the habit going":`Calendar week ${cw} of 12`}</div>
+    ${any?"":`<div class="first"><p>New here? Do the first point below, then tick it if you could explain it to a friend, or mark it Shaky if not.</p><p><button class="primary" data-act="first">Go to the first point</button><button class="link" data-tab="guide">How this works</button></p></div>`}
     <div class="segs ${full?"full":""} ${UI.party?"party":""}" aria-hidden="true">${it.map((_,i)=>`<i class="${i<nd?"f":""}" style="--n:${i}"></i>`).join("")}</div>
-    <div class="dayline" aria-live="polite">${full?"That's today's plan done.":nd?`${nd} of ${it.length} done today`:`${plural(it.length,"thing")} to do today`}</div><div class="pace">${full?"Stop here with a clear conscience, or add one more below.":paceText()}</div></div>
+    <div class="dayline" aria-live="polite">${full?"That's today's plan done.":nd?`${nd} of ${it.length} done today`:`${plural(it.length,"thing")} to do today`}</div><div class="pace">${full?"Stop here with a clear conscience, or add one more below.":paceText()}</div>
+    ${any?`<div class="next"><p><b>Next:</b> ${esc(nx.say)}</p><button data-act="log">${I("tick")}Log what I learned</button></div>`:""}</div>
    <div><div class="chead"><b>Your climb: ${totalDone()} of ${TOTAL}</b><span class="seg2" role="group" aria-label="Chart range"><button data-zoom="near" class="${UI.zoom==="near"?"on":""}" aria-pressed="${UI.zoom==="near"}">Now</button><button data-zoom="all" class="${UI.zoom==="all"?"on":""}" aria-pressed="${UI.zoom==="all"}">All 12 weeks</button></span></div><div id="chart"></div></div></section>
-  <div class="cols"><div class="card" id="first" tabindex="-1"><h2>Today's plan for ${ME[1]}</h2>${blocks}${extra.length?`<section class="block"><div class="bhead"><b>Also done today</b></div>${extra.map(row).join("")}</section>`:""}</div>
-   <div class="stack"><div class="card"><h2>${st?`${plural(st,"day")} in a row`:"Start a streak today"}</h2><div class="sub">${st?(a[iso(t)]?bs>st?`Your best is ${plural(bs,"day")}.`:"This is your best run so far.":"Tick one thing today to keep it alive."):"Finish any one thing and today's square fills in."}</div>${calendar(a)}</div>
-    <div class="card"><h2>${cw<1?"Week 1":`Week ${fw}`}: ${weekDone(fw)} of ${WEEK_N[fw-1]}</h2><div class="sub" style="margin:2px 0 12px">${esc(WEEKS[fw-1].t)}</div>${meter(weekDone(fw),WEEK_N[fw-1])}${gateRow(fw)}
-     <p style="margin:14px 0 0"><button class="link" data-goweek="${fw}">Open week ${fw}</button></p>${late?`<p class="small muted" style="margin:10px 0 0">${plural(late,"task")} left over from earlier weeks. They come up here once this week's are done, or you can find them in the Plan.</p>`:""}</div></div></div>`;}
+  <div class="cols"><div class="card" id="first" tabindex="-1"><h2>Today's plan for ${ME[1]}</h2>${blocks}${extra.length?`<section class="block"><div class="bhead"><b>Also done today</b></div>${extra.map(k=>anyRow(k)).join("")}</section>`:""}</div>
+   <div class="stack"><div class="card"><h2>Week ${m}: ${esc(WEEKS[m-1].t)}</h2><div class="sub" style="margin:2px 0 10px">${solidIn(m)} of ${pointsOf(m).length} points solid</div>${meter(solidIn(m),pointsOf(m).length)}<div class="tlist">${topicsOf(m).map(x=>`<div class="tp"><button class="link" data-topic="${x.no}">${esc(x.title)}</button>${stateOf(x)}</div>`).join("")}</div>${it.includes("g"+m)?"":gateRow(m)}
+     ${late?`<p class="small muted" style="margin:10px 0 0">${plural(late,"topic")} from earlier weeks still ${late===1?"needs":"need"} work. Your daily plan brings ${late===1?"it":"them"} back.</p>`:""}</div>
+    <div class="card"><h2>${st?`${plural(st,"day")} in a row`:"Start a streak today"}</h2><div class="sub">${st?(a[iso(t)]?bs>st?`Your best is ${plural(bs,"day")}.`:"This is your best run so far.":"Tick one thing today to keep it alive."):"Finish any one thing and today's square fills in."}</div>${calendar(a)}</div></div></div>`;}
 
-function renderPlan(){const cw=curWeek();if(!UI.open)UI.open=new Set([focusWeek()]);
-  return `<div class="head"><h1>The 12-week plan</h1><span class="sub">${WEEKS.filter((_,i)=>isDone("g"+(i+1))).length} of 12 milestones passed</span><button class="ghost foldall" data-act="foldall">${UI.fold?"Show learning points":"Hide learning points"}</button></div>`+WEEKS.map((w,i)=>{const n=i+1,its=ITEMS.filter(x=>x.w===n),ps=DSA.filter(p=>p.week===n),g=[...new Set(ps.map(p=>p.group))];
-   return `<details class="week" ${UI.open.has(n)?"open":""} data-week="${n}"><summary><span class="wk">Week ${n}</span><span class="wtitle">${esc(w.t)}${n===cw?'<span class="now">This week</span>':""}${isDone("g"+n)?'<span class="now ok">Passed</span>':""}<span class="sub">${weekRange(n)}</span></span>
-     <span class="wbar">${weekDone(n)} of ${WEEK_N[i]}${meter(weekDone(n),WEEK_N[i])}</span></summary>
-     <div class="wbody">${gateRow(n)}<h3>Tasks</h3>${its.filter(x=>x.kind==="task").map(x=>itemRow(x)).join("")}
-      <h3>Interview questions</h3><div class="sub">Tick one when you can answer it aloud without notes.</div>${its.filter(x=>x.kind==="drill").map(x=>itemRow(x)).join("")}
-      <h3>Problems${g.length?": "+esc(g.join(", ")):""}</h3>${ps.length?`<div class="tbl"><table>${dsaHead(false)}${ps.map(p=>dsaRow(p,{note:false})).join("")}</table></div>`:'<div class="empty">No new problems this week. Re-solve what is on your Revisit list and do two timed sets: 2 mediums in 45 minutes.</div>'}</div></details>`;}).join("");}
+function renderPlan(){const cw=curWeek(),m=openWeek(),nx=nextUp().t;if(!UI.open)UI.open=new Set();
+  const lock=m<12?`<div class="lock"><p><b>Week ${m+1} opens</b> when ${needIn(m)} of this week's ${pointsOf(m).length} points are solid (${solidIn(m)} now) and the milestone is passed${isDone("g"+m)?" (done)":""}.</p><button data-open="${m+1}">Open week ${m+1} now</button></div>`:"";
+  return `<div class="head"><h1>Week ${m}: ${esc(WEEKS[m-1].t)}</h1><span class="sub">${weekRange(m)}</span></div>${weekBody(m,nx?.w===m?nx:null)}${lock}
+  ${fold("road",false,"road",`<h2>Roadmap: all 12 weeks</h2><span class="st">${WEEKS.filter((_,i)=>isDone("g"+(i+1))).length} of 12 milestones passed</span>`,WEEKS.map((w,i)=>{const n=i+1,shut=n>m;
+   return `<details class="week" ${UI.open.has(n)?"open":""} data-week="${n}"><summary><span class="wk">Week ${n}</span><span class="wtitle">${esc(w.t)}${n===m?'<span class="now">You are here</span>':""}${isDone("g"+n)?'<span class="now ok">Passed</span>':""}<span class="sub">${weekRange(n)}${n===cw&&n!==m?", this calendar week":""}</span></span>
+     <span class="wbar">${shut&&!weekDone(n)?"Not open yet":`${weekDone(n)} of ${WEEK_N[i]}${meter(weekDone(n),WEEK_N[i])}`}</span></summary>
+     <div class="wbody">${n===m?`<p class="empty">This week is shown at the top of the page.</p>`:shut?`<p><b>Milestone:</b> ${rich(w.gate)}</p><p class="sub">Its topics stay hidden until you get here, so this week has your full attention.</p><button data-open="${n}">Open week ${n} now</button>`:`${ready(n)?"":`<p><button data-open="${n}">Go back to week ${n}</button></p>`}${weekBody(n,nx?.w===n?nx:null)}`}</div></details>`;}).join(""))}`;}
 
 function dsaTable(){const f=UI.filter,q=UI.q.trim().toLowerCase();
   const pass=p=>{const s=dk(p.slug);if(q&&!(p.title+" "+p.group+" "+p.tech).toLowerCase().includes(q))return false;if(f!=="all"&&UI.sticky.has(p.slug))return true;
@@ -929,20 +1260,21 @@ function renderDSA(){const c={all:DSA.length,todo:DSA.filter(p=>!dk(p.slug).done
    <div class="card tbl" id="dsaTable" style="padding:4px 10px">${dsaTable()}</div>
    <p class="muted small" style="max-width:72ch">Tick a problem after your first clean solve in Java. A week later it asks to be re-solved, from memory, in under 20 minutes. Try for 20 minutes before you open a video.</p>`;}
 
-function renderRevisit(){const fl=ITEMS.filter(x=>tk(x.id).flag||UI.sticky.has(x.id)&&UI.seen?.has(x.id)),fp=DSA.filter(p=>dk(p.slug).flag||UI.sticky.has(p.slug)&&UI.seen?.has(p.slug)),due=DSA.filter(p=>isDue(p)||UI.sticky.has(p.slug)&&UI.seen?.has("r:"+p.slug));
+function renderRevisit(){const fl=ITEMS.filter(x=>tk(x.id).flag||shaky(x.id)||UI.sticky.has(x.id)&&UI.seen?.has(x.id)).sort((a,b)=>(b.kind==="point")-(a.kind==="point")),fp=DSA.filter(p=>dk(p.slug).flag||UI.sticky.has(p.slug)&&UI.seen?.has(p.slug)),due=DSA.filter(p=>isDue(p)||UI.sticky.has(p.slug)&&UI.seen?.has("r:"+p.slug));
   UI.seen=UI.seen||new Set();fl.forEach(x=>UI.seen.add(x.id));fp.forEach(p=>UI.seen.add(p.slug));due.forEach(p=>UI.seen.add("r:"+p.slug));
-  return `<div class="head"><h1>Revisit</h1><span class="sub">What hasn't stuck yet, and what's due again</span></div><div class="cols"><div class="card"><h2>Topics and questions</h2>${fl.map(x=>itemRow(x,true)).join("")||'<div class="empty">Nothing here yet. When a topic or question hasn\'t stuck, click its bookmark and it waits here with its links. Click the bookmark again once you\'ve got it.</div>'}</div>
+  return `<div class="head"><h1>Revisit</h1><span class="sub">What hasn't stuck yet, and what's due again</span></div><div class="cols"><div class="card"><h2>Shaky points and bookmarks</h2>${fl.map(x=>anyRow(x.id,true)).join("")||'<div class="empty">Nothing here yet. Mark a point Shaky, or bookmark a question, and it waits here until you\'ve got it.</div>'}</div>
    <div class="stack"><div class="card"><h2>Due to re-solve</h2>${due.map(p=>dsaItem("r:"+p.slug)).join("")||'<div class="empty">Nothing due. Problems come back 7 days after you first solve them.</div>'}</div>
    <div class="card"><h2>Bookmarked problems</h2>${fp.map(p=>dsaItem("p:"+p.slug)).join("")||'<div class="empty">No problems bookmarked.</div>'}</div></div></div>`;}
 
-function renderProgress(){const a=activity(),st=streak(a),tasks=ITEMS.filter(x=>x.kind==="task"),n=l=>l.filter(x=>isDone(x.id)).length,act7=Object.entries(a).filter(([d])=>days(D8(d),today())<7&&D8(d)<=today()).reduce((s,x)=>s+x[1],0);
-  const names={Java:"Java",Spring:"Spring Boot",SQL:"SQL and PostgreSQL",API:"API design",Test:"Testing",Kafka:"Kafka",Arch:"Architecture",DevOps:"Docker, Kubernetes, deploy",JS:"JavaScript, React, Next.js",LLD:"Low-level design",HLD:"System design",AI:"AI-era skills",Project:"Projects",Build:"Hands-on builds",Tools:"Tools",Career:"Career",Mock:"Mock interviews",Work:"Reading real code",DSA:"DSA review"};
-  const bars=l=>`<div class="bars">${l.map(([x,d,t])=>`<span>${esc(x)}</span>${meter(d,t)}<span>${d} of ${t}</span>`).join("")}</div>`;
+function renderProgress(){const a=activity(),st=streak(a),n=l=>l.filter(x=>isDone(x.id)).length,of=(...k)=>CORE.filter(x=>k.includes(x.kind)),act7=Object.entries(a).filter(([d])=>days(D8(d),today())<7&&D8(d)<=today()).reduce((s,x)=>s+x[1],0);
+  const names={Java:"Java",Spring:"Spring Boot",SQL:"SQL",Kafka:"Kafka",Arch:"Caching and testing",DevOps:"Docker",JS:"JavaScript and TypeScript",React:"React and Next.js",Node:"Node.js and Express",LLD:"Low-level design",HLD:"System design",AI:"Working with AI",Project:"Your own projects",Core:"Daily drills",Career:"Career",Mock:"Mock interviews"};
+  const bars=l=>`<div class="bars">${l.map(([x,d,t])=>`<span>${esc(x)}</span>${meter(d,t)}<span>${d} of ${t}</span>`).join("")}</div>`,row=(l,...k)=>[l,n(of(...k)),of(...k).length],logs=Object.keys(S.log).sort().reverse();
   return `<div class="head"><h1>Progress</h1><span class="sub">${totalDone()} of ${TOTAL} items done. ${esc(paceText())}</span></div>
   <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))"><div class="stack"><div class="card"><h2>Activity</h2><div class="sub">${plural(act7,"thing")} done in the last 7 days. Current streak ${plural(st,"day")}, best ${plural(best(a),"day")}.</div>${calendar(a)}</div>
    <div class="card"><h2>Week by week</h2><div class="tbl" style="margin-top:6px"><table><tr><th>Week</th><th class="n">Done</th><th class="n">Planned</th><th>Milestone</th></tr>${WEEKS.map((w,i)=>`<tr><td><button class="link" data-goweek="${i+1}">Week ${i+1}</button><span class="hide-sm muted small"> ${weekRange(i+1)}</span></td><td class="n">${weekDone(i+1)}</td><td class="n">${WEEK_N[i]}</td><td>${isDone("g"+(i+1))?'<span class="stamp">Passed</span>':'<span class="muted">Not yet</span>'}</td></tr>`).join("")}</table></div></div>
-   <div class="card"><h2>By type</h2>${bars([["Tasks",n(tasks),tasks.length],["Interview questions",n(ITEMS.filter(x=>x.kind==="drill")),ITEMS.length-tasks.length],["Problems solved",DSA.filter(p=>dk(p.slug).done).length,DSA.length],["Problems re-solved",DSA.filter(p=>dk(p.slug).rev).length,DSA.length]])}</div></div>
-   <div class="stack"><div class="card"><h2>By skill</h2>${bars([...new Set(tasks.map(x=>x.tag))].map(t=>{const l=tasks.filter(x=>x.tag===t);return[names[t]||t,n(l),l.length];}))}</div>
+   ${logs.length?`<div class="card logs"><h2>What you wrote down</h2>${logs.map(d=>`<p><b>${short(D8(d))}</b>${esc(S.log[d])}</p>`).join("")}</div>`:""}</div>
+   <div class="stack"><div class="card"><h2>By type</h2>${bars([["Topics proven",TOPICS.filter(proven).length,TOPICS.length],row("Points solid","point"),row("No-AI checks","proof"),row("Interview questions","check","drill"),["Problems solved",DSA.filter(p=>dk(p.slug).done).length,DSA.length],["Problems re-solved",DSA.filter(p=>dk(p.slug).rev).length,DSA.length],["Optional deeper tasks",n(DEEP),DEEP.length]])}</div>
+   <div class="card"><h2>By skill</h2><div class="sub">Core points you've marked solid.</div>${bars([...new Set(TOPICS.map(t=>t.area))].map(x=>{const l=TOPICS.filter(t=>t.area===x);return[names[x]||x,l.reduce((s,t)=>s+solid(t),0),l.reduce((s,t)=>s+t.points.length,0)];}))}</div>
    <div class="card"><h2>By problem pattern</h2>${bars(DSA_GROUPS.map(([g])=>{const l=DSA.filter(p=>p.group===g);return[g,l.filter(p=>dk(p.slug).done).length,l.length];}))}</div></div></div>`;}
 
 const resCard=([h,sub,l],i)=>`<section class="card res" style="order:${i}"><h2>${esc(h)}</h2><div class="sub">${esc(sub)}</div><ul>${l.map(([k,t,u,why,top,price])=>`<li><span class="k ${k}">${I(KICON[k])}</span><div><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>${top?'<span class="pill">Start here</span>':""}${price==="paid"?'<span class="pill paid">Paid book</span>':""}<span class="why">${esc(why)}</span></div></li>`).join("")}</ul></section>`;
@@ -965,9 +1297,11 @@ const stages=()=>{const c=STAGES.map(s=>[s,S.apps.filter(a=>(a.stage||"Wishlist"
 function renderApps(){const F=[["co","Company","text"],["role","Role","text"],["src","Referral or portal","text"],["stage"],["date","Date","date"],["pay","₹ lakh a year","text"],["notes","Rounds, contacts, next step","long"]];
   return `<div class="head"><h1>Applications</h1><span class="sub">Start in week 12, or as soon as a referral comes up. Saved only in this browser.</span></div><div class="card">${S.apps.length?`<div class="stages" id="stages">${stages()}</div><div class="tbl" style="margin:12px 0"><table class="apps"><tr class="h"><th>Company</th><th>Role</th><th>Source</th><th>Stage</th><th>Date</th><th>Pay</th><th>Notes</th><th></th></tr>${S.apps.map((a,i)=>`<tr>${F.map(([f,l,t])=>f==="stage"?`<td><select data-app="${i}" data-f="stage" aria-label="Stage">${STAGES.map(s=>`<option ${a.stage===s?"selected":""}>${s}</option>`).join("")}</select></td>`:t==="long"?`<td class="note2"><textarea rows="1" data-app="${i}" data-f="${f}" placeholder="${l}" aria-label="${l}">\n${esc(a[f])}</textarea></td>`:`<td class="${t==="text"?"note2":""}"><input type="${t}" data-app="${i}" data-f="${f}" value="${esc(a[f])}" placeholder="${l}" aria-label="${l}"></td>`).join("")}<td><button class="ghost" data-del="${i}" aria-label="Delete ${esc(a.co||"this row")}" title="Delete">${I("x")}</button></td></tr>`).join("")}</table></div>`:'<div class="empty">No companies yet. Add each one you\'re considering, then move it along from Wishlist to Offer.</div>'}<button class="primary" data-act="addapp">${I("plus")}Add company</button></div>`;}
 
-function renderGuide(){return `<div class="card prose"><h2>What to do each day</h2><p>Open Today. It picks a short plan each morning and keeps it fixed until midnight, so what you tick stays where it is. Want more? Use “Add one”.</p>
- <ul><li><b>Weekday mornings, 45 min:</b> 2 problems in Java with AI turned off. Say the time and space complexity before you submit.</li><li><b>Weekday evenings, 75 min:</b> one topic. Open the “Start here” link first.</li><li><b>Saturday, about 4.5 hours:</b> build the Wallet API by hand, plus one timed set of 2 mediums.</li><li><b>Sunday, about 4.5 hours:</b> a design problem from week 5 on, re-solves, and the week's questions.</li></ul>
- <h2>What each control does</h2><ul><li><b>What to learn:</b> every task has two or three points on what to study, then a line that tells you when you know it well enough to tick. Click the heading to fold it away.</li><li><b>Tick box:</b> marks it done and dates it. Ticked by mistake? Click Undo, or untick it.</li><li><b>Bookmark:</b> puts anything you need to go over again on Revisit.</li><li><b>Re-solve date:</b> appears once a problem is solved. A week later it's due; solve it from memory in under 20 minutes, then mark it.</li><li><b>Notes:</b> a long note shows its first two lines. Point at it to read all of it, or click it to open and edit. Press Enter for a new line.</li><li><b>Milestone:</b> one test per week. Tick it only when you can really do it. These matter more than the count.</li><li><b>Your climb:</b> the green line is what you've done and the dashed line is the plan.</li></ul>
+function renderGuide(){return `<div class="card prose"><h2>What to do each day</h2><p>Open Today and do the three blocks. The list is picked in the morning and stays fixed until midnight. Want more? Use “Add one”.</p>
+ <ul><li><b>Language basics, 30 to 45 min:</b> one small point, typed by hand with AI off.</li><li><b>Framework and systems, 1.5 to 2 hours:</b> two points, a tiny working example, and one question answered aloud. Ask AI for a hint only after 15 minutes stuck.</li><li><b>Problems in Java, 1 hour:</b> 2 problems with AI off, plus any re-solves that are due. Say the time and space complexity before you submit.</li><li><b>Weekends, 3 to 4 hours in total:</b> finish the week's topics, build the milestone, and clear your re-solves. Keep Sunday evening free.</li></ul>
+ <p>Short on time? Do one point and one problem. A small day still counts.</p>
+ <h2>How a topic works</h2><ul><li><b>Points:</b> tick one when you could explain it to a friend. Not there yet? Mark it <b>Shaky</b>, and it comes back first tomorrow. Being honest never hurts your daily count.</li><li><b>Prove it:</b> one thing to do with AI off. A topic is proven when every point is solid and this is done.</li><li><b>Go deeper:</b> optional tasks for when the basics feel easy, or a job you want asks for more. They count toward your streak, not the plan.</li><li><b>Next week opens</b> when 80% of this week's points are solid and its milestone is passed. You can always open it early from the Plan.</li></ul>
+ <h2>What each control does</h2><ul><li><b>Log what I learned:</b> an end-of-day check-in. Mark points solid or shaky, add a note, and see the one thing to do next. Notes are kept on the Progress page.</li><li><b>Tick box:</b> marks it done and dates it. Ticked by mistake? Click Undo, or untick it.</li><li><b>Bookmark:</b> puts a question, task or problem on Revisit.</li><li><b>Re-solve date:</b> appears once a problem is solved. A week later it's due; solve it from memory in under 20 minutes, then mark it.</li><li><b>Notes:</b> a long note shows its first two lines. Point at it to read all of it, or click it to open and edit. Press Enter for a new line.</li><li><b>Your climb:</b> the green line is what you've done and the dashed line is the plan.</li></ul>
  <h2>Two trackers</h2><p>Pjpants and Anfrock each have a full tracker. Click a name at the top, then confirm, to switch. A reminder shows whose tracker is open each time you load the page. Ticks, notes, applications, start date and backups are separate. Both are saved in this browser, so someone on another device won't see them.</p>
  <h2>Keep your progress safe</h2><p>Progress is saved in this browser on this device. Back up each tracker weekly from Settings, top right, and restore that file to move to another device. Clearing your browser data erases it.</p>
  <h2>Learning while you use AI tools</h2><ol><li>Write the API contract, schema and edge cases yourself before you prompt.</li><li>Spend 20 minutes on a bug alone before you paste it into an AI.</li><li>Never accept a diff you can't explain line by line.</li><li>Write the Wallet API's core by hand. Use AI afterwards for review and boilerplate.</li></ol>
@@ -975,18 +1309,18 @@ function renderGuide(){return `<div class="card prose"><h2>What to do each day</
 
 /* ---------- render ---------- */
 const VIEWS={today:renderToday,plan:renderPlan,dsa:renderDSA,revisit:renderRevisit,progress:renderProgress,learn:renderLearn,hunt:renderHunt,apps:renderApps,guide:renderGuide};
-const sig=el=>{if(!el||!el.dataset)return null;for(const k of ["check","flag","re","more","filter","zoom","goweek","act","tab","who","note"])if(el.dataset[k]!==undefined)return`[data-${k}="${CSS.escape(el.dataset[k])}"]`;return null;};
+const sig=el=>{if(!el||!el.dataset)return null;for(const k of ["check","shk","open","topic","flag","re","more","filter","zoom","goweek","act","tab","who","note"])if(el.dataset[k]!==undefined)return`[data-${k}="${CSS.escape(el.dataset[k])}"]`;return null;};
 let shown=null;
 function render(){const f=sig(document.activeElement),th=S.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
   document.documentElement.dataset.theme=th;$("#theme").innerHTML=I(th==="dark"?"sun":"moon");$("#theme").title=$("#theme").ariaLabel=th==="dark"?"Switch to light mode":"Switch to dark mode";
   $("#start").value=S.start;$("#backed").textContent=S.lastExport?`Last backup: ${short(D8(S.lastExport))}.`:"No backup yet.";
   document.title=`${ME[1]} · Switch Tracker`;$("#who").innerHTML=PEOPLE.map(p=>`<button data-who="${p[0]}" class="${p===ME?"on":""}" aria-pressed="${p===ME}">${p[1]}</button>`).join("");$("#setwho").textContent=`${ME[1]}'s settings`;
   renderTabs();$("#view").innerHTML=(storageOK?"":'<div class="note">This browser is blocking storage, so your progress won\'t be kept after you close the page. Open the tracker in a normal window, or download a backup from Settings.</div>')+VIEWS[UI.tab]();
-  drawChart();peek();held=null;shown=iso(today());if(f)$(f)?.focus({preventScroll:true});fit();}
+  drawChart();peek();held=null;shown=iso(today());if(logOpen())drawLog();if(f)$(f,logOpen()?$("#log"):document)?.focus({preventScroll:true});fit();}
 /* Notes: two lines at rest, the full text on hover (a card over the box) or while editing (the box itself grows). */
 const REST=56;
 function fit(one){const y=scrollY,L=(one?[one]:[...document.querySelectorAll("textarea")]).filter(t=>t.offsetParent);
-  L.forEach(t=>{t.classList.toggle("open",t===document.activeElement||t===held);t.style.height="";});
+  L.forEach(t=>{t.classList.toggle("open",t===document.activeElement||t===held||t.id==="lognote");t.style.height="";});
   const H=L.map(t=>t.value?t.scrollHeight+2:0);
   L.forEach((t,i)=>{const open=t.classList.contains("open"),more=!open&&H[i]>REST;t.classList.toggle("more",more);t.style.height=H[i]?(more?REST:Math.max(36,H[i]))+"px":"";if(!open)t.scrollTop=0;});
   if(scrollY!==y)scrollTo(0,y);}
@@ -994,18 +1328,20 @@ let held=null,pressed=false;
 function peek(t){const p=$("#peek");if(!t){p.classList.remove("on");return;}
   const r=t.getBoundingClientRect(),w=Math.min(Math.max(r.width,380),innerWidth-16);p.textContent=t.value;p.style.width=w+"px";
   p.style.left=Math.max(8,Math.min(r.right-w,innerWidth-w-8))+"px";p.style.top=Math.max(8,Math.min(r.top,innerHeight-p.offsetHeight-8))+"px";p.classList.add("on");}
-function go(tab,week){UI.tab=VIEWS[tab]?tab:"today";UI.sticky.clear();UI.seen=null;UI.filter="all";UI.q="";UI.lq="";UI.area=null;if(week)UI.open=new Set([week]);
+function go(tab,week){UI.tab=VIEWS[tab]?tab:"today";UI.sticky.clear();UI.seen=null;UI.filter="all";UI.q="";UI.lq="";UI.area=null;UI.tp.clear();UI.open=week?new Set([week]):null;if(week&&week!==openWeek())UI.tp.set("road",true);
   if(location.hash.slice(1)!==UI.tab)try{history.pushState(null,"","#"+UI.tab)}catch(e){}
-  tip();render();scrollTo(0,0);if(week)$(`details.week[data-week="${week}"]`)?.scrollIntoView();}
+  tip();render();scrollTo(0,0);if(week&&week!==openWeek())$(`details.week[data-week="${week}"]`)?.scrollIntoView();}
+function goTopic(no){const t=TOPICS.find(x=>x.no===no);go("plan",t.w);TOPICS.forEach(x=>UI.tp.set(x.no,x===t));render();$(`[data-keep="${no}"]`)?.scrollIntoView({block:"start"});}
 
 /* ---------- events ---------- */
 function exportFile(){S.lastExport=iso(today());save();const u=URL.createObjectURL(new Blob([JSON.stringify({who:ME[0],...S},null,1)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=`switch-tracker-${ME[0]}-${iso(today())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);render();toast(`${ME[1]}'s backup downloaded. Keep the file somewhere safe.`);}
 const ACTS={export:exportFile,import:()=>$("#importFile").click(),startnow:()=>act("Week 1 starts today.",()=>{S.start=iso(today());UI.open=null;}),
   first:()=>{const c=$("#first [data-check]:not(:checked)");if(!c)return;c.closest(".item").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});c.focus({preventScroll:true});},
-  foldall:()=>{UI.fold=!UI.fold;UI.learn.clear();render();},
+  log:openLog,logdone:()=>$("#log").close(),
   addapp:()=>{act("Company added.",()=>S.apps.push({stage:"Wishlist",date:iso(today())}));$(`[data-app="${S.apps.length-1}"]`)?.focus();}};
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
-  if(d.tab)go(d.tab);else if(d.goweek)go("plan",+d.goweek);
+  if(d.tab)go(d.tab);else if(d.goweek)go("plan",+d.goweek);else if(d.topic)goTopic(d.topic);else if(d.shk)setShaky(d.shk);
+  else if(d.open){const n=+d.open;act(`Week ${n} is now your current week.`,()=>{S.from=n;UI.tp.clear();UI.open=null;});scrollTo(0,0);}
   else if(d.flag){const [b,id]=d.flag.split("/");flag(b,id);}
   else if(d.re)tick("r:"+d.re,!isDone("r:"+d.re));
   else if(d.more){const k=pools[d.more]().find(k=>!S.daily.items.includes(k));if(k)act("Added to today.",()=>{S.daily.items.push(k);});}
@@ -1024,6 +1360,8 @@ document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
   else if(t.id==="start"){if(isDate(t.value)&&t.value!==S.start){const v=t.value;act(`Week 1 starts ${short(D8(v))}.`,()=>{S.start=v;UI.open=null;});}}
   else if(t.id==="importFile"&&t.files[0])t.files[0].text().then(x=>{let o;try{o=JSON.parse(x);}catch(_){}if(!o||typeof o.tasks!=="object"||typeof o.dsa!=="object"||!o.tasks||!o.dsa){toast("That file isn't a tracker backup. Choose a .json file you downloaded from here.");return;}const from=person(o.who);if(from&&from!==ME){toast(`That backup is ${from[1]}'s. Switch to ${from[1]} first, then restore it.`);return;}act(`${ME[1]}'s backup restored.`,()=>{S=clean(o);});}).finally(()=>{t.value="";});});
 document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(t.matches("textarea"))fit(t);
+  if(t.id==="logq")drawLog();
+  if(d.log){const k=iso(today());if(t.value.trim())S.log[k]=t.value;else delete S.log[k];snap=null;save();}
   if(t.id==="lq"){UI.lq=t.value;$("#links").innerHTML=linkList();}
   if(t.id==="q"){UI.q=t.value;$("#dsaTable").innerHTML=dsaTable();fit();}
   else if(d.note!==undefined){edit("dsa",d.note).note=t.value;snap=null;save();}
@@ -1032,7 +1370,9 @@ document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(t.matches(
 document.addEventListener("toggle",e=>{const t=e.target;if(t.matches?.("details.week")&&t.isConnected&&UI.open)UI.open[t.open?"add":"delete"](+t.dataset.week);},true);
 /* remember a manual open or close; the toggle event also fires on redraw, so listen to the click */
 $("#tabs").addEventListener("scroll",navEdges,{passive:true});addEventListener("resize",navEdges);
-document.addEventListener("click",e=>{const d=e.target.closest?.("details.learn>summary")?.parentNode;if(d)UI.learn.set(d.dataset.learn,!d.open);});
+document.addEventListener("click",e=>{const d=e.target.closest?.("details.learn>summary")?.parentNode;if(d)UI.learn.set(d.dataset.learn,!d.open);
+  const k=e.target.closest?.("summary")?.parentNode;if(k?.dataset.keep)UI.tp.set(k.dataset.keep,!k.open);});
+$("#log").addEventListener("close",()=>render());
 document.addEventListener("pointerover",e=>{const t=e.target.closest?.("[data-tip]");if(t){const r=t.getBoundingClientRect();tip(esc(t.dataset.tip),r.left,r.top);}else if(!e.target.closest?.("#chart"))tip();});
 addEventListener("popstate",()=>{const h=location.hash.slice(1)||"today";if(h!==UI.tab)go(h);});
 addEventListener("storage",e=>{if(e.key===KEY||e.key===null){S=load();snap=null;render();}});
