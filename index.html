@@ -137,6 +137,10 @@
   /* core topics */
   .pt .why{color:var(--ink-2);font-size:15px;line-height:1.55;max-width:70ch;margin-top:2px} .item.done.pt .why{color:var(--muted)}
   .why code,.w code,.label code,.gate code,.wbody code{font-size:.89em;padding:1px 5px;border-radius:4px;background:var(--panel-2);color:inherit;overflow-wrap:anywhere} .gate code{background:color-mix(in srgb,var(--accent) 13%,transparent)}
+  .how{margin:8px 0 6px;color:var(--ink-2);font-size:14.5px;max-width:66ch} .how .dash{border-bottom:1px dashed var(--accent)}
+  .term{display:inline;min-height:0;padding:1px 5px;font:.89em ui-monospace,SFMono-Regular,Menlo,monospace;border:0;border-bottom:1px dashed var(--accent);border-radius:4px;background:var(--panel-2);color:inherit;overflow-wrap:anywhere;text-align:left} .term:hover{background:var(--accent-soft);color:var(--ink)} .term:active{transform:none}
+  .term.word{font:inherit;padding:0;background:none;border-radius:0} .term.word:hover{background:none;color:var(--accent)}
+  button.ref{min-height:0;cursor:pointer} .ref.ask svg,.vid.ask{color:var(--accent)} button.vid{border:0;background:none;min-height:0} .learnit{white-space:nowrap} #setup select{width:100%;margin-bottom:16px}
   .shk{flex:none;font-size:13px;min-height:30px;padding:2px 10px;border-color:var(--line);background:none;color:var(--muted)} .shk:hover{color:var(--ink)}
   .shk.on{background:var(--warn-soft);border-color:var(--warn-line);color:var(--warn);font-weight:600}
   .st{color:var(--muted);font-size:13.5px;white-space:nowrap}
@@ -228,6 +232,8 @@
 <div id="setup" popover aria-label="Settings">
   <b id="setwho"></b>
   <label for="start">Week 1 starts on</label><input type="date" id="start" min="2025-01-01" max="2099-12-31"><p class="sub">Monday works best. Your ticks stay as they are if you change it.</p>
+  <label for="aipick">“Ask AI” opens</label><select id="aipick"><option value="claude">Claude</option><option value="chatgpt">ChatGPT</option><option value="gemini">Gemini (you paste)</option><option value="copy">Nothing, just copy</option></select>
+  <label for="perday">Problems a day</label><select id="perday"><option value="2">2, about 1 hour</option><option value="3">3, about 1.5 hours</option></select>
   <label>Backup</label><div class="sub" id="backed"></div><div class="row"><button data-act="export">Download</button><button data-act="import">Restore</button></div>
 </div>
 <input type="file" id="importFile" accept=".json,application/json" hidden aria-label="Backup file">
@@ -241,6 +247,7 @@
 <script>
 /* ---------- icons (authored, 24px grid, 1.8 stroke) ---------- */
 const P={
+ chat:'<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 9h8M8 12.5h5"/>',
  mark:'<path d="M7 4h10v16l-5-4-5 4z"/>',
  tick:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -618,7 +625,7 @@ let ME=(()=>{let last=null;const link=person(new URLSearchParams(location.search
   if(link)try{const u=new URL(location.href);u.searchParams.delete("who");history.replaceState(null,"",u);}catch(e){}
   return link||person(last)||PEOPLE[0];})();
 let KEY=ME[2];
-const BLANK={start:"2027-01-04",theme:null,tasks:{},dsa:{},gates:{},apps:[],daily:null,lastExport:null,from:1,log:{}};
+const BLANK={start:"2027-01-04",theme:null,tasks:{},dsa:{},gates:{},apps:[],daily:null,lastExport:null,from:1,log:{},ai:"claude",perDay:2};
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const obj=o=>o&&typeof o==="object"&&!Array.isArray(o)?o:{};
 const isDate=v=>/^20\d\d-\d\d-\d\d$/.test(v||"")&&!isNaN(new Date(v+"T00:00:00"));
@@ -627,6 +634,7 @@ function clean(o){o=obj(o);const n={...BLANK};
   for(const k of ["tasks","dsa","gates"]){n[k]={};for(const [id,v] of Object.entries(obj(o[k])))n[k][id]=obj(v);}
   n.apps=Array.isArray(o.apps)?o.apps.map(obj):[]; n.daily=o.daily&&Array.isArray(o.daily.items)?o.daily:null;
   n.lastExport=isDate(o.lastExport)?o.lastExport:null;
+  n.ai=["claude","chatgpt","gemini","copy"].includes(o.ai)?o.ai:"claude"; n.perDay=o.perDay===3?3:2;
   n.from=Number.isInteger(o.from)&&o.from>=1&&o.from<=12?o.from:1; n.log=Object.fromEntries(Object.entries(obj(o.log)).filter(([d,v])=>isDate(d)&&typeof v==="string")); return n;}
 let storageOK=true;
 function load(){try{return clean(JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){try{localStorage.getItem(KEY)}catch(_){storageOK=false}return clean({});}}
@@ -779,24 +787,24 @@ const LEARN=[
    Topic: [id, block, area, title, points, prove-it check, spoken checks, links, deeper tasks]. Block L = language, F = framework and systems.
    A link is "w3t0.0" (task w3t0's first link) or [kind, label, url]. Saved progress uses position, so only ever add to the END of a list. */
 const WEEKS=[
-{t:"Java from zero and your first Spring Boot API",gate:"Build a Spring Boot app from start.spring.io with 3 working endpoints (GET, POST, DELETE) that store data in a HashMap. Test them in Postman, with AI off.",extra:["w1d1","w1d2","w1d3","w3d1","w3d2"],topics:[
+{t:"Java from zero and your first Spring Boot API",gate:"Build a Spring Boot app from start.spring.io with 3 working endpoints (GET, POST, DELETE) that store data in a HashMap. Learn it with AI as you go, and make sure you can explain every line.",extra:["w1d1","w1d2","w1d3","w3d1","w3d2"],topics:[
 ["1.1","L","Java","Java fundamentals",[
  ["Set up and run Java","Install JDK 21 and IntelliJ. Know what `main`, a package, compiling and running each mean."],
  ["Types, overflow and ==","`int` and `long` hold values; `Integer` is an object. `int` overflows past about 2.1 billion, so use `long` for big sums. `==` on objects asks “same object?”, `.equals()` asks “same value?”. `Integer` caches -128 to 127, which is why `==` sometimes seems to work."],
  ["Strings never change","Every edit to a `String` makes a new one. Joining text in a loop is slow for that reason, so use `StringBuilder`."],
  ["Classes and interfaces","Constructors, `static`, `final` and access modifiers. An interface says what a class can do; an abstract class also shares code and fields between related classes."],
  ["Containers for daily DSA","Type these from memory: `ArrayList`, `HashMap` with `getOrDefault`, `HashSet`, `ArrayDeque` (stack and queue) and `PriorityQueue` (heap)."]],
- "Write a `PaymentMethod` interface with 2 classes, and a word counter using `HashMap`, with AI off.",
+ "Write a `PaymentMethod` interface with 2 classes, and a word counter using `HashMap`, on your own.",
  ["Why is String immutable?","When do you use an interface instead of an abstract class?"],["w1t3.0","w1t2.0","w1t1.0","w1t0.1"],["w1t0","w1t1","w1t2","w1t3"]],
 ["1.2","F","Spring","How Spring Boot creates and connects your objects",[
- ["What @SpringBootApplication does","It scans your packages for classes to manage, and sets up sensible defaults based on the libraries you added (auto-configuration)."],
- ["IoC, DI and beans","A bean is an object Spring creates and looks after. Inversion of control means Spring builds objects, not you. Dependency injection means it hands each object the others it needs."],
+ ["What @SpringBootApplication does","It scans your packages for classes to manage, and sets up sensible defaults based on the libraries you added («auto-configuration»)."],
+ ["IoC, DI and beans","A «bean» is an object Spring creates and looks after. «Inversion of control» means Spring builds objects, not you. «Dependency injection» means it hands each object the others it needs."],
  ["@Component or @Bean","Put `@Component`, `@Service` or `@Repository` on classes you wrote. Use a `@Bean` method inside a `@Configuration` class for objects from a library."],
  ["Constructor injection","Ask for what you need in the constructor, not with `@Autowired` on a field. Fields can be `final`, nothing is missing at start-up, and tests can pass in fakes."]],
  "Inject a `GreetingService` into a controller through its constructor, without writing `new`.",
  ["What does Spring's IoC container do for you?","Why is constructor injection better than field injection?"],["w3t0.0","w3t2.0",["doc","Spring docs: dependency injection","https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html"]],["w3t0","w3t1","w3t2","w3t3"]],
 ["1.3","F","Spring","REST controllers",[
- ["@RestController and JSON","`@RestController` sends back data; plain `@Controller` usually sends back a page. A library called Jackson turns Java objects into JSON and back."],
+ ["@RestController and JSON","`@RestController` sends back data; plain `@Controller` usually sends back a page. A library called «Jackson» turns Java objects into JSON and back."],
  ["One annotation per action","`@GetMapping` reads, `@PostMapping` creates, `@PutMapping` replaces, `@DeleteMapping` removes."],
  ["Read the input","`@RequestBody` is the JSON sent, `@PathVariable` is part of the path (`/accounts/5`), `@RequestParam` is after the `?`."],
  ["Send the right status","Use `ResponseEntity`: `200` OK, `201` created, `400` bad input, `404` not found."]],
@@ -809,23 +817,23 @@ const WEEKS=[
 
 {t:"Collections, exceptions, layers and a real database",gate:"Your API saves to PostgreSQL (or H2) through Controller, Service and Repository. Then answer 10 Java and Spring Boot questions out loud: you should now be ready for a first Java interview.",extra:["w1d0","w1d4","w3d5","w3d4"],topics:[
 ["2.1","L","Java","Inside collections, and exceptions",[
- ["How HashMap works","`hashCode()` picks a bucket, then `equals()` finds the key inside it. Two keys in one bucket is a collision. When the map is 75% full it doubles in size."],
+ ["How HashMap works","`hashCode()` picks a bucket, then `equals()` finds the key inside it. Two keys in one bucket is a «collision». When the map is 75% full it doubles in size."],
  ["equals and hashCode together","Equal objects must have equal hash codes. Override only `equals` and a `HashMap` may not find a key you just put in."],
  ["Pick the right collection","`ArrayList` for most lists, `HashSet` for “seen it before?”, `TreeMap` for sorted keys. `LinkedList` is rarely the best choice."],
- ["Exceptions and Optional","The compiler makes you handle checked exceptions, not unchecked ones (`RuntimeException`). `try-with-resources` closes files for you. `Optional` says “this may be empty”."]],
+ ["Exceptions and Optional","The compiler makes you handle «checked exceptions», not unchecked ones (`RuntimeException`). `try-with-resources` closes files for you. `Optional` says “this may be empty”."]],
  "Draw a `HashMap` collision on paper, and write your own unchecked `InsufficientBalanceException`.",
  ["How does HashMap.put() work?","Should your own business exceptions be checked or unchecked?"],["w2t0.0","w2t1.0","w2t2.0"],["w2t0","w2t1","w2t2"]],
 ["2.2","F","Spring","Three layers and DTOs",[
  ["Controller, Service, Repository","The controller deals with HTTP, the service holds the business rules, the repository talks to the database. Each does only its own job."],
- ["Return DTOs, not entities","A DTO is a small class for what goes in or out of the API; a Java `record` is ideal. Returning a database `@Entity` can leak fields and ties your API to your tables."],
- ["Settings and profiles","Keep settings in `application.yml`, with separate `dev` and `prod` profiles. Passwords come from environment variables, never from code."]],
+ ["Return DTOs, not entities","A «DTO» is a small class for what goes in or out of the API; a Java `record` is ideal. Returning a database `@Entity` can leak fields and ties your API to your tables."],
+ ["Settings and profiles","Keep settings in `application.yml`, with separate `dev` and `prod` «profiles». Passwords come from environment variables, never from code."]],
  "Split last week's API into Controller, Service and Repository, with `record` DTOs for requests and responses.",
  ["Why should you never return a JPA entity directly from a REST endpoint?"],["w3t6.1","w1t4.1","w3t4.0"],["w3t4","w1t9"]],
 ["2.3","F","Spring","Spring Data JPA and basic SQL",[
  ["Map a class to a table","`@Entity`, `@Id`, `@GeneratedValue` and `@Column`. Use `BigDecimal` for money, because `double` can't store 0.1 exactly."],
  ["JpaRepository","Extend `JpaRepository<Account, Long>` and you get save, find and delete for free. A method named `findByEmail` becomes a query by itself."],
- ["Core SQL","`SELECT`, `WHERE`, `GROUP BY`, primary and foreign keys. `INNER JOIN` keeps only matching rows; `LEFT JOIN` keeps every row on the left."],
- ["JDBC underneath","JDBC is Java's plain way to run SQL. JPA writes that code for you. `PreparedStatement` sends values separately from the SQL, which stops SQL injection."]],
+ ["Core SQL","`SELECT`, `WHERE`, `GROUP BY`, primary and «foreign keys». `INNER JOIN` keeps only matching rows; `LEFT JOIN` keeps every row on the left."],
+ ["JDBC underneath","JDBC is Java's plain way to run SQL. JPA writes that code for you. `PreparedStatement` sends values separately from the SQL, which stops «SQL injection»."]],
  "Save accounts and transfers through `JpaRepository`, then see the rows with your own SQL query.",
  ["INNER JOIN or LEFT JOIN: what is the difference?","What does Spring Data JPA write for you?"],[["doc","Spring guide: accessing data with JPA","https://spring.io/guides/gs/accessing-data-jpa"],"w3t8.0"],["w3t8","w3t9"]],
 ["2.4","F","Career","First interview check",[
@@ -835,11 +843,11 @@ const WEEKS=[
 
 {t:"Streams, validation, errors and safe transactions",gate:"Wallet API v1: bad input is rejected with `@Valid`, every error has the same JSON shape, transfers use `@Transactional`, and you found and fixed one N+1 query.",extra:["w2d5","w3d0","w3d3","w4d2","w4d3"],topics:[
 ["3.1","L","Java","Lambdas, streams and Optional",[
- ["Lambdas","A lambda is a short function you can pass around, such as `x -> x * 2`. It fits any interface with exactly one abstract method."],
+ ["Lambdas","A «lambda» is a short function you can pass around, such as `x -> x * 2`. It fits any interface with exactly one abstract method."],
  ["The stream pipeline","`filter` keeps some items, `map` changes each one, `collect` gathers them, `groupingBy` sorts them into groups, `reduce` boils them down to one value."],
  ["Streams are lazy","`filter` and `map` do nothing until a final step such as `collect` asks for a result."],
  ["Use Optional well","`ofNullable` wraps a value that may be null. `orElse` gives a default; `orElseThrow` fails with a clear error."]],
- "From a list of transactions, get the total per account with one stream, without AI.",
+ "From a list of transactions, get the total per account with one stream, on your own.",
  ["What does it mean that Java streams are lazy?"],["w1t4.0","w1t4.2"],["w1t4"]],
 ["3.2","F","Spring","Validation and error handling",[
  ["Check input at the door","Put `@NotBlank`, `@NotNull` and `@Positive` on DTO fields, and `@Valid` on the controller parameter to switch them on."],
@@ -848,10 +856,10 @@ const WEEKS=[
  "A negative amount returns a clean `400`, and an unknown account returns a clean `404`.",
  ["How do you handle errors in one place for all controllers?"],["w3t7.0"],["w3t7"]],
 ["3.3","F","Spring","Transactions, locking and the N+1 problem",[
- ["All or nothing","ACID means a transfer either fully happens or doesn't happen. `@Transactional` makes the debit and the credit succeed or fail together."],
- ["Two @Transactional traps","Spring wraps your bean in a proxy that starts the transaction. Calling the method from inside the same class skips that wrapper. Checked exceptions also don't roll back by default."],
+ ["All or nothing","«ACID» means a transfer either fully happens or doesn't happen. `@Transactional` makes the debit and the credit succeed or fail together."],
+ ["Two @Transactional traps","Spring wraps your bean in a «proxy» that starts the transaction. Calling the method from inside the same class skips that wrapper. Checked exceptions also don't roll back by default."],
  ["Lazy loading and N+1","You load 100 orders, then touching each order's customer runs 100 more queries. Fix it by loading both at once with `JOIN FETCH`."],
- ["Two people, one balance","Optimistic locking (`@Version`) notices a clash when saving, so you retry. Pessimistic locking (`SELECT ... FOR UPDATE`) makes the second person wait."]],
+ ["Two people, one balance","«Optimistic locking» (`@Version`) notices a clash when saving, so you retry. «Pessimistic locking» (`SELECT ... FOR UPDATE`) makes the second person wait."]],
  "Build `/transfers` with `@Transactional`, and explain how two transfers at once can't push a balance below zero.",
  ["Why can @Transactional silently do nothing on a call inside the same class?","How do you find and fix an N+1 problem?"],["w4t6.0","w4t5.0","w4t4.0"],["w4t3","w4t4","w4t5","w4t6","w4t8"]]]},
 
@@ -860,60 +868,60 @@ const WEEKS=[
  ["Threads and pools","A process is a running program; threads are workers inside it that share memory. `Runnable` returns nothing, `Callable` returns a value. `ExecutorService` reuses a fixed set of threads."],
  ["Race conditions","`count++` is three steps, so two threads can lose an update. `synchronized` lets one in at a time, `AtomicInteger` does the update in one step, `volatile` only makes the newest value visible. `ConcurrentHashMap` is the shared map to use."],
  ["Deadlocks","Two threads each hold a lock the other needs, so both wait forever. Always take locks in the same order."],
- ["Memory","Each thread has a stack for method calls; objects live on the shared heap. Endless recursion gives `StackOverflowError`, too many live objects give `OutOfMemoryError`. The garbage collector frees objects nothing points to."]],
+ ["Memory","Each thread has a stack for method calls; objects live on the shared heap. Endless recursion gives `StackOverflowError`, too many live objects give `OutOfMemoryError`. The «garbage collector» frees objects nothing points to."]],
  "Explain `volatile`, `synchronized` and `AtomicInteger` aloud, and write a small program where 2 threads lose updates.",
  ["Why doesn't volatile make count++ safe?","Stack or heap: what lives where?"],["w2t3.0","w2t6.0"],["w2t3","w2t4","w2t5","w2t6","w2t7","w2t8"]],
 ["4.2","F","Spring","Login, JWT and safe retries",[
- ["The security filter chain","Every request passes through filters before your controller. A `SecurityFilterChain` bean sets the rules. Stateless means no session: each request brings its own token."],
- ["JWT and passwords","A JWT has a header, a payload and a signature. Anyone can read it, but nobody can change it unnoticed. Store passwords with BCrypt. `401` means “who are you?”, `403` means “not allowed”. Also check that the account belongs to this user."],
- ["Idempotency keys","The client sends a unique key with `POST /transfers`. Save it with a unique constraint; if the key comes again, return the saved answer. A retry then never charges twice."]],
+ ["The security filter chain","Every request passes through «filters» before your controller. A `SecurityFilterChain` bean sets the rules. Stateless means no session: each request brings its own token."],
+ ["JWT and passwords","A «JWT» has a header, a payload and a signature. Anyone can read it, but nobody can change it unnoticed. Store passwords with «BCrypt». `401` means “who are you?”, `403` means “not allowed”. Also check that the account belongs to this user."],
+ ["Idempotency keys","The client sends a unique key with `POST /transfers`. Save it with a «unique constraint»; if the key comes again, return the saved answer. A retry then never charges twice."]],
  "Protect the wallet routes with JWT, and show that sending one `Idempotency-Key` twice moves money once.",
  ["What happens, step by step, when a request with a JWT reaches a Spring Boot app?","How do you make payments safe to retry?"],["w5t0.0","w5t1.0","w5t5.0"],["w5t0","w5t1","w5t2","w5t3","w5t5","w5t7"]],
 ["4.3","F","Kafka","Kafka and event-driven systems",[
- ["Topics, partitions and order","Brokers store topics, and each topic is split into partitions. Order holds only inside one partition, so give related messages the same key."],
- ["Consumer groups","Each partition is read by one consumer in a group. An offset marks how far it has read. If a consumer dies, its partitions move to others (a rebalance). Extra consumers sit idle."],
- ["Duplicates and bad messages","At-least-once delivery means a message can arrive twice, so remember event IDs and skip repeats. A message that keeps failing goes to a dead letter queue (DLQ)."],
+ ["Topics, partitions and order","Brokers store topics, and each topic is split into «partitions». Order holds only inside one partition, so give related messages the same key."],
+ ["Consumer groups","Each partition is read by one consumer in a group. An «offset» marks how far it has read. If a consumer dies, its partitions move to others (a «rebalance»). Extra consumers sit idle."],
+ ["Duplicates and bad messages","«At-least-once delivery» means a message can arrive twice, so remember event IDs and skip repeats. A message that keeps failing goes to a «dead letter queue» (DLQ)."],
  ["Your 3-minute pipeline story","Pick a pipeline you know. Name the stages, where a message can fail, and how you find the fault from logs."]],
  "Tell the 3-minute pipeline story aloud while drawing it as boxes and arrows.",
  ["What happens with 3 partitions and 4 consumers in one group?","How do you stop an event being processed twice?"],["w6t0.0","w6t1.0","w6t3.0"],["w6t0","w6t1","w6t2","w6t3","w6t4","w6t5","w6t7","w6t8"]]]},
 
-{t:"JavaScript from zero and React basics",gate:"From a blank file, with AI off, write a React counter and a todo list you can search.",extra:["w2d4","w4d1","w6d0","w5d3","w2d2","w2d1"],topics:[
+{t:"JavaScript from zero and React basics",gate:"Learn with AI first. Then, from a blank file and on your own, write a React counter and a todo list you can search.",extra:["w2d4","w4d1","w6d0","w5d3","w2d2","w2d1"],topics:[
 ["5.1","L","JS","JavaScript basics",[
  ["Values and comparing","Use `const` by default and `let` when it changes. Numbers and strings are copied; objects and arrays are shared by reference. Use `===`, because `==` converts types first. `0`, `\"\"`, `null`, `undefined` and `NaN` count as false."],
  ["Functions","Normal and arrow functions, default parameters, and template strings with backticks and `${name}`."],
  ["Array methods","`map` changes each item, `filter` keeps some, `reduce` makes one value, `find` gets the first match, `some` and `every` ask a yes/no question. None of these change the original array."],
- ["Objects","Pull fields out with destructuring, copy with spread (`...`), gather leftovers with rest, and use `?.` when something may be missing."]],
- "In Node, take a list of orders, keep the paid ones, get each total and add them up. No AI.",
+ ["Objects","Pull fields out with «destructuring», copy with spread (`...`), gather leftovers with rest, and use `?.` when something may be missing."]],
+ "In Node, take a list of orders, keep the paid ones, get each total and add them up, on your own.",
  ["Why do we avoid changing arrays directly in React, and how do map and filter help?"],[["doc","javascript.info: first steps","https://javascript.info/first-steps"],["doc","javascript.info: array methods","https://javascript.info/array-methods"],"w8t0.0"],[]],
 ["5.2","F","React","React basics",[
- ["Components and props","A component is a function that returns JSX, which looks like HTML inside JavaScript. A parent passes data down through props."],
+ ["Components and props","A component is a function that returns JSX, which looks like HTML inside JavaScript. A parent passes data down through «props»."],
  ["useState","State is data the screen depends on. Setting it draws the component again. Use `setCount(prev => prev + 1)` when the new value depends on the old one, and make a new array or object instead of changing the old one."],
  ["Conditions and lists","Show things with `&&` or `? :`. Give each list item a stable `key`; using the index mixes items up when the list is reordered."],
- ["Forms","A controlled input takes its `value` from state and updates it in `onChange`. Call `e.preventDefault()` in `onSubmit` to stop the page reloading."]],
+ ["Forms","A «controlled input» takes its `value` from state and updates it in `onChange`. Call `e.preventDefault()` in `onSubmit` to stop the page reloading."]],
  "Build a todo app from scratch: add, complete, delete and live search.",
  ["What makes a React component render again?","Why shouldn't an array index be the key in a list that changes?"],[["doc","react.dev: quick start","https://react.dev/learn"],["prac","react.dev: build tic-tac-toe","https://react.dev/learn/tutorial-tic-tac-toe"]],["x1"]]]},
 
-{t:"Async JavaScript, TypeScript and Next.js",gate:"Build a React page in TypeScript that loads a public API, shows loading and error states, and filters the results. No AI.",extra:["w8d1","w8d2","w5d0","w6d2","w5d1"],topics:[
+{t:"Async JavaScript, TypeScript and Next.js",gate:"Build a React page in TypeScript that loads a public API, shows loading and error states, and filters the results. Learn with AI, then write the final version yourself.",extra:["w8d1","w8d2","w5d0","w6d2","w5d1"],topics:[
 ["6.1","L","JS","Async code and TypeScript",[
- ["Promises and async/await","A promise is a result that arrives later. `await` pauses the function until it does. Catch failures with `try/catch`."],
+ ["Promises and async/await","A «promise» is a result that arrives later. `await` pauses the function until it does. Catch failures with `try/catch`."],
  ["fetch","Check `res.ok`, because `fetch` does not fail on a 404 or 500. Then `await res.json()`. `Promise.all` runs several calls at the same time."],
- ["Types","`interface` and `type` both describe an object. A union such as `\"paid\" | \"open\"` allows only those values, and `?` marks an optional field. Type what goes in and out of functions."],
+ ["Types","`interface` and `type` both describe an object. A «union» such as `\"paid\" | \"open\"` allows only those values, and `?` marks an optional field. Type what goes in and out of functions."],
  ["Narrowing","Check with `typeof` or `in`, and TypeScript then knows the exact type. Use `unknown` instead of `any`, so you must check first. Learn `Partial`, `Pick`, `Omit` and `Record`."]],
  "Write a typed `fetchUsers()` that handles both a lost connection and a 500 error.",
  ["Why doesn't fetch() reject on a 404 or 500?","When do you use unknown instead of any?"],[["doc","javascript.info: promises and async","https://javascript.info/async"],["doc","TypeScript: everyday types","https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"],"w8t1.1"],["w8t1"]],
 ["6.2","F","React","Effects, shared state and Next.js",[
  ["useEffect","It syncs your component with something outside React. It runs again when a value in the dependency list changes. Return a function to clean up. Setting state that is also a dependency can loop forever."],
- ["Share state","Move state up to the nearest shared parent. Context avoids passing props through many levels, but everything reading it renders again when it changes."],
+ ["Share state","Move state up to the nearest shared parent. «Context» avoids passing props through many levels, but everything reading it renders again when it changes."],
  ["useMemo and useCallback","They remember a value or a function between renders. Add them only when something is measurably slow."],
- ["Next.js App Router","Folders become routes. Components run on the server unless the file says `\"use client\"`, which you need for state and clicks. `route.ts` files are API endpoints. SSR builds the page per request, SSG at build time, CSR in the browser."]],
+ ["Next.js App Router","Folders become routes. Components run on the server unless the file says `\"use client\"`, which you need for state and clicks. `route.ts` files are API endpoints. «SSR» builds the page per request, «SSG» at build time, «CSR» in the browser."]],
  "Take 3 pages in NomadAI and explain which parts run on the server, which in the browser, and why.",
  ["Why does useEffect run twice in development?","When does a component need \"use client\"?"],["w8t3.0","w8t2.1","w8t3.1"],["w8t2","w8t3"]]]},
 
-{t:"How JavaScript works inside, and Express",gate:"From a blank file, write an Express API with 4 routes (GET, POST, PUT, DELETE), input checks and one error handler. No AI.",extra:["w8d0","w5d2","w6d3","w6d4","w4d0","w6d6"],topics:[
+{t:"How JavaScript works inside, and Express",gate:"From a blank file, write an Express API with 4 routes (GET, POST, PUT, DELETE), input checks and one error handler. Learn with AI, then write the final version yourself.",extra:["w8d0","w5d2","w6d3","w6d4","w4d0","w6d6"],topics:[
 ["7.1","L","JS","JavaScript internals",[
  ["Scope and hoisting","Code can see variables from where it was written. `var` is lifted to the top as `undefined`; `let` and `const` can't be used before their line."],
- ["Closures","A function remembers the variables around it, even after the outer function has finished. That is how private counters and debounce work."],
- ["The event loop","Normal code runs first. Then all waiting promise callbacks (microtasks), then one timer or other task (macrotask), and round again."],
+ ["Closures","A function remembers the variables around it, even after the outer function has finished. That is how private counters and «debounce» work."],
+ ["The event loop","Normal code runs first. Then all waiting promise callbacks («microtasks»), then one timer or other task («macrotask»), and round again."],
  ["this","In a normal function `this` depends on how it is called. An arrow function uses the `this` from around it."]],
  "Predict the exact print order of 3 snippets that mix normal logs, `Promise.resolve().then` and `setTimeout`.",
  ["How does Node.js serve thousands of requests with one main thread?"],["w8t0.0","w8t0.1",["doc","javascript.info: event loop","https://javascript.info/event-loop"]],["w8t0"]],
@@ -950,18 +958,18 @@ const WEEKS=[
 {t:"SQL depth, Docker, caching and tests",gate:"One `docker compose up` starts the Wallet API and PostgreSQL. It has 10 or more passing tests and a clear README.",extra:["w4d4","w4d5","w5d4","w7d0","w7d1","w7d2","w7d4"],topics:[
 ["9.1","L","SQL","SQL interview queries and indexes",[
  ["Window functions","`WITH` names a query so you can reuse it. `ROW_NUMBER`, `RANK` and `DENSE_RANK` number rows inside each group; `LAG` looks at the row before."],
- ["Indexes","A B-tree index is like a sorted phone book. An index on `(user_id, created_at)` helps only if you filter by `user_id` first. Every index makes writes a little slower."],
+ ["Indexes","A «B-tree index» is like a sorted phone book. An index on `(user_id, created_at)` helps only if you filter by `user_id` first. Every index makes writes a little slower."],
  ["Read a query plan","`EXPLAIN ANALYZE` shows what really ran. A Seq Scan reads the whole table; an Index Scan goes straight to the rows."]],
  "Write “second-highest salary per department” with a window function, from memory.",
  ["Why doesn't an index on (user_id, created_at) help a filter on created_at alone?"],["w4t0.1","w4t1.0","w4t2.0"],["w4t1","w4t2","w4t7"]],
 ["9.2","F","DevOps","Docker and Compose",[
- ["Images and layers","An image is the recipe, a container is it running. Docker reuses unchanged layers, so copy `pom.xml` before `src/`. A multi-stage build leaves build tools out of the final image."],
- ["Compose","One file starts all your services. They reach each other by service name, such as `postgres:5432`. A volume keeps the database's data after a restart."]],
+ ["Images and layers","An image is the recipe, a container is it running. Docker reuses unchanged layers, so copy `pom.xml` before `src/`. A «multi-stage build» leaves build tools out of the final image."],
+ ["Compose","One file starts all your services. They reach each other by service name, such as `postgres:5432`. A «volume» keeps the database's data after a restart."]],
  "`docker compose up` starts the Wallet API and PostgreSQL from nothing.",
  ["Why use a multi-stage Dockerfile for a Spring Boot app?"],["w7t3.0","w7t3.1"],["w7t3","w7t4","w7t5","w7t6","w7t8"]],
 ["9.3","F","Arch","Caching, rate limits and tests",[
- ["Cache-aside with Redis","Look in the cache first; on a miss, read the database and store the result. A TTL makes it expire, LRU drops the least recently used. Delete the key when the data changes. Know String, Hash, List, Set and Sorted Set."],
- ["Rate limiting","A fixed window counts requests per minute. A token bucket refills slowly, so it allows short bursts. Over the limit returns `429`."],
+ ["Cache-aside with Redis","Look in the cache first; on a miss, read the database and store the result. A «TTL» makes it expire, «LRU» drops the least recently used. Delete the key when the data changes. Know String, Hash, List, Set and Sorted Set."],
+ ["Rate limiting","A «fixed window» counts requests per minute. A «token bucket» refills slowly, so it allows short bursts. Over the limit returns `429`."],
  ["JUnit and Mockito","Test the service rules with a fake repository: a normal transfer, too little balance, and a repeated idempotency key."]],
  "10 passing tests, failures included, and you can explain what happens to the cache when a balance changes.",
  ["When a balance changes, why is deleting the cached value safer than updating it?"],["w5t6.1","w7t0.0","w7t1.0"],["w7t0","w7t1","w7t2","w7t7","w5t6","w5t8"]]]},
@@ -972,14 +980,14 @@ const WEEKS=[
  "You regularly spot off-by-one, null and scope bugs on paper.",[],[],["w10t8"]],
 ["10.2","F","LLD","Low-level design: 2 classic problems",[
  ["SOLID in your own code","Find one example of each principle in your Wallet API, or a place that breaks it."],
- ["5 patterns","Strategy swaps an algorithm, Factory decides what to create, Observer tells others about a change, State changes behaviour by stage, Builder makes complex objects step by step."],
+ ["5 patterns","«Strategy» swaps an algorithm, «Factory» decides what to create, «Observer» tells others about a change, «State» changes behaviour by stage, «Builder» makes complex objects step by step."],
  ["A 60-minute routine","Agree the scope (10 min), list classes and interfaces (10), write the core (30), then edge cases and a `main` that shows it working (10)."],
  ["Code both by hand","Parking lot: pricing as a Strategy, and two cars never get one spot. Rate limiter: token bucket and sliding window behind one interface."]],
  "Both run from `main`, and you can add a new pricing rule or limiter without editing existing code.",[],["w9t2.0","w9t0.0","w9t1.0","w9t3.0"],["w9t0","w9t1","w9t2","w9t3","w9t4","w9t5","w9t6","w9t7","w5t9","w6t9","w7t9","w8t8"]],
 ["10.3","F","HLD","System design: 3 core systems",[
  ["A fixed 45-minute order","Requirements, rough numbers, API, data model, main diagram, then one deep dive with trade-offs."],
- ["Building blocks","Load balancer, API gateway, cache, queue. Replication copies data for safety and faster reads; sharding splits it to grow. CAP: when the network splits, choose between always answering and always being right."],
- ["Three systems aloud","A URL shortener, a notification or document pipeline, and a payment wallet with a double-entry ledger and idempotency."]],
+ ["Building blocks","«Load balancer», «API gateway», cache, queue. «Replication» copies data for safety and faster reads; «sharding» splits it to grow. «CAP»: when the network splits, choose between always answering and always being right."],
+ ["Three systems aloud","A URL shortener, a notification or document pipeline, and a payment wallet with a «double-entry ledger» and idempotency."]],
  "Present all 3 aloud, 45 minutes each, without freezing.",[],["w10t0.0","w10t3.0","w10t5.0"],["w10t0","w10t1","w10t2","w10t3","w10t4","w10t5","w10t6","w10t7","w6t6"]]]},
 
 {t:"Working with AI, your stories and your resume",gate:"Finish 1 AI-assisted build, 1 debugging drill and 6 spoken stories, and have two 1-page resumes ready.",extra:["w10d2","w10d3","w10d4","w11d0","w11d1","w11d3","w11d4"],topics:[
@@ -990,7 +998,7 @@ const WEEKS=[
  ["Build with AI for 60 minutes","Say your plan first. Catch and fix at least one bug or missed case in what the AI writes. Then close the AI and explain every line."],
  ["Debug from logs only","Break the wallet 3 ways: a bad setting, an N+1, and a race or null bug. Find each from the stack trace, starting at the last `Caused by`."],
  ["Review someone's code","Read about 200 lines and look for SQL injection, missing permission checks, null bugs and missing tests."],
- ["How LLM features work","Tool calling, JSON output checked with Zod, RAG (split text, embed it, search it, add it to the prompt), evals to measure quality, and prompt injection."]],
+ ["How LLM features work","«Tool calling», JSON output checked with Zod, «RAG» (split text, embed it, search it, add it to the prompt), «evals» to measure quality, and «prompt injection»."]],
  "You have one true story of catching an AI mistake, and can draw RAG in 2 minutes.",[],["w11t0.0","w11t2.0","w11t4.0"],["w11t0","w11t1","w11t2","w11t3","w11t4"]],
 ["11.3","F","Career","6 stories and 2 resumes",[
  ["Six 2-minute stories","Situation, task, action, result. Say “I”, not “we”: hardest bug, taking ownership, a cross-team problem, learning fast, a mistake, a disagreement."],
@@ -1012,6 +1020,44 @@ const WEEKS=[
  ["Paperwork and pay","Collect ID, degree and payslips. Look up market pay, then decide your target and the lowest you'd accept."]],
  "25 requests logged in Applications, and your first interview loop started.",[],["w12t9.0","w12t5.0","w12t6.1"],["w12t4","w12t5","w12t6","w12t7","w12t8","w12t9"]]]}
 ];
+/* ---------- one short page to read per point, in point order (null = nothing to read, just do it) ---------- */
+const J="https://dev.java/learn/",SB="https://docs.spring.io/spring-boot/reference/",SF="https://docs.spring.io/spring-framework/reference/",JD="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/",JT="https://docs.oracle.com/javase/tutorial/",PG="https://www.postgresql.org/docs/current/",JS="https://javascript.info/",RE="https://react.dev/",TH="https://www.techinterviewhandbook.org/",HI="https://www.hellointerview.com/learn/",EX="https://expressjs.com/en/guide/";
+const READ={
+"1.1":[J+"first-steps/first-java-code/getting-started/",J+"language/constructs/numbers-strings/autoboxing/",J+"language/constructs/numbers-strings/strings/",J+"language/oop/interfaces/",J+"api/collections-and-streams/collections-framework/"],
+"1.2":[SB+"using/using-the-springbootapplication-annotation.html",SF+"core/beans/introduction.html",SF+"core/beans/classpath-scanning.html",SF+"core/beans/dependencies/factory-collaborators.html"],
+"1.3":["https://spring.io/guides/gs/rest-service",SF+"web/webmvc/mvc-controller/ann-requestmapping.html",SF+"web/webmvc/mvc-controller/ann-methods/requestbody.html",SF+"web/webmvc/mvc-controller/ann-methods/responseentity.html"],
+"1.4":[TH+"resume/",TH+"behavioral-interview/"],
+"2.1":[JD+"util/HashMap.html",JD+"lang/Object.html#equals(java.lang.Object)",J+"api/collections-and-streams/collections-framework/intro/",J+"language/annotations-exceptions/exceptions/"],
+"2.2":["https://spring.io/guides/tutorials/rest",J+"language/oop/records/",SB+"features/profiles.html"],
+"2.3":["https://spring.io/guides/gs/accessing-data-jpa","https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html",PG+"tutorial-join.html",JT+"jdbc/basics/prepared.html"],
+"2.4":[TH+"self-introduction/",null],
+"3.1":[J+"language/fp/lambdas/",J+"api/collections-and-streams/streams/",JD+"util/stream/package-summary.html",J+"api/collections-and-streams/streams/optionals/"],
+"3.2":[SB+"io/validation.html",SF+"web/webmvc/mvc-controller/ann-advice.html",SB+"features/logging.html"],
+"3.3":[PG+"tutorial-transactions.html",SF+"data-access/transaction/declarative/annotations.html","https://vladmihalcea.com/n-plus-1-query-problem/","https://docs.spring.io/spring-data/jpa/reference/jpa/locking.html"],
+"4.1":[JT+"essential/concurrency/executors.html",JT+"essential/concurrency/sync.html",JT+"essential/concurrency/deadlock.html",J+"jvm/tool/garbage-collection/java-specifics/"],
+"4.2":["https://docs.spring.io/spring-security/reference/servlet/architecture.html","https://www.jwt.io/introduction","https://docs.stripe.com/api/idempotent_requests"],
+"4.3":["https://developer.confluent.io/courses/apache-kafka/partitions/","https://developer.confluent.io/courses/apache-kafka/consumers/","https://docs.confluent.io/kafka/design/delivery-semantics.html",null],
+"5.1":[JS+"comparison",JS+"arrow-functions-basics",JS+"array-methods",JS+"destructuring-assignment"],
+"5.2":[RE+"learn/passing-props-to-a-component",RE+"learn/state-a-components-memory",RE+"learn/rendering-lists",RE+"reference/react-dom/components/input"],
+"6.1":[JS+"async-await",JS+"fetch","https://www.typescriptlang.org/docs/handbook/2/everyday-types.html","https://www.typescriptlang.org/docs/handbook/2/narrowing.html"],
+"6.2":[RE+"learn/synchronizing-with-effects",RE+"learn/sharing-state-between-components",RE+"reference/react/useMemo","https://nextjs.org/docs/app/getting-started/server-and-client-components"],
+"7.1":[JS+"var",JS+"closure",JS+"event-loop",JS+"object-methods"],
+"7.2":[EX+"routing.html",EX+"using-middleware.html",EX+"error-handling.html",SF+"web/webmvc/mvc-servlet/handlermapping-interceptor.html"],
+"8.1":[PG+"tutorial-agg.html",PG+"queries-table-expressions.html#QUERIES-GROUP",PG+"functions-conditional.html"],
+"8.2":["https://github.com/auth0/node-jsonwebtoken","https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403","https://www.mongodb.com/docs/manual/data-modeling/"],
+"8.3":["https://nextjs.org/docs/app/getting-started/route-handlers","https://zod.dev/basics","https://supabase.com/docs/guides/database/postgres/row-level-security"],
+"8.4":["https://watermelondb.dev/docs/Sync/Intro",null],
+"9.1":[PG+"tutorial-window.html","https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys",PG+"using-explain.html"],
+"9.2":["https://docs.docker.com/build/building/multi-stage/","https://docs.docker.com/compose/gettingstarted/"],
+"9.3":["https://redis.io/docs/latest/develop/data-types/",HI+"system-design/problem-breakdowns/distributed-rate-limiter","https://spring.io/guides/gs/testing-web"],
+"10.1":[null],
+"10.2":["https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design","https://refactoring.guru/design-patterns/catalog",HI+"low-level-design/in-a-hurry/delivery","https://github.com/ashishps1/awesome-low-level-design"],
+"10.3":[HI+"system-design/in-a-hurry/delivery",HI+"system-design/in-a-hurry/key-technologies",HI+"system-design/problem-breakdowns/bitly"],
+"11.1":[null],
+"11.2":[null,null,"https://google.github.io/eng-practices/review/reviewer/looking-for.html","https://www.promptingguide.ai/techniques/rag"],
+"11.3":[TH+"behavioral-interview/",null,TH+"resume/"],
+"12.1":[TH+"coding-interview-techniques/",null,null,TH+"behavioral-interview-questions/"],
+"12.2":[null,null,null,TH+"negotiation/"]};
 /* two deeper tasks that are new in this version: [area, text, links, points + self-check] */
 const NEW_DEEP={
 x1:["React","Custom hooks: write useDebounce and useLocalStorage",[["doc","react.dev: custom hooks","https://react.dev/learn/reusing-logic-with-custom-hooks"]],["A custom hook is a function whose name starts with `use` and which calls other hooks. It shares logic, not state.","`useDebounce` waits until typing stops before it updates. Clear the timer in the effect's clean-up.","`useLocalStorage` reads the saved value once, then saves on every change.","Your todo search uses `useDebounce`, and the list survives a refresh."]],
@@ -1023,10 +1069,12 @@ x2:["Node","Node streams and buffers: read a large file without loading it all",
 const TOPICS=[],ITEMS=[];
 OLD.forEach((w,i)=>w.tasks.forEach((t,j)=>ITEMS.push({id:`w${i+1}t${j}`,kind:"deep",tag:t[0],text:t[1],refs:t[2]||[],learn:LEARN[i][j]})));
 Object.entries(NEW_DEEP).forEach(([id,[tag,text,refs,learn]])=>ITEMS.push({id,kind:"deep",tag,text,refs,learn}));
-const refOf=(r,i)=>{if(typeof r==="string"){const [,w,t,n]=r.match(/^w(\d+)t(\d+)\.(\d+)$/);r=OLD[w-1].tasks[t][2][n];}return[r[0],r[1],r[2],i===0];};
-WEEKS.forEach((w,i)=>{w.topics.forEach(([no,block,area,title,pts,proof,checks,links,deep])=>{const t={no,w:i+1,block,area,title,deep,refs:links.map(refOf)};
+const refOf=(r,i)=>{if(typeof r==="string"){const [,w,t,n]=r.match(/^w(\d+)t(\d+)\.(\d+)$/);r=OLD[w-1].tasks[t][2][n];}return[r[0],r[1],r[2]];};
+/* reading first, videos last */
+const readFirst=l=>{const d=l.filter(x=>x[0]!=="yt");return[...d.map((x,i)=>[...x,i===0]),...l.filter(x=>x[0]==="yt")];};
+WEEKS.forEach((w,i)=>{w.topics.forEach(([no,block,area,title,pts,proof,checks,links,deep])=>{const t={no,w:i+1,block,area,title,deep,refs:readFirst(links.map(refOf))};
     const add=(k,x)=>{ITEMS.push({id:`t${no}${k}`,w:i+1,topic:t,refs:[],...x});return`t${no}${k}`;};
-    t.points=pts.map((p,j)=>add("p"+j,{kind:"point",tag:area,text:p[0],why:p[1]}));t.proof=add("x",{kind:"proof",tag:"Prove it",text:proof});
+    t.points=pts.map((p,j)=>add("p"+j,{kind:"point",tag:area,text:p[0],why:p[1],read:READ[no][j]}));t.proof=add("x",{kind:"proof",tag:"Prove it",text:proof});
     t.checks=checks.map((q,j)=>add("q"+j,{kind:"check",tag:"Say it",text:q}));TOPICS.push(t);
     deep.forEach(id=>Object.assign(ITEMS.find(x=>x.id===id),{w:i+1,topic:t}));});
   w.extra.forEach(id=>{const [,a,b]=id.match(/^w(\d+)d(\d+)$/);ITEMS.push({id,w:i+1,kind:"drill",tag:"Say it",text:OLD[a-1].drills[b],refs:[]});});});
@@ -1045,6 +1093,8 @@ const weekDone=n=>PLAN_KEYS.filter(([k,w])=>w===n&&isDone(k)).length;
 const totalDone=()=>PLAN_KEYS.filter(([k])=>isDone(k)).length;
 const dueDate=p=>plus(D8(dk(p.slug).date||iso(today())),7);
 const isDue=p=>{const s=dk(p.slug);return !!s.done&&!s.rev&&dueDate(p)<=today();};
+/* only problems you bookmarked come back while there are new ones left; the rest wait until all are solved */
+const needsRedo=p=>isDue(p)&&(!!dk(p.slug).flag||DSA.every(q=>dk(q.slug).done));
 const flagged=()=>[...ITEMS.filter(x=>tk(x.id).flag||shaky(x.id)),...DSA.filter(p=>dk(p.slug).flag)];
 
 /* ---------- which week is open: 80% of the week's points solid plus its milestone opens the next one ---------- */
@@ -1060,7 +1110,7 @@ const todo=t=>[...t.points.filter(shaky),...t.points.filter(k=>!isDone(k)&&!shak
 function nextUp(){const open=order().filter(t=>!proven(t)),t=open.find(t=>t.points.some(shaky))||open.find(started)||open[0],m=openWeek();
   if(!t)return isDone("g"+m)?{say:"Every core topic is proven. Keep your interviews and re-solves going."}:{say:`Week ${m}'s topics are all proven. Pass its milestone${m<12?` to open week ${m+1}`:""}.`,week:m};
   const sh=t.points.filter(shaky),left=t.points.filter(k=>!isDone(k)),name=k=>`“${byId[k].text}”`;
-  return{t,say:sh.length?`Go over ${sh.slice(0,2).map(name).join(" and ")} again, in ${t.title}.`:!left.length?`Do the no-AI check for ${t.title}.`:started(t)?`Finish ${t.title}: ${left.length>2?plural(left.length,"point")+" left, starting with "+name(left[0]):left.map(name).join(" and ")}.`:`Start ${t.title}, with ${name(left[0])}.`};}
+  return{t,say:sh.length?`Go over ${sh.slice(0,2).map(name).join(" and ")} again, in ${t.title}.`:!left.length?`Now prove ${t.title} on your own.`:started(t)?`Finish ${t.title}: ${left.length>2?plural(left.length,"point")+" left, starting with "+name(left[0]):left.map(name).join(" and ")}.`:`Start ${t.title}, with ${name(left[0])}.`};}
 
 /* activity is worked out from the items themselves, so un-ticking always corrects it */
 function activity(){const m={};const add=k=>{const d=isDone(k)?doneOn(k):k[1]!==":"&&shaky(k)?tk(k).shaky:"";if(d)m[d]=(m[d]||0)+1;};
@@ -1078,15 +1128,18 @@ const pools={
   L:()=>blockPool("L"), F:()=>[...blockPool("F"),...gateDue()], B:()=>[...gateDue(),...blockPool("B")],
   say:()=>{const m=openWeek(),o=CORE.filter(x=>(x.kind==="check"||x.kind==="drill")&&x.w<=m&&!isDone(x.id)),hot=x=>x.topic?solid(x.topic)*2>=x.topic.points.length?0:2:1;return o.sort((a,b)=>hot(a)-hot(b)).map(x=>x.id);},
   dsa:()=>DSA.filter(p=>!isDone("p:"+p.slug)).map(p=>"p:"+p.slug),
-  redo:()=>DSA.filter(isDue).sort((a,b)=>dueDate(a)-dueDate(b)).map(p=>"r:"+p.slug)};
+  redo:()=>DSA.filter(needsRedo).sort((a,b)=>dueDate(a)-dueDate(b)).map(p=>"r:"+p.slug)};
 const kindOf=k=>k[1]===":"?(k[0]==="p"?"dsa":"redo"):k[0]==="g"?(weekend()?"B":"F"):["check","drill"].includes(byId[k].kind)?"say":weekend()?"B":byId[k].topic.block;
 const valid=k=>k[1]===":"?!!bySlug[k.slice(2)]:/^g\d+$/.test(k)?+k.slice(1)<=12:!!byId[k]&&byId[k].kind!=="deep";
 /* spread what is left of the open week over its remaining days, so a light week with a big build isn't rushed */
 const share=(b,most)=>Math.min(most,Math.max(1,Math.ceil(pools[b]().length/Math.max(1,openWeek()*7-days(D8(S.start),today())))));
-function ensureDaily(){const d=iso(today()),D=S.daily;if(D&&D.date===d&&D.start===S.start&&D.v===2&&D.from===S.from){D.items=D.items.filter(valid);return;}
-  const items=D&&D.date===d?D.items.filter(k=>valid(k)&&worked(k)):[],want=weekend()?{B:share("B",3),say:2,dsa:1,redo:4}:{L:1,F:share("F",pools.L().length?2:3),say:1,dsa:2,redo:3},had=items.filter(k=>D.from===S.from||k[1]===":"); /* opening another week adds fresh points today */
+function ensureDaily(){const d=iso(today()),D=S.daily;if(D&&D.date===d&&D.start===S.start&&D.v===3&&D.from===S.from&&D.n===S.perDay){D.items=D.items.filter(valid);return;}
+  const items=D&&D.date===d?D.items.filter(k=>valid(k)&&worked(k)):[],want=weekend()?{B:share("B",3),say:2}:{L:1,F:share("F",pools.L().length?2:3),say:1},had=items.filter(k=>D.from===S.from||k[1]===":"); /* opening another week adds fresh points today */
+  /* new problems and re-solves share one cap: at most one re-solve a day until the new ones run out */
+  const is=k=>items.filter(x=>x.startsWith(k)).length,room=Math.max(0,S.perDay-is("p:")-is("r:")),fresh=pools.dsa().length,again=Math.min(pools.redo().length,Math.max(fresh?1:0,room-fresh),room);
+  want.dsa=is("p:")+room-again;want.redo=is("r:")+again;
   for(const k in want){let n=want[k]-had.filter(x=>kindOf(x)===k).length;for(const id of pools[k]()){if(n<=0)break;if(!items.includes(id)){items.push(id);n--;}}}
-  S.daily={v:2,date:d,start:S.start,from:S.from,items};save();}
+  S.daily={v:3,n:S.perDay,date:d,start:S.start,from:S.from,items};save();}
 
 /* ---------- one way to change anything: snapshot, change, save, say what happened, offer undo ---------- */
 let snap=null,toastT=0;
@@ -1100,6 +1153,7 @@ function askSwitch(id){const p=person(id),d=$("#ask");if(!p||p===ME||d.open)retu
 function switchTo(id){const p=person(id);if(!p||p===ME)return;save();ME=p;KEY=p[2];try{localStorage.setItem(LAST,p[0]);}catch(e){}
   S=load();snap=null;clearTimeout(toastT);UI.open=null;UI.learn.clear();UI.just=null;UI.party=false;UI.zoom="near";go(UI.tab);toast(`Showing ${p[1]}'s tracker.`);}
 function hideToast(){const t=$("#toast");if(t.matches(":hover")||t.contains(document.activeElement)){toastT=setTimeout(hideToast,2000);return;}t.classList.remove("on");}
+const slugOf=k=>k.slice(2);
 function nameOf(k){return k[1]===":"?bySlug[k.slice(2)].title:k[0]==="g"?`Week ${k.slice(1)} milestone`:{point:"Point",proof:"Check",check:"Question",drill:"Question",deep:"Extra task"}[byId[k].kind];}
 /* run a change, then notice what it opened or finished */
 function change(k,msg,fn){ensureDaily();const was=S.daily.items.every(worked),wk=openWeek(),t=byId[k]?.topic,pr=t&&proven(t);UI.sticky.add(k[1]===":"?k.slice(2):k);
@@ -1107,17 +1161,42 @@ function change(k,msg,fn){ensureDaily();const was=S.daily.items.every(worked),wk
   UI.just=null;UI.party=false;}
 function tick(k,v){let msg;const x=byId[k];
   if(!v)msg=`${nameOf(k)} set back to not done.`;
-  else if(k[1]===":")msg=k[0]==="p"?`${nameOf(k)} solved. Re-solve it from memory on ${short(plus(today(),7))}.`:`${nameOf(k)} re-solved from memory.`;
+  else if(k[1]===":")msg=k[0]==="p"?dk(slugOf(k)).flag?`${nameOf(k)} solved. It comes back on ${short(plus(today(),7))}.`:`${nameOf(k)} solved. Needed help? Bookmark it, and it comes back on ${short(plus(today(),7))}.`:`${nameOf(k)} re-solved from memory.`;
   else if(k[0]==="g")msg=`Week ${k.slice(1)} milestone passed.`;
-  else if(x.kind==="point"){const n=x.topic.points.filter(p=>p!==k&&!isDone(p)).length;msg=n?`Solid. ${plural(n,"point")} left in ${x.topic.title}.`:`All points solid. Now do the no-AI check.`;}
+  else if(x.kind==="point"){const n=x.topic.points.filter(p=>p!==k&&!isDone(p)).length;msg=n?`Solid. ${plural(n,"point")} left in ${x.topic.title}.`:`All points solid. Now prove it on your own.`;}
   else msg={proof:"Check done.",deep:"Extra done. It counts toward your streak."}[x.kind]||"Question answered.";
   UI.just=v?k:null;change(k,msg,()=>setDone(k,v));}
 function setShaky(k){const on=!shaky(k);change(k,on?"Marked shaky. It comes back first tomorrow.":"No longer marked shaky.",()=>{const s=edit("tasks",k);if(on){s.done=false;s.date="";s.shaky=iso(today());}else delete s.shaky;});}
 function flag(box,id){const on=!(S[box][id]||{}).flag;UI.sticky.add(id);act(on?"Added to Revisit.":"Removed from Revisit.",()=>{edit(box,id).flag=on;});}
 
+/* ---------- ask AI: a ready question for anything in the plan ---------- */
+const AIS={claude:["Claude",q=>"https://claude.ai/new?q="+encodeURIComponent(q)],chatgpt:["ChatGPT",q=>"https://chatgpt.com/?q="+encodeURIComponent(q)],gemini:["Gemini",()=>"https://gemini.google.com/app"],copy:["Copy only",null]};
+const HOW="I learn by reading, not from videos. Use short paragraphs and plain English, and explain each technical word the first time you use it. Go one part at a time, then stop and wait: I will ask follow-ups like \"what is this?\". When I say \"test me\", ask me 3 questions, one at a time, and tell me what I missed.";
+const plain=t=>t.replace(/[`«»]/g,"");
+function askText(k,term){
+  if(k[1]===":"){const p=bySlug[k.slice(2)],name=`the LeetCode problem "${p.title}" (pattern: ${p.group}, technique: ${p.tech})`;
+    return k[0]==="r"?`I am solving ${name} again from memory, in Java. Do not show me the solution. Give me one small hint at a time, only when I ask. When I paste my code, tell me if it is right and what its time and space complexity are.`
+     :`Teach me the pattern behind ${name}. Keep each part short:\n1. Which words in the question hint at this pattern.\n2. The simple slow solution, and why it is slow.\n3. The idea that makes it fast.\n4. A walk-through on a tiny example.\n5. Java code with comments, plus time and space complexity.\nThen ask me to explain it back in my own words, and name 2 other problems that use the same pattern.\n\n${HOW}`;}
+  const x=byId[k],about=x.topic?` while learning "${plain(x.kind==="point"?x.text:x.topic.title)}" (${x.topic.title}, ${x.tag})`:"";
+  if(term)return `What is ${term}? I came across it${about}. Explain it in 3 or 4 plain sentences, show one tiny example, and say why it matters here.\n\n${HOW}`;
+  if(x.kind==="proof")return `Review my attempt at this task: ${plain(x.text)}\n\nDo not write it for me. Tell me what is right, what would break, and what an interviewer would question. Then ask me 2 questions about why I did it this way.\n\nMy attempt:\n`;
+  if(x.kind==="check"||x.kind==="drill")return `Be my interviewer for a software developer job. Ask me this question: "${x.text}"\n\nWait for my answer. Then tell me what was good and what was missing, show a strong 60-second answer in plain English, and ask one follow-up.`;
+  const code=["Career","Mock","Project","Core"].includes(x.tag)?"then a concrete example":"then a small code example with a comment on each important line",need=x.kind==="point"?x.why:x.learn.slice(0,-1).join("\n");
+  return `Teach me this from the start: ${plain(x.text)}${x.topic?` (topic: ${x.topic.title})`:""}.\n\nWhat I need to understand:\n${plain(need)}\n\nStart with what it is and why it exists, ${code}, then one mistake people often make.\n\n${HOW}`;}
+function copyText(t){let ok=false;const put=e=>{e.clipboardData.setData("text/plain",t);e.preventDefault();ok=true;};
+  document.addEventListener("copy",put);try{document.execCommand("copy");}catch(e){}document.removeEventListener("copy",put);
+  return navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>ok):Promise.resolve(ok);}
+function ask(k,term){const q=askText(k,term),[name,url]=AIS[S.ai];const copied=copyText(q);if(url)open(url(q),"_blank","noopener");
+  copied.then(ok=>toast(url?ok?`${name} opened, and the question is copied. If its box is empty, paste.`:`${name} opened with your question.`:ok?"Question copied. Paste it into your AI.":"This browser blocked copying. Choose Claude or ChatGPT in Settings."));}
+const askBtn=(k,label="Ask AI")=>`<button class="ref ask" data-ask="${esc(k)}">${I("chat")}${label}</button>`;
+const askIcon=k=>`<button class="vid ask" data-ask="${esc(k)}" title="Learn this pattern with AI" aria-label="Learn ${esc(nameOf(k))} with AI">${I("chat")}</button>`;
+/* `code` and «jargon» in an explanation can be tapped to ask what they are */
+const terms=(t,k)=>esc(t).replace(/`([^`]+)`/g,(_,w)=>`<button class="term" data-ask="${k}" data-term="${w}" title="Ask AI: what is ${w}?">${w}</button>`).replace(/«([^»]+)»/g,(_,w)=>`<button class="term word" data-ask="${k}" data-term="${w}" title="Ask AI: what is ${w}?">${w}</button>`);
+const site=u=>new URL(u).hostname.replace(/^(www|docs|developer)\./,"");
+
 /* ---------- pieces ---------- */
 const KICON={yt:"play",doc:"book",course:"cap",prac:"code",find:"search"};
-const refPills=r=>r.length?`<div class="refs">${r.map(([k,l,u,top])=>`<a class="ref ${k} ${top?"top":""}" href="${esc(u)}" target="_blank" rel="noopener">${I(KICON[k])}${esc(l)}${top?"<small>Start here</small>":""}</a>`).join("")}</div>`:"";
+const refPills=(r,more="")=>r.length||more?`<div class="refs">${r.map(([k,l,u,top])=>`<a class="ref ${k} ${top?"top":""}" href="${esc(u)}" target="_blank" rel="noopener">${I(KICON[k])}${esc(l)}${top?"<small>Start here</small>":""}</a>`).join("")}${more}</div>`:"";
 const box=(k,label,pre="c-")=>`<input type="checkbox" id="${pre}${esc(k)}" data-check="${esc(k)}" ${isDone(k)?"checked":""} ${label?`aria-label="${esc(label)}"`:""}>`;
 const flagBtn=(b,id,on)=>`<button class="flag ${on?"on":""}" data-flag="${b}/${id}" aria-pressed="${on}" title="${on?"On your Revisit list. Click to remove":"Add to your Revisit list"}" aria-label="Revisit">${I("mark")}${on?'<span class="hide-sm">Revisit</span>':""}</button>`;
 const just=k=>UI.just===k?"just":"";
@@ -1127,7 +1206,7 @@ const learnBox=x=>{if(!x.learn)return"";const p=x.learn.slice(0,-1),open=!!UI.le
   return `<details class="learn" data-learn="${x.id}" ${open?"open":""}><summary>What to learn</summary><ul>${p.map(t=>`<li>${rich(t)}</li>`).join("")}</ul><p>${I("tick")}<span><b>Tick it when:</b> ${rich(x.learn.at(-1))}</span></p></details>`;};
 function itemRow(x,wk){const k=x.id;
   return `<div class="item ${isDone(k)?"done":""} ${just(k)}">${box(k)}<div class="txt"><label class="label" for="c-${k}"><span class="tag">${esc(x.tag)}</span><span class="w">${rich(x.text)}</span></label>
-   ${isDone(k)||wk?`<div class="meta">${wk?`<span>Week ${x.w}</span>`:""}${stamp(k)}</div>`:""}${learnBox(x)}${refPills(x.refs)}</div>${flagBtn("tasks",k,!!tk(k).flag)}</div>`;}
+   ${isDone(k)||wk?`<div class="meta">${wk?`<span>Week ${x.w}</span>`:""}${stamp(k)}</div>`:""}${learnBox(x)}${refPills(x.refs,askBtn(k,{proof:"Get my work checked",check:"Practise with AI",drill:"Practise with AI"}[x.kind]))}</div>${flagBtn("tasks",k,!!tk(k).flag)}</div>`;}
 const DN={E:"Easy",M:"Medium",H:"Hard"};
 const lc=p=>`https://leetcode.com/problems/${p.slug}/`;
 const vid=p=>`<a class="vid" href="${esc(yt("NeetCode "+p.title))}" target="_blank" rel="noopener" title="Find a video walkthrough (try it yourself first)" aria-label="Video walkthrough for ${esc(p.title)}">${I("play")}</a>`;
@@ -1137,12 +1216,12 @@ function reBtn(p){const s=dk(p.slug);if(!s.done)return"";
    :`<button class="rs wait" data-re="${p.slug}" aria-pressed="false" title="Click if you've already re-solved it from memory">Re-solve ${short(dueDate(p))}</button>`;}
 function dsaItem(k){const p=bySlug[k.slice(2)],redo=k[0]==="r",d=isDone(k);
   return `<div class="item ${d?"done":""} ${just(k)}">${box(k,(redo?"Re-solved ":"Solved ")+p.title)}<div class="txt"><a class="ttl" href="${lc(p)}" target="_blank" rel="noopener">${esc(p.title)}</a>
-   <div class="meta"><span class="diff ${p.d}">${DN[p.d]}</span><span>${esc(p.group)}</span>${redo&&!d?`<span>First solved ${short(D8(dk(p.slug).date))}</span>`:""}${d?`<span class="stamp">${redo?"Re-solved":"Solved"}${doneOn(k)===iso(today())?" today":""}</span>`:""}${!redo&&d?`<span>Re-solve ${short(dueDate(p))}</span>`:""}</div></div>${vid(p)}${flagBtn("dsa",p.slug,!!dk(p.slug).flag)}</div>`;}
+   <div class="meta"><span class="diff ${p.d}">${DN[p.d]}</span><span>${esc(p.group)}</span>${redo&&!d?`<span>First solved ${short(D8(dk(p.slug).date))}</span>`:""}${d?`<span class="stamp">${redo?"Re-solved":"Solved"}${doneOn(k)===iso(today())?" today":""}</span>`:""}${!redo&&d&&dk(p.slug).flag&&!dk(p.slug).rev?`<span>Comes back ${short(dueDate(p))}</span>`:""}</div></div>${vid(p)}${askIcon(k)}${flagBtn("dsa",p.slug,!!dk(p.slug).flag)}</div>`;}
 function dsaRow(p,o={}){const s=dk(p.slug),k="p:"+p.slug;
   return `<tr class="pr ${s.done?"done":""} ${just(k)}"><td>${box(k,"Solved "+p.title)}</td><td><a class="ttl" href="${lc(p)}" target="_blank" rel="noopener">${esc(p.title)}</a>${p.added?'<span class="gap" title="Added to cover a pattern your original 100 missed">added</span>':""}</td>
-   <td class="diff ${p.d}">${DN[p.d]}</td><td class="hide-sm muted small">${esc(p.tech)}</td><td>${reBtn(p)}</td><td>${vid(p)}</td><td>${flagBtn("dsa",p.slug,!!s.flag)}</td>
+   <td class="diff ${p.d}">${DN[p.d]}</td><td class="hide-sm muted small">${esc(p.tech)}</td><td>${reBtn(p)}</td><td class="learnit">${vid(p)}${askIcon(k)}</td><td>${flagBtn("dsa",p.slug,!!s.flag)}</td>
    ${o.note===false?"":`<td class="note2"><textarea rows="1" data-note="${p.slug}" placeholder="Add a note" aria-label="Note for ${esc(p.title)}">\n${esc(s.note)}</textarea></td>`}</tr>`;}
-const dsaHead=(note=true)=>`<tr class="hide-sm"><th aria-label="Solved"></th><th>Problem</th><th>Level</th><th class="hide-sm">Technique</th><th>Re-solve</th><th>Video</th><th aria-label="Revisit"></th>${note?'<th class="hide-sm">Note</th>':""}</tr>`;
+const dsaHead=(note=true)=>`<tr class="hide-sm"><th aria-label="Solved"></th><th>Problem</th><th>Level</th><th class="hide-sm">Technique</th><th>Re-solve</th><th>Learn</th><th aria-label="Revisit"></th>${note?'<th class="hide-sm">Note</th>':""}</tr>`;
 const meter=(n,t)=>`<div class="meter"><i style="width:${t?100*n/t:0}%"></i></div>`;
 const gateRow=n=>`<label class="gate ${just("g"+n)}">${box("g"+n)}<span><b>${isDone("g"+n)?"Milestone passed":`Week ${n} milestone`}</b>${rich(WEEKS[n-1].gate)}</span></label>`;
 
@@ -1179,7 +1258,7 @@ function tip(h,x,y){const t=$("#tip");if(!h){t.classList.remove("on");return;}t.
 
 /* ---------- views ---------- */
 const TABS=[["today","Today"],["plan","Plan"],["dsa","DSA"],["revisit","Revisit"],["progress","Progress"],["learn","Resources"],["hunt","Job hunt"],["apps","Applications"],["guide","How to use"]];
-function renderTabs(){const n=flagged().length+DSA.filter(isDue).length;
+function renderTabs(){const n=flagged().length+DSA.filter(p=>needsRedo(p)&&!dk(p.slug).flag).length;
   $("#tabs").innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${UI.tab===k?"on":""}" ${UI.tab===k?'aria-current="page"':""} ${["learn","guide"].includes(k)?'data-gap':""}>${l}${k==="revisit"&&n?`<span class="count">${n}</span>`:""}</button>`).join("");
   const n2=$("#tabs"),on=$(".on",n2);if(on)n2.scrollLeft=on.offsetLeft-n2.offsetLeft-60;navEdges();}
 /* fade the edge of the tab row when more tabs are hidden there */
@@ -1190,13 +1269,13 @@ function paceText(){const cw=curWeek(),d=totalDone();if(cw<1)return`The plan sta
 
 /* ---------- core plan pieces ---------- */
 const shaker=k=>`<button class="shk ${shaky(k)?"on":""}" data-shk="${k}" aria-pressed="${shaky(k)}" title="${shaky(k)?"Marked shaky. Click to clear":"Can't explain it yet? Mark it shaky and it comes back first tomorrow"}">Shaky</button>`;
-const pointRow=(k,o={})=>{const x=byId[k];return `<div class="item pt ${isDone(k)?"done":""} ${just(k)}">${box(k,"",o.pre)}<div class="txt"><label class="label" for="${o.pre||"c-"}${k}"><b>${rich(x.text)}</b></label>${o.where?`<div class="meta"><span>Week ${x.w}, ${esc(x.topic.title)}</span></div>`:""}<div class="why">${rich(x.why)}</div>${isDone(k)?`<div class="meta">${stamp(k)}</div>`:""}</div>${shaker(k)}</div>`;};
+const pointRow=(k,o={})=>{const x=byId[k];return `<div class="item pt ${isDone(k)?"done":""} ${just(k)}">${box(k,"",o.pre)}<div class="txt"><label class="label" for="${o.pre||"c-"}${k}"><b>${rich(x.text)}</b></label>${o.where?`<div class="meta"><span>Week ${x.w}, ${esc(x.topic.title)}</span></div>`:""}<div class="why">${terms(x.why,k)}</div><div class="refs">${x.read?`<a class="ref top" href="${esc(x.read)}" target="_blank" rel="noopener">${I("book")}Read<small>${esc(site(x.read))}</small></a>`:""}${askBtn(k)}</div>${isDone(k)?`<div class="meta">${stamp(k)}</div>`:""}</div>${shaker(k)}</div>`;};
 const anyRow=(k,wk)=>k[1]===":"?dsaItem(k):k[0]==="g"?gateRow(+k.slice(1)):byId[k].kind==="point"?pointRow(k,{where:wk}):itemRow(byId[k],wk);
 const stateOf=t=>proven(t)?`<span class="now ok">Proven</span>`:`<span class="st">${solid(t)} of ${t.points.length} solid${t.points.some(shaky)?`, ${t.points.filter(shaky).length} shaky`:""}</span>`;
 /* a fold remembers being opened or closed for as long as you stay on the page */
 const fold=(key,open,cls,head,body)=>{if(!UI.tp.has(key))UI.tp.set(key,open);return `<details class="${cls}" data-keep="${key}" ${UI.tp.get(key)?"open":""}><summary>${head}</summary>${body}</details>`;};
 function topicCard(t,open){return fold(t.no,open,"topic",`<span class="tname"><span class="tag">${esc(t.area)}</span><b>${esc(t.title)}</b></span>${stateOf(t)}`,`<div class="tbody">${t.points.map(k=>pointRow(k)).join("")}
-   ${t.refs.length?`<h4>Learn it from</h4>${refPills(t.refs)}`:""}<h4>Prove it, with AI off</h4>${itemRow(byId[t.proof])}${t.checks.length?`<h4>Say it aloud in 60 seconds</h4>${t.checks.map(k=>itemRow(byId[k])).join("")}`:""}
+   ${t.refs.length?`<h4>More to read or watch</h4>${refPills(t.refs)}`:""}<h4>Prove it on your own, in 10 to 15 minutes</h4>${itemRow(byId[t.proof])}${t.checks.length?`<h4>Say it aloud in 60 seconds</h4>${t.checks.map(k=>itemRow(byId[k])).join("")}`:""}
    ${t.deep.length?fold("d"+t.no,false,"deep",`Go deeper: ${plural(t.deep.length,"optional task")}${t.deep.some(isDone)?`, ${t.deep.filter(isDone).length} done`:""}`,t.deep.map(k=>itemRow(byId[k])).join("")):""}</div>`);}
 function weekBody(n,next){const q=CORE.filter(x=>x.kind==="drill"&&x.w===n),ps=DSA.filter(p=>p.week===n),g=[...new Set(ps.map(p=>p.group))];
   return topicsOf(n).map(t=>topicCard(t,t===next)).join("")+gateRow(n)
@@ -1216,14 +1295,13 @@ function drawLog(){const w=$("#logq").value.trim().toLowerCase().split(/\s+/).fi
   $("#lognext").innerHTML=`<b>Next:</b> ${esc(nextUp().say)}`;}
 
 function renderToday(){ensureDaily();const a=activity(),cw=curWeek(),m=openWeek(),t=today(),we=weekend(),it=S.daily.items,nd=it.filter(worked).length,full=it.length>0&&nd===it.length,nx=nextUp();
-  const list=ks=>{let h="",cur=null;const close=()=>{if(cur&&cur.refs.length)h+=refPills(cur.refs);};
-    ks.forEach(k=>{const x=byId[k],tp=x&&["point","proof"].includes(x.kind)?x.topic:null;if(tp!==cur){close();cur=tp;if(tp)h+=`<div class="tp"><button class="link" data-topic="${tp.no}">${esc(tp.title)}</button>${stateOf(tp)}</div>`;}h+=anyRow(k);});close();return h;};
+  const list=ks=>{let h="",cur=null;    ks.forEach(k=>{const x=byId[k],tp=x&&["point","proof"].includes(x.kind)?x.topic:null;if(tp!==cur){cur=tp;if(tp)h+=`<div class="tp"><button class="link" data-topic="${tp.no}">${esc(tp.title)}</button>${stateOf(tp)}</div>`;}h+=anyRow(k);});return h;};
   const block=(key,title,sub,kinds,none)=>{const ks=kinds.flatMap(s=>it.filter(k=>kindOf(k)===s)),more=pools[key]().some(k=>!it.includes(k));
     return `<section class="block"><div class="bhead"><b>${title}</b><span>${sub}</span>${more?`<button class="ghost" data-more="${key}">${I("plus")}Add one</button>`:""}</div>${list(ks)||`<div class="empty">${none}</div>`}</section>`;};
-  const D=block("dsa","Problems in Java",we?"1 hour, AI off, re-solves first":"1 hour, AI off",we?["redo","dsa"]:["dsa","redo"],"Every problem is solved, and nothing is due again today.");
-  const blocks=we?block("B","Build and finish","2 to 3 hours, AI only to review",["B","say"],"Every open topic is proven.")+D
-   :block("L","Language basics","30 to 45 min, AI off",["L"],"The language topics you've opened are proven. Use this time to retype one example from memory.")
-    +block("F","Framework and systems","1.5 to 2 hours, AI hints only after 15 min stuck",["F","say"],"Every open topic is proven.")+D;
+  const D=block("dsa","Problems in Java",`at most ${S.perDay}, about 30 min each`,we?["redo","dsa"]:["dsa","redo"],"Every problem is solved, and nothing is due again today.");
+  const blocks=we?block("B","Build and finish","2 to 3 hours, build with AI and explain every line",["B","say"],"Every open topic is proven.")+D
+   :block("L","Language basics","30 to 45 min",["L"],"The language topics you've opened are proven. Use this time to retype one example from memory.")
+    +block("F","Framework and systems","1.5 to 2 hours",["F","say"],"Every open topic is proven.")+D;
   const extra=[...ITEMS.map(x=>x.id),...DSA.flatMap(p=>["p:"+p.slug,"r:"+p.slug])].filter(k=>isDone(k)&&doneOn(k)===iso(t)&&!it.includes(k));
   const late=TOPICS.filter(x=>x.w<m&&!proven(x)).length,st=streak(a),bs=best(a),any=totalDone()>0,oldN=DEEP.filter(x=>isDone(x.id)).length;
   const old=any&&(!S.lastExport||days(D8(S.lastExport),t)>=7)&&Object.keys(a).length>=3;
@@ -1235,7 +1313,7 @@ function renderToday(){ensureDaily();const a=activity(),cw=curWeek(),m=openWeek(
     <div class="dayline" aria-live="polite">${full?"That's today's plan done.":nd?`${nd} of ${it.length} done today`:`${plural(it.length,"thing")} to do today`}</div><div class="pace">${full?"Stop here with a clear conscience, or add one more below.":paceText()}</div>
     ${any?`<div class="next"><p><b>Next:</b> ${esc(nx.say)}</p><button data-act="log">${I("tick")}Log what I learned</button></div>`:""}</div>
    <div><div class="chead"><b>Your climb: ${totalDone()} of ${TOTAL}</b><span class="seg2" role="group" aria-label="Chart range"><button data-zoom="near" class="${UI.zoom==="near"?"on":""}" aria-pressed="${UI.zoom==="near"}">Now</button><button data-zoom="all" class="${UI.zoom==="all"?"on":""}" aria-pressed="${UI.zoom==="all"}">All 12 weeks</button></span></div><div id="chart"></div></div></section>
-  <div class="cols"><div class="card" id="first" tabindex="-1"><h2>Today's plan for ${ME[1]}</h2>${blocks}${extra.length?`<section class="block"><div class="bhead"><b>Also done today</b></div>${extra.map(k=>anyRow(k)).join("")}</section>`:""}</div>
+  <div class="cols"><div class="card" id="first" tabindex="-1"><h2>Today's plan for ${ME[1]}</h2><p class="how"><b>For each point:</b> read the page, ask AI about anything unclear, then tell it “test me”. Tick the point when you pass. Tap any <span class="dash">underlined word</span> to ask what it is.</p>${blocks}${extra.length?`<section class="block"><div class="bhead"><b>Also done today</b></div>${extra.map(k=>anyRow(k)).join("")}</section>`:""}</div>
    <div class="stack"><div class="card"><h2>Week ${m}: ${esc(WEEKS[m-1].t)}</h2><div class="sub" style="margin:2px 0 10px">${solidIn(m)} of ${pointsOf(m).length} points solid</div>${meter(solidIn(m),pointsOf(m).length)}<div class="tlist">${topicsOf(m).map(x=>`<div class="tp"><button class="link" data-topic="${x.no}">${esc(x.title)}</button>${stateOf(x)}</div>`).join("")}</div>${it.includes("g"+m)?"":gateRow(m)}
      ${late?`<p class="small muted" style="margin:10px 0 0">${plural(late,"topic")} from earlier weeks still ${late===1?"needs":"need"} work. Your daily plan brings ${late===1?"it":"them"} back.</p>`:""}</div>
     <div class="card"><h2>${st?`${plural(st,"day")} in a row`:"Start a streak today"}</h2><div class="sub">${st?(a[iso(t)]?bs>st?`Your best is ${plural(bs,"day")}.`:"This is your best run so far.":"Tick one thing today to keep it alive."):"Finish any one thing and today's square fills in."}</div>${calendar(a)}</div></div></div>`;}
@@ -1258,12 +1336,12 @@ function renderDSA(){const c={all:DSA.length,todo:DSA.filter(p=>!dk(p.slug).done
   return `<div class="head"><h1>Problems</h1><span class="sub">${c.solved} solved, ${DSA.filter(p=>dk(p.slug).rev).length} re-solved from memory</span></div>
    <div class="filters">${[["all","All"],["todo","Unsolved"],["solved","Solved"],["due","Due to re-solve"],["flag","Revisit"]].map(([k,l])=>`<button class="chip ${UI.filter===k?"on":""}" data-filter="${k}" aria-pressed="${UI.filter===k}">${l} ${c[k]}</button>`).join("")}<input type="text" id="q" placeholder="Search problems or patterns" value="${esc(UI.q)}" aria-label="Search problems or patterns"></div>
    <div class="card tbl" id="dsaTable" style="padding:4px 10px">${dsaTable()}</div>
-   <p class="muted small" style="max-width:72ch">Tick a problem after your first clean solve in Java. A week later it asks to be re-solved, from memory, in under 20 minutes. Try for 20 minutes before you open a video.</p>`;}
+   <p class="muted small" style="max-width:72ch">Allow about 30 minutes for each problem. New pattern? Learn it first, from a short video or by asking AI, then write the code yourself. Know the pattern already? Try for 10 to 15 minutes before you look. Bookmark any problem you needed help with, and it comes back a week later.</p>`;}
 
-function renderRevisit(){const fl=ITEMS.filter(x=>tk(x.id).flag||shaky(x.id)||UI.sticky.has(x.id)&&UI.seen?.has(x.id)).sort((a,b)=>(b.kind==="point")-(a.kind==="point")),fp=DSA.filter(p=>dk(p.slug).flag||UI.sticky.has(p.slug)&&UI.seen?.has(p.slug)),due=DSA.filter(p=>isDue(p)||UI.sticky.has(p.slug)&&UI.seen?.has("r:"+p.slug));
+function renderRevisit(){const fl=ITEMS.filter(x=>tk(x.id).flag||shaky(x.id)||UI.sticky.has(x.id)&&UI.seen?.has(x.id)).sort((a,b)=>(b.kind==="point")-(a.kind==="point")),fp=DSA.filter(p=>dk(p.slug).flag||UI.sticky.has(p.slug)&&UI.seen?.has(p.slug)),due=DSA.filter(p=>needsRedo(p)||UI.sticky.has(p.slug)&&UI.seen?.has("r:"+p.slug));
   UI.seen=UI.seen||new Set();fl.forEach(x=>UI.seen.add(x.id));fp.forEach(p=>UI.seen.add(p.slug));due.forEach(p=>UI.seen.add("r:"+p.slug));
   return `<div class="head"><h1>Revisit</h1><span class="sub">What hasn't stuck yet, and what's due again</span></div><div class="cols"><div class="card"><h2>Shaky points and bookmarks</h2>${fl.map(x=>anyRow(x.id,true)).join("")||'<div class="empty">Nothing here yet. Mark a point Shaky, or bookmark a question, and it waits here until you\'ve got it.</div>'}</div>
-   <div class="stack"><div class="card"><h2>Due to re-solve</h2>${due.map(p=>dsaItem("r:"+p.slug)).join("")||'<div class="empty">Nothing due. Problems come back 7 days after you first solve them.</div>'}</div>
+   <div class="stack"><div class="card"><h2>Due to re-solve</h2>${due.map(p=>dsaItem("r:"+p.slug)).join("")||'<div class="empty">Nothing due. Bookmark a problem you needed help with, and it comes back 7 days after you solved it. The others come back once all 109 are solved.</div>'}</div>
    <div class="card"><h2>Bookmarked problems</h2>${fp.map(p=>dsaItem("p:"+p.slug)).join("")||'<div class="empty">No problems bookmarked.</div>'}</div></div></div>`;}
 
 function renderProgress(){const a=activity(),st=streak(a),n=l=>l.filter(x=>isDone(x.id)).length,of=(...k)=>CORE.filter(x=>k.includes(x.kind)),act7=Object.entries(a).filter(([d])=>days(D8(d),today())<7&&D8(d)<=today()).reduce((s,x)=>s+x[1],0);
@@ -1273,7 +1351,7 @@ function renderProgress(){const a=activity(),st=streak(a),n=l=>l.filter(x=>isDon
   <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))"><div class="stack"><div class="card"><h2>Activity</h2><div class="sub">${plural(act7,"thing")} done in the last 7 days. Current streak ${plural(st,"day")}, best ${plural(best(a),"day")}.</div>${calendar(a)}</div>
    <div class="card"><h2>Week by week</h2><div class="tbl" style="margin-top:6px"><table><tr><th>Week</th><th class="n">Done</th><th class="n">Planned</th><th>Milestone</th></tr>${WEEKS.map((w,i)=>`<tr><td><button class="link" data-goweek="${i+1}">Week ${i+1}</button><span class="hide-sm muted small"> ${weekRange(i+1)}</span></td><td class="n">${weekDone(i+1)}</td><td class="n">${WEEK_N[i]}</td><td>${isDone("g"+(i+1))?'<span class="stamp">Passed</span>':'<span class="muted">Not yet</span>'}</td></tr>`).join("")}</table></div></div>
    ${logs.length?`<div class="card logs"><h2>What you wrote down</h2>${logs.map(d=>`<p><b>${short(D8(d))}</b>${esc(S.log[d])}</p>`).join("")}</div>`:""}</div>
-   <div class="stack"><div class="card"><h2>By type</h2>${bars([["Topics proven",TOPICS.filter(proven).length,TOPICS.length],row("Points solid","point"),row("No-AI checks","proof"),row("Interview questions","check","drill"),["Problems solved",DSA.filter(p=>dk(p.slug).done).length,DSA.length],["Problems re-solved",DSA.filter(p=>dk(p.slug).rev).length,DSA.length],["Optional deeper tasks",n(DEEP),DEEP.length]])}</div>
+   <div class="stack"><div class="card"><h2>By type</h2>${bars([["Topics proven",TOPICS.filter(proven).length,TOPICS.length],row("Points solid","point"),row("Proved on your own","proof"),row("Interview questions","check","drill"),["Problems solved",DSA.filter(p=>dk(p.slug).done).length,DSA.length],["Problems re-solved",DSA.filter(p=>dk(p.slug).rev).length,DSA.length],["Optional deeper tasks",n(DEEP),DEEP.length]])}</div>
    <div class="card"><h2>By skill</h2><div class="sub">Core points you've marked solid.</div>${bars([...new Set(TOPICS.map(t=>t.area))].map(x=>{const l=TOPICS.filter(t=>t.area===x);return[names[x]||x,l.reduce((s,t)=>s+solid(t),0),l.reduce((s,t)=>s+t.points.length,0)];}))}</div>
    <div class="card"><h2>By problem pattern</h2>${bars(DSA_GROUPS.map(([g])=>{const l=DSA.filter(p=>p.group===g);return[g,l.filter(p=>dk(p.slug).done).length,l.length];}))}</div></div></div>`;}
 
@@ -1297,23 +1375,25 @@ const stages=()=>{const c=STAGES.map(s=>[s,S.apps.filter(a=>(a.stage||"Wishlist"
 function renderApps(){const F=[["co","Company","text"],["role","Role","text"],["src","Referral or portal","text"],["stage"],["date","Date","date"],["pay","₹ lakh a year","text"],["notes","Rounds, contacts, next step","long"]];
   return `<div class="head"><h1>Applications</h1><span class="sub">Start in week 12, or as soon as a referral comes up. Saved only in this browser.</span></div><div class="card">${S.apps.length?`<div class="stages" id="stages">${stages()}</div><div class="tbl" style="margin:12px 0"><table class="apps"><tr class="h"><th>Company</th><th>Role</th><th>Source</th><th>Stage</th><th>Date</th><th>Pay</th><th>Notes</th><th></th></tr>${S.apps.map((a,i)=>`<tr>${F.map(([f,l,t])=>f==="stage"?`<td><select data-app="${i}" data-f="stage" aria-label="Stage">${STAGES.map(s=>`<option ${a.stage===s?"selected":""}>${s}</option>`).join("")}</select></td>`:t==="long"?`<td class="note2"><textarea rows="1" data-app="${i}" data-f="${f}" placeholder="${l}" aria-label="${l}">\n${esc(a[f])}</textarea></td>`:`<td class="${t==="text"?"note2":""}"><input type="${t}" data-app="${i}" data-f="${f}" value="${esc(a[f])}" placeholder="${l}" aria-label="${l}"></td>`).join("")}<td><button class="ghost" data-del="${i}" aria-label="Delete ${esc(a.co||"this row")}" title="Delete">${I("x")}</button></td></tr>`).join("")}</table></div>`:'<div class="empty">No companies yet. Add each one you\'re considering, then move it along from Wishlist to Offer.</div>'}<button class="primary" data-act="addapp">${I("plus")}Add company</button></div>`;}
 
-function renderGuide(){return `<div class="card prose"><h2>What to do each day</h2><p>Open Today and do the three blocks. The list is picked in the morning and stays fixed until midnight. Want more? Use “Add one”.</p>
- <ul><li><b>Language basics, 30 to 45 min:</b> one small point, typed by hand with AI off.</li><li><b>Framework and systems, 1.5 to 2 hours:</b> two points, a tiny working example, and one question answered aloud. Ask AI for a hint only after 15 minutes stuck.</li><li><b>Problems in Java, 1 hour:</b> 2 problems with AI off, plus any re-solves that are due. Say the time and space complexity before you submit.</li><li><b>Weekends, 3 to 4 hours in total:</b> finish the week's topics, build the milestone, and clear your re-solves. Keep Sunday evening free.</li></ul>
+function renderGuide(){return `<div class="card prose"><h2>How to learn one point</h2><ol><li><b>Read</b> the linked page for about 5 minutes. You don't need to finish it.</li><li><b>Ask AI.</b> The button opens your AI with a full question ready. Keep asking “what is this?” until nothing is fuzzy. You can also tap any word with a dashed underline.</li><li><b>Say “test me”.</b> It asks 3 questions. Pass them and tick the point. If you don't, mark it <b>Shaky</b> and it comes back first tomorrow.</li><li><b>Prove it</b> once per topic: write something small on your own, then use “Get my work checked”.</li></ol>
+ <p>That last step is short but it matters. Reading a good explanation feels like knowing it, and many interviews still don't allow AI. Choose Claude, ChatGPT or Gemini in Settings.</p>
+ <h2>What to do each day</h2><p>Open Today. The list is picked in the morning and stays fixed until midnight. Want more? Use “Add one”.</p>
+ <ul><li><b>Language basics, 30 to 45 min:</b> one small point.</li><li><b>Framework and systems, 1.5 to 2 hours:</b> up to two points and one question answered aloud.</li><li><b>Problems, about 30 min each:</b> at most 2 a day, or 3 if you choose that in Settings. Re-solves are part of that number, not extra.</li><li><b>Weekends, 3 to 4 hours in total:</b> finish the week's topics and build the milestone. Keep Sunday evening free.</li></ul>
  <p>Short on time? Do one point and one problem. A small day still counts.</p>
- <h2>How a topic works</h2><ul><li><b>Points:</b> tick one when you could explain it to a friend. Not there yet? Mark it <b>Shaky</b>, and it comes back first tomorrow. Being honest never hurts your daily count.</li><li><b>Prove it:</b> one thing to do with AI off. A topic is proven when every point is solid and this is done.</li><li><b>Go deeper:</b> optional tasks for when the basics feel easy, or a job you want asks for more. They count toward your streak, not the plan.</li><li><b>Next week opens</b> when 80% of this week's points are solid and its milestone is passed. You can always open it early from the Plan.</li></ul>
- <h2>What each control does</h2><ul><li><b>Log what I learned:</b> an end-of-day check-in. Mark points solid or shaky, add a note, and see the one thing to do next. Notes are kept on the Progress page.</li><li><b>Tick box:</b> marks it done and dates it. Ticked by mistake? Click Undo, or untick it.</li><li><b>Bookmark:</b> puts a question, task or problem on Revisit.</li><li><b>Re-solve date:</b> appears once a problem is solved. A week later it's due; solve it from memory in under 20 minutes, then mark it.</li><li><b>Notes:</b> a long note shows its first two lines. Point at it to read all of it, or click it to open and edit. Press Enter for a new line.</li><li><b>Your climb:</b> the green line is what you've done and the dashed line is the plan.</li></ul>
+ <h2>How a topic works</h2><ul><li><b>Points:</b> tick one when you could explain it to a friend. Not there yet? Mark it <b>Shaky</b>, and it comes back first tomorrow. Being honest never hurts your daily count.</li><li><b>Prove it:</b> one small thing you do yourself. A topic is proven when every point is solid and this is done.</li><li><b>Go deeper:</b> optional tasks for when the basics feel easy, or a job you want asks for more. They count toward your streak, not the plan.</li><li><b>Next week opens</b> when 80% of this week's points are solid and its milestone is passed. You can always open it early from the Plan.</li></ul>
+ <h2>What each control does</h2><ul><li><b>Log what I learned:</b> an end-of-day check-in. Mark points solid or shaky, add a note, and see the one thing to do next. Notes are kept on the Progress page.</li><li><b>Tick box:</b> marks it done and dates it. Ticked by mistake? Click Undo, or untick it.</li><li><b>Bookmark:</b> puts a question, task or problem on Revisit.</li><li><b>Re-solve date:</b> shown on the DSA page a week after you solve a problem. Only problems you bookmarked come back on Today; the rest wait until all 109 are solved.</li><li><b>Notes:</b> a long note shows its first two lines. Point at it to read all of it, or click it to open and edit. Press Enter for a new line.</li><li><b>Your climb:</b> the green line is what you've done and the dashed line is the plan.</li></ul>
  <h2>Two trackers</h2><p>Pjpants and Anfrock each have a full tracker. Click a name at the top, then confirm, to switch. A reminder shows whose tracker is open each time you load the page. Ticks, notes, applications, start date and backups are separate. Both are saved in this browser, so someone on another device won't see them.</p>
  <h2>Keep your progress safe</h2><p>Progress is saved in this browser on this device. Back up each tracker weekly from Settings, top right, and restore that file to move to another device. Clearing your browser data erases it.</p>
- <h2>Learning while you use AI tools</h2><ol><li>Write the API contract, schema and edge cases yourself before you prompt.</li><li>Spend 20 minutes on a bug alone before you paste it into an AI.</li><li>Never accept a diff you can't explain line by line.</li><li>Write the Wallet API's core by hand. Use AI afterwards for review and boilerplate.</li></ol>
+ <h2>When you build with AI</h2><ol><li>Decide what goes in, what comes out and what can go wrong before you prompt.</li><li>Ask for one small piece at a time, not the whole app.</li><li>Never keep a line you can't explain. Ask “why this line?” until you can.</li><li>Rewrite the most important part of the Wallet API yourself at the end.</li></ol>
  <h2>Put it on GitHub Pages</h2><ol><li>Create a public repo called <code>switch-tracker</code> and add <code>index.html</code> at the root.</li><li>Open Settings, then Pages. Deploy from the <code>main</code> branch, root folder.</li><li>It goes live at <code>https://&lt;username&gt;.github.io/switch-tracker/</code>. Your ticks stay in your browser; the repo holds only the plan.</li></ol></div>`;}
 
 /* ---------- render ---------- */
 const VIEWS={today:renderToday,plan:renderPlan,dsa:renderDSA,revisit:renderRevisit,progress:renderProgress,learn:renderLearn,hunt:renderHunt,apps:renderApps,guide:renderGuide};
-const sig=el=>{if(!el||!el.dataset)return null;for(const k of ["check","shk","open","topic","flag","re","more","filter","zoom","goweek","act","tab","who","note"])if(el.dataset[k]!==undefined)return`[data-${k}="${CSS.escape(el.dataset[k])}"]`;return null;};
+const sig=el=>{if(!el||!el.dataset)return null;for(const k of ["check","ask","shk","open","topic","flag","re","more","filter","zoom","goweek","act","tab","who","note"])if(el.dataset[k]!==undefined)return`[data-${k}="${CSS.escape(el.dataset[k])}"]`;return null;};
 let shown=null;
 function render(){const f=sig(document.activeElement),th=S.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
   document.documentElement.dataset.theme=th;$("#theme").innerHTML=I(th==="dark"?"sun":"moon");$("#theme").title=$("#theme").ariaLabel=th==="dark"?"Switch to light mode":"Switch to dark mode";
-  $("#start").value=S.start;$("#backed").textContent=S.lastExport?`Last backup: ${short(D8(S.lastExport))}.`:"No backup yet.";
+  $("#start").value=S.start;$("#aipick").value=S.ai;$("#perday").value=S.perDay;$("#backed").textContent=S.lastExport?`Last backup: ${short(D8(S.lastExport))}.`:"No backup yet.";
   document.title=`${ME[1]} · Switch Tracker`;$("#who").innerHTML=PEOPLE.map(p=>`<button data-who="${p[0]}" class="${p===ME?"on":""}" aria-pressed="${p===ME}">${p[1]}</button>`).join("");$("#setwho").textContent=`${ME[1]}'s settings`;
   renderTabs();$("#view").innerHTML=(storageOK?"":'<div class="note">This browser is blocking storage, so your progress won\'t be kept after you close the page. Open the tracker in a normal window, or download a backup from Settings.</div>')+VIEWS[UI.tab]();
   drawChart();peek();held=null;shown=iso(today());if(logOpen())drawLog();if(f)$(f,logOpen()?$("#log"):document)?.focus({preventScroll:true});fit();}
@@ -1340,7 +1420,7 @@ const ACTS={export:exportFile,import:()=>$("#importFile").click(),startnow:()=>a
   log:openLog,logdone:()=>$("#log").close(),
   addapp:()=>{act("Company added.",()=>S.apps.push({stage:"Wishlist",date:iso(today())}));$(`[data-app="${S.apps.length-1}"]`)?.focus();}};
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
-  if(d.tab)go(d.tab);else if(d.goweek)go("plan",+d.goweek);else if(d.topic)goTopic(d.topic);else if(d.shk)setShaky(d.shk);
+  if(d.tab)go(d.tab);else if(d.goweek)go("plan",+d.goweek);else if(d.topic)goTopic(d.topic);else if(d.shk)setShaky(d.shk);else if(d.ask)ask(d.ask,d.term);
   else if(d.open){const n=+d.open;act(`Week ${n} is now your current week.`,()=>{S.from=n;UI.tp.clear();UI.open=null;});scrollTo(0,0);}
   else if(d.flag){const [b,id]=d.flag.split("/");flag(b,id);}
   else if(d.re)tick("r:"+d.re,!isDone("r:"+d.re));
@@ -1358,6 +1438,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
 document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
   if(d.check)tick(d.check,t.checked);
   else if(t.id==="start"){if(isDate(t.value)&&t.value!==S.start){const v=t.value;act(`Week 1 starts ${short(D8(v))}.`,()=>{S.start=v;UI.open=null;});}}
+  else if(t.id==="aipick")act(t.value==="copy"?"“Ask AI” now copies the question.":`“Ask AI” now opens ${AIS[t.value][0]}.`,()=>{S.ai=t.value;});
+  else if(t.id==="perday")act(`${t.value} problems a day from now on.`,()=>{S.perDay=+t.value;});
   else if(t.id==="importFile"&&t.files[0])t.files[0].text().then(x=>{let o;try{o=JSON.parse(x);}catch(_){}if(!o||typeof o.tasks!=="object"||typeof o.dsa!=="object"||!o.tasks||!o.dsa){toast("That file isn't a tracker backup. Choose a .json file you downloaded from here.");return;}const from=person(o.who);if(from&&from!==ME){toast(`That backup is ${from[1]}'s. Switch to ${from[1]} first, then restore it.`);return;}act(`${ME[1]}'s backup restored.`,()=>{S=clean(o);});}).finally(()=>{t.value="";});});
 document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(t.matches("textarea"))fit(t);
   if(t.id==="logq")drawLog();
