@@ -104,7 +104,7 @@
   .side{flex:none;display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:14px} .side svg{fill:currentColor;color:var(--ink)} .side b{font-weight:500;color:var(--ink)}
   .pt .row[open] .side{display:none}
   .snip{display:block;color:var(--muted);font-size:14px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .snip:empty,.row[open] .snip{display:none}
-  .rb{padding:0 0 22px;color:var(--ink-2)} .rb>*{max-width:62ch;margin:0} .rb>*+*{margin-top:14px} .rb h3{font-size:14px;font-weight:500;color:var(--muted)} .rb h3+*{margin-top:4px} .rb ul{padding-left:18px} .rb li+li{margin-top:6px} .rb li::marker{color:var(--ctl)}
+  .rb{padding:0 0 22px;color:var(--ink-2)} .rb>*{max-width:62ch;margin:0} .rb>*+*{margin-top:14px} .rb h3{font-size:14px;font-weight:500;color:var(--muted)} .rb h3+*{margin-top:4px} .rb :is(ul,ol){padding-left:18px} .rb p+h3,.rb :is(ul,ol)+h3{margin-top:18px} .rb li+li{margin-top:6px} .rb li::marker{color:var(--ctl)}
   .rb .from{display:flex;flex-wrap:wrap;gap:0 12px;font-size:14px;color:var(--muted)} .rb .from .link{color:var(--muted)}
   .acts{display:flex;flex-wrap:wrap;gap:8px} .rb>.acts,.rb>textarea{max-width:none}
   .ref,.acts button{display:inline-flex;align-items:center;gap:7px;font-size:14px;line-height:1.3;min-height:36px;padding:7px 12px;border-radius:8px;background:var(--soft);color:var(--ink);text-decoration:none;text-align:left;transition:background-color .15s} .ref:hover{background:var(--line)} .ref small{font-size:13px;color:var(--muted)} .ref svg,.acts svg{color:var(--ink-2)}
@@ -360,7 +360,7 @@ const OLD = [
    ["Career","Target list: 30 companies in 3 tiers (reach / match / safe)",[X("Bangalore Startup Map","https://www.bangalorestartupmap.com/",true),X("Bengaluru jobs by domain","https://docs.google.com/spreadsheets/d/182mCYN2zibLJToZ3fDRYc-Ki0dFesZ0jD0EBHlsFzpk/htmlview"),X("WhereWeWork","https://wherewework.co.in/")]],
    ["Career","Send 25+ personalised referral requests",[D("Psycho Level Job Hunting","https://opensox.ai/blog/psycho-level-job-hunting",true),D("A cold email that got 50 interviews","https://x.com/captaininsightx/status/2127971201591222314")]],
    ["Career","Get your paperwork ready: documents, dates and references",[]],
-   ["Career","After week 12, keep going: 8 DSA/week, 1 mock/week, 1 LLD + 1 HLD/week until you have an offer",[]],
+   ["Career","After the plan, keep going: 8 DSA/week, 1 mock/week, 1 LLD + 1 HLD/week until you have an offer",[]],
    ["Career","Know your number: market pay, what you will ask for, and the lowest you would accept",[D("Levels.fyi: Bengaluru","https://www.levels.fyi/t/software-engineer/locations/greater-bengaluru",true),D("Levels.fyi: Hyderabad","https://www.levels.fyi/t/software-engineer/locations/greater-hyderabad-area"),D("AmbitionBox salaries","https://www.ambitionbox.com/salaries"),D("What to say when the offer comes","https://unboxcareer.com/blog/negotiation-script-sde1-india-2026")]]],
   drills:["60-second “tell me about yourself”","Logistics questions: expectations and timelines","Three good questions to ask the interviewer"]}
 ];
@@ -416,7 +416,7 @@ const LIBRARY=[
    ["doc","Use The Index, Luke","https://use-the-index-luke.com/","Free book on how indexes really work. Read the chapters on the WHERE clause and on sorting & pagination."],
    ["yt","Hussein Nasser",yt("Hussein Nasser database"),"Backend and database internals: isolation, indexing, connection pooling."],
    ["doc","Vlad Mihalcea","https://vladmihalcea.com/","The reference on JPA/Hibernate performance and locking."],
-   ["doc","Designing Data-Intensive Applications","https://dataintensive.net/","Read chapters 3, 5, 7 and 11 across the 12 weeks. It pays off in every system-design round.",0,"paid"],
+   ["doc","Designing Data-Intensive Applications","https://dataintensive.net/","Read chapters 3, 5, 7 and 11 during the plan. It pays off in every system-design round.",0,"paid"],
    ["yt","Sumit Mittal: SQL from zero","https://www.youtube.com/watch?v=iOW5EWZSQPU","A 21-video path from basics to joins, window functions and LeetCode SQL. This is session 1."]]],
  ["Kafka & event-driven","Tie every concept back to a real pipeline.",[
    ["course","Confluent: Apache Kafka 101","https://developer.confluent.io/courses/apache-kafka/","Free, ~90 minutes, by Tim Berglund. Start here if partitions and offsets are still fuzzy.",1,"free"],
@@ -458,7 +458,7 @@ const LIBRARY=[
    ["doc","StudyAtlas","https://study.devatlas.site/","Backend notes: OS, networks, databases, Node, Docker, AWS."],
    ["course","The Missing Semester (MIT)","https://missing.csail.mit.edu/","Shell, Git, debugging. The tools nobody teaches you."],
    ["doc","Internals for Interns","https://internals-for-interns.com/","How real software works inside, in plain language."],
-   ["doc","Teach Yourself Computer Science","https://teachyourselfcs.com/","The best book or course per subject. For after the 12 weeks."],
+   ["doc","Teach Yourself Computer Science","https://teachyourselfcs.com/","The best book or course per subject. For after the plan."],
    ["doc","Professional programming (GitHub list)","https://github.com/charlax/professional-programming","Hand-picked articles and books on becoming a better engineer. Dip in; don’t read it all."]]],
  ["AI-era skills","Use AI fluently and stay the one who understands the code.",[
    ["course","Anthropic courses","https://github.com/anthropics/courses","Free notebooks: prompting, tool use, real-world API patterns.",1,"free"],
@@ -498,7 +498,7 @@ const HUNT=[
    ["find","Y Combinator startups hiring in India","https://www.ycombinator.com/jobs/role/software-engineer/india","Funded startups. You often apply straight to the founders.",1],
    ["find","Wellfound: backend jobs in Bengaluru","https://wellfound.com/role/l/backend-engineer/bangalore","Many listings show the pay range and stock before you apply."],
    ["find","Wellfound: Hyderabad startups","https://wellfound.com/location/hyderabad","The same site, for Hyderabad."],
-   ["prac","Open-source issues that pay","https://github.com/search?q="+encodeURIComponent('label:"💎 Bounty" is:issue is:open language:TypeScript')+"&type=issues","About 210 open in TypeScript, but almost none in Java. A merged pull request is proof you can show, and a way to meet a team. Try one after week 8."]]],
+   ["prac","Open-source issues that pay","https://github.com/search?q="+encodeURIComponent('label:"💎 Bounty" is:issue is:open language:TypeScript')+"&type=issues","About 210 open in TypeScript, but almost none in Java. A merged pull request is proof you can show, and a way to meet a team. Try one after week 9."]]],
  ["3. Choose who to target","Build your list of 30 companies.",[
    ["find","Bangalore Startup Map","https://www.bangalorestartupmap.com/","880+ startups by area, stage and sector. Filter for fintech.",1],
    ["find","WhereWeWork","https://wherewework.co.in/","Company offices on a map, with live openings. Pick Bengaluru or Hyderabad."],
@@ -537,7 +537,7 @@ const HUNT=[
    ["find","myjobb.ai","https://myjobb.ai/","Applies on Naukri, Instahyre, Workday and others. First 10 are free."],
    ["doc","Dreamwork plugin for Claude","https://x.com/colindoeswork/status/2135069713667416234","Finds matching jobs, adjusts your resume and fills in the form."],
    ["doc","Running a job search with an agent","https://x.com/i7solar/status/2132965700796911879","A workflow using Claude or Codex with job connectors."],
-   ["doc","A prompt that shortlists fresh jobs","https://x.com/soham_nayak04/status/2133095800293249347","Scores jobs from the last two days against your resume and drafts short notes. The post promotes a paid tool, so treat its reply rate as a claim. Use it from week 12."],
+   ["doc","A prompt that shortlists fresh jobs","https://x.com/soham_nayak04/status/2133095800293249347","Scores jobs from the last two days against your resume and drafts short notes. The post promotes a paid tool, so treat its reply rate as a claim. Use it once you start applying."],
    ["doc","Live job search inside Claude (Firecrawl)","https://x.com/firecrawl/status/2132941033256165466","A plugin that searches company career pages and gives direct apply links."]]]
 ];
 
@@ -679,7 +679,7 @@ const LEARN=[
 [ // week 10
  ["First ask what it must do and how big it is: users, requests per second, how much data. Rough numbers are enough.","Then go in order: API, data tables, simple diagram, one or two parts in depth, and what breaks first as it grows.","Talk while you draw, and say the trade-off for each choice. For 45 minutes: 5 on questions, 5 on numbers, 15 on the design, 15 in depth, 5 to finish.","You can start any design question without freezing, because you know the next step."],
  ["Load balancer: spreads requests over servers. L4 looks only at addresses and ports; L7 reads the request and can route by path. API gateway: one front door for login checks and limits. CDN: copies files close to users.","Replication copies the same data for safety and faster reads, but copies can be slightly behind. Sharding splits data across machines when one can't hold it all.","CAP: when the network splits, you choose between answering with possibly old data and refusing to answer. A bank balance needs correct data; a like count doesn't.","For each block, you can say which problem it solves and what new problem it brings."],
- ["Put slow work, such as emails and reports, in a queue so the user doesn't wait. Say how you handle retries and repeats.","You learnt rate limits, idempotency and retries in weeks 5 to 7. Now practise saying where each one goes in a big design.","Consistent hashing: place servers on a circle, and each key goes to the next server along. Adding a server moves only a few keys instead of nearly all.","You can explain consistent hashing with a drawing in two minutes."],
+ ["Put slow work, such as emails and reports, in a queue so the user doesn't wait. Say how you handle retries and repeats.","You learnt rate limits, idempotency and retries earlier in the plan. Now practise saying where each one goes in a big design.","Consistent hashing: place servers on a circle, and each key goes to the next server along. Adding a server moves only a few keys instead of nearly all.","You can explain consistent hashing with a drawing in two minutes."],
  ["Two actions: make a short link and open one. Opening happens far more often, so design for reads and add a cache.","For the short code, turn a unique number into base 62 (a-z, A-Z, 0-9). Seven characters give about 3.5 trillion links.","Discuss 301 against 302: browsers remember a 301, so you see fewer clicks. Also cover expiry and custom names.","You can present it in 45 minutes with numbers, and answer “how do you avoid two links with the same code?”"],
  ["Flow: an API accepts the request, puts it in a queue, and workers send the email, SMS or push. Use a separate queue for each channel, so a slow one doesn't block the rest.","Handle failure: retries, a DLQ, and an id so nobody gets the same message twice.","Let users switch types off, limit how many they get, and send urgent ones first, such as an OTP.","You can explain how an OTP still arrives quickly while a million offers are being sent."],
  ["Double-entry: every payment writes two rows, one out and one in, and the total is always zero. Rows are never edited; a mistake is fixed with a new row.","Use an idempotency key so a retry doesn't charge twice. A payment has states: created, pending, succeeded, failed.","Reconciliation: each day, compare your records with the bank's file and look into every difference.","You can explain what happens when the bank times out and you don't know if the payment went through."],
@@ -694,11 +694,11 @@ const LEARN=[
  ["Tool calling: the model asks your code to run a function. Structured output: it answers in a fixed JSON shape. You still check both.","RAG: cut documents into pieces, turn each into numbers (embeddings), find the closest pieces to the question, and give them to the model with it.","Evals are tests for AI: a set of questions with good answers, run after each change. Prompt injection is text that tricks the model into following someone else's orders, so never give it more access than it needs.","You can draw a RAG system and say how you would measure whether it works."],
  ["STAR means Situation, Task, Action, Result. Spend most of the time on what you did, and say “I”, not “we”.","Use real events, even small ones. A good story has a problem, a choice you made, and what you learnt.","Keep each to about two minutes. One story can answer several questions, so note which ones it fits.","You can tell all six aloud without reading."],
  ["Talk about what you want next, not what you dislike now. For example: more hands-on backend work and ownership.","Add one specific thing about this company: its product, its engineering blog, or a problem it has.","Connect it to proof: “I built a wallet service because I enjoy this kind of problem.”","It takes 30 to 45 seconds and sounds like you, not like a script."],
- ["Make two versions of one page. Put the most relevant project first in each: Wallet API for Java roles, NomadAI and LinkMind for full-stack and AI roles.","Use the words from the job post where they are true for you, because many companies search by keyword.","Include only numbers you measured in week 7. Add links to the live app and the code.","Both are one page, every link works, and a friend found no mistakes."],
+ ["Make two versions of one page. Put the most relevant project first in each: Wallet API for Java roles, NomadAI and LinkMind for full-stack and AI roles.","Use the words from the job post where they are true for you, because many companies search by keyword.","Include only numbers you measured yourself. Add links to the live app and the code.","Both are one page, every link works, and a friend found no mistakes."],
  ["Prepare a two-minute overview, then expect 40 minutes of “why?” and “what if?”.","Be ready for: the hardest bug, what you would do differently, what breaks with 10 times the users, and which parts AI wrote.","If someone says it looks simple, stay calm and explain the one part that was hard. If you don't know, say so and think aloud.","Your friend ran out of questions before you ran out of answers."]],
 [ // week 12
  ["Pick two problems you haven't seen, set 45 minutes, and don't run the code until the end.","Say it in order: repeat the problem, give an example, a simple solution, a better one, its time and space cost, then code.","Test by hand with one normal case and one edge case, such as an empty input.","You solved at least one fully and explained both clearly."],
- ["Use a problem you haven't done, such as a vending machine, a library or a food delivery app. Set a 90 minute timer.","Follow your checklist from week 9. Working code matters more than having every feature.","Afterwards, check how many files you would edit to add one new feature. Fewer is better.","It runs, and you can add a small new feature in 10 minutes."],
+ ["Use a problem you haven't done, such as a vending machine, a library or a food delivery app. Set a 90 minute timer.","Follow your low-level design checklist. Working code matters more than having every feature.","Afterwards, check how many files you would edit to add one new feature. Fewer is better.","It runs, and you can add a small new feature in 10 minutes."],
  ["Pick a random question and use paper or a whiteboard tool. Ask a friend to interrupt you with “why?”.","Watch the clock: a common mistake is spending 20 minutes on requirements.","Listen to the recording and note where you went quiet or skipped a trade-off.","You reached a full design with one deep dive inside 45 minutes."],
  ["Ask a friend to pick five questions at random, such as a conflict, a failure, or a tight deadline.","Answer with your STAR stories and watch for answers longer than two minutes.","Finish with two questions of your own, for example how the team decides what to build.","You answered all five without inventing anything."],
  ["Headline: what you do plus your main skills, such as “Backend developer, Java, Spring Boot, Kafka”. Avoid “looking for opportunities”, because everyone can see it.","About: three short paragraphs on what you build, your best project with a link, and what interests you.","Put the Wallet API and NomadAI in Featured. On Naukri and Instahyre, update the profile regularly so it stays fresh in recruiter searches.","A stranger can tell in 10 seconds what you do and see your best work."],
@@ -712,8 +712,9 @@ const LEARN=[
 /* ---------- the 12-week core plan ----------
    Topic: [id, block, area, title, points, prove-it check, spoken checks, links, deeper tasks]. Block L = language, F = framework and systems.
    A link is "w3t0.0" (task w3t0's first link) or [kind, label, url]. Saved progress uses position, so only ever add to the END of a list. */
+/* g names the weekly build in saved progress (g1, g2 …). Keep it with its week, whatever order the weeks are in */
 const WEEKS=[
-{t:"Java from zero and your first Spring Boot API",gate:"Build a Spring Boot app from start.spring.io with 3 working endpoints (GET, POST, DELETE) that store data in a HashMap. Learn it with AI as you go, and make sure you can explain every line.",extra:["w1d1","w1d2","w1d3","w3d1","w3d2"],topics:[
+{t:"Java basics, and what Spring Boot is",g:13,gate:"Run your own small Spring Boot app with `/hello` and `/balance`. Then, in 3 minutes and out loud: what Spring Boot is, why a bank might pick it, and when you wouldn't.",extra:["w1d1","w1d2","w3d0"],topics:[
 ["1.1","L","Java","Java fundamentals",[
  ["Set up and run Java","Install JDK 21 and IntelliJ. Know what `main`, a package, compiling and running each mean."],
  ["Types, overflow and ==","`int` and `long` hold values; `Integer` is an object. `int` overflows past about 2.1 billion, so use `long` for big sums. `==` on objects asks “same object?”, `.equals()` asks “same value?”. `Integer` caches -128 to 127, which is why `==` sometimes seems to work."],
@@ -722,26 +723,30 @@ const WEEKS=[
  ["Containers for daily DSA","Type these from memory: `ArrayList`, `HashMap` with `getOrDefault`, `HashSet`, `ArrayDeque` (stack and queue) and `PriorityQueue` (heap)."]],
  "Write a `PaymentMethod` interface with 2 classes, and a word counter using `HashMap`, on your own.",
  ["Why is String immutable?","When do you use an interface instead of an abstract class?"],["w1t3.0","w1t2.0","w1t1.0","w1t0.1"],["w1t0","w1t1","w1t2","w1t3"]],
-["1.2","F","Spring","How Spring Boot creates and connects your objects",[
- ["What @SpringBootApplication does","It scans your packages for classes to manage, and sets up sensible defaults based on the libraries you added («auto-configuration»)."],
- ["IoC, DI and beans","A «bean» is an object Spring creates and looks after. «Inversion of control» means Spring builds objects, not you. «Dependency injection» means it hands each object the others it needs."],
- ["@Component or @Bean","Put `@Component`, `@Service` or `@Repository` on classes you wrote. Use a `@Bean` method inside a `@Configuration` class for objects from a library."],
- ["Constructor injection","Ask for what you need in the constructor, not with `@Autowired` on a field. Fields can be `final`, nothing is missing at start-up, and tests can pass in fakes."]],
- "Inject a `GreetingService` into a controller through its constructor, without writing `new`.",
- ["What does Spring's IoC container do for you?","Why is constructor injection better than field injection?"],["w3t0.0","w3t2.0",["doc","Spring docs: dependency injection","https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html"]],["w3t0","w3t1","w3t2","w3t3"]],
-["1.3","F","Spring","REST controllers",[
- ["@RestController and JSON","`@RestController` sends back data; plain `@Controller` usually sends back a page. A library called «Jackson» turns Java objects into JSON and back."],
- ["One annotation per action","`@GetMapping` reads, `@PostMapping` creates, `@PutMapping` replaces, `@DeleteMapping` removes."],
- ["Read the input","`@RequestBody` is the JSON sent, `@PathVariable` is part of the path (`/accounts/5`), `@RequestParam` is after the `?`."],
- ["Send the right status","Use `ResponseEntity`: `200` OK, `201` created, `400` bad input, `404` not found."]],
- "Build `POST /accounts`, `GET /accounts/{id}` and `GET /accounts` with an in-memory store, and check each in Postman.",
- ["What happens from the moment Postman sends POST /accounts until JSON comes back?"],["w3t6.0","w3t5.0"],["w3t5","w3t6","w5t4","w1t5"]],
-["1.4","F","Career","Check every skill on your resume (30 min, once)",[
- ["Sort your skills","Mark each skill “can code”, “can explain” or “trim”. Anything you leave on the page can be asked about."],
- ["Draft your 2-minute answers","Write short notes for your work stories and your research project: the problem, your exact part, how it was measured, and the result."]],
- "Every skill left on your resume has an answer you could give today.",[],["w1t6.0"],["w1t6","w1t7"]]]},
+["S1","F","Spring","What Spring Boot is, from zero",[
+ ["What a backend does"],
+ ["What a framework is"],
+ ["Spring and Spring Boot"],
+ ["What Spring Boot gives you"]],
+ "Explain Spring Boot to a friend who doesn't code, in 5 sentences, without the words “bean” or “dependency”.",
+ ["What is Spring Boot, and how is it different from Spring?","What is auto-configuration? Give one example."],[],[]],
+["S2","F","Spring","Why companies choose it, and when they don't",[
+ ["What a payment system needs"],
+ ["How Spring Boot meets those needs"],
+ ["Who uses it, and for what"],
+ ["Spring Boot next to the others"],
+ ["When not to use it"]],
+ "Write one page: “Spring Boot for a payments app”. Three reasons for it, two against, and what you would use instead for a small cloud function.",
+ ["Why do banks and payment companies often choose Spring Boot?","When would you not use Spring Boot?"],[],[]],
+["S3","F","Spring","Your first app, line by line",[
+ ["Create the project"],
+ ["What each file is for"],
+ ["What happens when you press Run"],
+ ["Your first endpoint"]],
+ "Delete the project and make it again without the guide, until `/hello` answers in the browser.",
+ [],[],["w3t3"]]]},
 
-{t:"Collections, exceptions, layers and a real database",gate:"Your API saves to PostgreSQL (or H2) through Controller, Service and Repository. Then answer 10 Java and Spring Boot questions out loud: you should now be ready for a first Java interview.",extra:["w1d0","w1d4","w3d5","w3d4"],topics:[
+{t:"Inside collections, and your first real API",g:1,gate:"Give your `wallet` app 3 working endpoints (GET, POST, DELETE) that store data in a HashMap. Learn it with AI as you go, and make sure you can explain every line.",extra:["w3d1","w3d2","w1d0","w3d4"],topics:[
 ["2.1","L","Java","Inside collections, and exceptions",[
  ["How HashMap works","`hashCode()` picks a bucket, then `equals()` finds the key inside it. Two keys in one bucket is a «collision». When the map is 75% full it doubles in size."],
  ["equals and hashCode together","Equal objects must have equal hash codes. Override only `equals` and a `HashMap` may not find a key you just put in."],
@@ -749,25 +754,29 @@ const WEEKS=[
  ["Exceptions and Optional","The compiler makes you handle «checked exceptions», not unchecked ones (`RuntimeException`). `try-with-resources` closes files for you. `Optional` says “this may be empty”."]],
  "Draw a `HashMap` collision on paper, and write your own unchecked `InsufficientBalanceException`.",
  ["How does HashMap.put() work?","Should your own business exceptions be checked or unchecked?"],["w2t0.0","w2t1.0","w2t2.0"],["w2t0","w2t1","w2t2"]],
-["2.2","F","Spring","Three layers and DTOs",[
- ["Controller, Service, Repository","The controller deals with HTTP, the service holds the business rules, the repository talks to the database. Each does only its own job."],
- ["Return DTOs, not entities","A «DTO» is a small class for what goes in or out of the API; a Java `record` is ideal. Returning a database `@Entity` can leak fields and ties your API to your tables."],
- ["Settings and profiles","Keep settings in `application.yml`, with separate `dev` and `prod` «profiles». Passwords come from environment variables, never from code."]],
- "Split last week's API into Controller, Service and Repository, with `record` DTOs for requests and responses.",
- ["Why should you never return a JPA entity directly from a REST endpoint?"],["w3t6.1","w1t4.1","w3t4.0"],["w3t4","w1t9"]],
-["2.3","F","Spring","Spring Data JPA and basic SQL",[
- ["Map a class to a table","`@Entity`, `@Id`, `@GeneratedValue` and `@Column`. Use `BigDecimal` for money, because `double` can't store 0.1 exactly."],
- ["JpaRepository","Extend `JpaRepository<Account, Long>` and you get save, find and delete for free. A method named `findByEmail` becomes a query by itself."],
- ["Core SQL","`SELECT`, `WHERE`, `GROUP BY`, primary and «foreign keys». `INNER JOIN` keeps only matching rows; `LEFT JOIN` keeps every row on the left."],
- ["JDBC underneath","JDBC is Java's plain way to run SQL. JPA writes that code for you. `PreparedStatement` sends values separately from the SQL, which stops «SQL injection»."]],
- "Save accounts and transfers through `JpaRepository`, then see the rows with your own SQL query.",
- ["INNER JOIN or LEFT JOIN: what is the difference?","What does Spring Data JPA write for you?"],[["doc","Spring guide: accessing data with JPA","https://spring.io/guides/gs/accessing-data-jpa"],"w3t8.0"],["w3t8","w3t9"]],
-["2.4","F","Career","First interview check",[
- ["Describe your work honestly and well","Explain what you do today as understanding how a whole system fits together, and say you are also building Spring Boot APIs yourself."],
- ["Answer 10 questions aloud","Take the questions from weeks 1 and 2. Keep each answer under 90 seconds, without notes."]],
- "You can explain dependency injection, REST layers, JPA, HashMap and your current work without notes.",[],[],["w1t8"]]]},
+["1.2","F","Spring","How Spring Boot creates and connects your objects",[
+ ["What @SpringBootApplication does"],
+ ["IoC, DI and beans"],
+ ["@Component or @Bean"],
+ ["Constructor injection"],
+ ["Two beans of the same type"],
+ ["One object shared by everyone"]],
+ "Inject a `GreetingService` into a controller through its constructor, without writing `new`.",
+ ["What does Spring's IoC container do for you?","Why is constructor injection better than field injection?"],["w3t0.0","w3t2.0",["doc","Spring docs: dependency injection","https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html"]],["w3t0","w3t1","w3t2"]],
+["1.3","F","Spring","REST controllers",[
+ ["@RestController and JSON"],
+ ["One annotation per action"],
+ ["Read the input"],
+ ["Send the right status"],
+ ["The journey of a request"]],
+ "Build `POST /accounts`, `GET /accounts/{id}` and `GET /accounts` with an in-memory store, and check each in Postman.",
+ ["What happens from the moment Postman sends POST /accounts until JSON comes back?"],["w3t6.0","w3t5.0"],["w3t5","w3t6","w5t4","w1t5"]],
+["1.4","F","Career","Check every skill on your resume (30 min, once)",[
+ ["Sort your skills","Mark each skill “can code”, “can explain” or “trim”. Anything you leave on the page can be asked about."],
+ ["Draft your 2-minute answers","Write short notes for your work stories and your research project: the problem, your exact part, how it was measured, and the result."]],
+ "Every skill left on your resume has an answer you could give today.",[],["w1t6.0"],["w1t6","w1t7"]]]},
 
-{t:"Streams, validation, errors and safe transactions",gate:"Wallet API v1: bad input is rejected with `@Valid`, every error has the same JSON shape, transfers use `@Transactional`, and you found and fixed one N+1 query.",extra:["w2d5","w3d0","w3d3","w4d2","w4d3"],topics:[
+{t:"Streams, clean layers and a real database",g:2,gate:"Your API saves to PostgreSQL (or H2) through Controller, Service and Repository. Then answer 10 Java and Spring Boot questions out loud: you should now be ready for a first Java interview.",extra:["w2d5","w1d4","w1d3","w3d3"],topics:[
 ["3.1","L","Java","Lambdas, streams and Optional",[
  ["Lambdas","A «lambda» is a short function you can pass around, such as `x -> x * 2`. It fits any interface with exactly one abstract method."],
  ["The stream pipeline","`filter` keeps some items, `map` changes each one, `collect` gathers them, `groupingBy` sorts them into groups, `reduce` boils them down to one value."],
@@ -775,21 +784,27 @@ const WEEKS=[
  ["Use Optional well","`ofNullable` wraps a value that may be null. `orElse` gives a default; `orElseThrow` fails with a clear error."]],
  "From a list of transactions, get the total per account with one stream, on your own.",
  ["What does it mean that Java streams are lazy?"],["w1t4.0","w1t4.2"],["w1t4"]],
-["3.2","F","Spring","Validation and error handling",[
- ["Check input at the door","Put `@NotBlank`, `@NotNull` and `@Positive` on DTO fields, and `@Valid` on the controller parameter to switch them on."],
- ["One place for errors","`@RestControllerAdvice` with `@ExceptionHandler` methods catches errors from every controller and returns one JSON shape: `code`, `message`, `timestamp`."],
- ["Log it, don't leak it","Never send a stack trace to the caller. Write it to the log with SLF4J (`log.info`, `log.error`)."]],
- "A negative amount returns a clean `400`, and an unknown account returns a clean `404`.",
- ["How do you handle errors in one place for all controllers?"],["w3t7.0"],["w3t7"]],
-["3.3","F","Spring","Transactions, locking and the N+1 problem",[
- ["All or nothing","«ACID» means a transfer either fully happens or doesn't happen. `@Transactional` makes the debit and the credit succeed or fail together."],
- ["Two @Transactional traps","Spring wraps your bean in a «proxy» that starts the transaction. Calling the method from inside the same class skips that wrapper. Checked exceptions also don't roll back by default."],
- ["Lazy loading and N+1","You load 100 orders, then touching each order's customer runs 100 more queries. Fix it by loading both at once with `JOIN FETCH`."],
- ["Two people, one balance","«Optimistic locking» (`@Version`) notices a clash when saving, so you retry. «Pessimistic locking» (`SELECT ... FOR UPDATE`) makes the second person wait."]],
- "Build `/transfers` with `@Transactional`, and explain how two transfers at once can't push a balance below zero.",
- ["Why can @Transactional silently do nothing on a call inside the same class?","How do you find and fix an N+1 problem?"],["w4t6.0","w4t5.0","w4t4.0"],["w4t3","w4t4","w4t5","w4t6","w4t8"]]]},
+["2.2","F","Spring","Three layers and DTOs",[
+ ["Controller, Service, Repository"],
+ ["Return DTOs, not entities"],
+ ["Settings and profiles"]],
+ "Split last week's API into Controller, Service and Repository, with `record` DTOs for requests and responses.",
+ ["Why should you never return a JPA entity directly from a REST endpoint?"],["w3t6.1","w1t4.1","w3t4.0"],["w3t4","w1t9"]],
+["2.3","F","Spring","Spring Data JPA and basic SQL",[
+ ["Map a class to a table"],
+ ["JpaRepository"],
+ ["Core SQL"],
+ ["JDBC underneath"],
+ ["Change tables safely with Flyway"],
+ ["Send one page at a time"]],
+ "Save accounts and transfers through `JpaRepository`, then see the rows with your own SQL query.",
+ ["INNER JOIN or LEFT JOIN: what is the difference?","What does Spring Data JPA write for you?"],[["doc","Spring guide: accessing data with JPA","https://spring.io/guides/gs/accessing-data-jpa"],"w3t8.0"],["w3t8","w3t9"]],
+["2.4","F","Career","First interview check",[
+ ["Describe your work honestly and well","Explain what you do today as understanding how a whole system fits together, and say you are also building Spring Boot APIs yourself."],
+ ["Answer 10 questions aloud","Take the questions from weeks 1 to 3. Keep each answer under 90 seconds, without notes."]],
+ "You can explain dependency injection, REST layers, JPA, HashMap and your current work without notes.",[],[],["w1t8"]]]},
 
-{t:"Threads, login with JWT, and Kafka",gate:"The Wallet API needs a JWT, and a repeated transfer moves money only once. You can also explain an event-driven pipeline out loud in 3 minutes.",extra:["w2d0","w2d3","w5d5","w6d1"],topics:[
+{t:"Threads, errors, safe transactions and other services",g:3,gate:"Wallet API v1: bad input is rejected with `@Valid`, every error has the same JSON shape, transfers use `@Transactional`, and you found and fixed one N+1 query.",extra:["w4d2","w4d3","w3d5"],topics:[
 ["4.1","L","Java","Threads and the JVM, the parts interviews ask",[
  ["Threads and pools","A process is a running program; threads are workers inside it that share memory. `Runnable` returns nothing, `Callable` returns a value. `ExecutorService` reuses a fixed set of threads."],
  ["Race conditions","`count++` is three steps, so two threads can lose an update. `synchronized` lets one in at a time, `AtomicInteger` does the update in one step, `volatile` only makes the newest value visible. `ConcurrentHashMap` is the shared map to use."],
@@ -797,10 +812,32 @@ const WEEKS=[
  ["Memory","Each thread has a stack for method calls; objects live on the shared heap. Endless recursion gives `StackOverflowError`, too many live objects give `OutOfMemoryError`. The «garbage collector» frees objects nothing points to."]],
  "Explain `volatile`, `synchronized` and `AtomicInteger` aloud, and write a small program where 2 threads lose updates.",
  ["Why doesn't volatile make count++ safe?","Stack or heap: what lives where?"],["w2t3.0","w2t6.0"],["w2t3","w2t4","w2t5","w2t6","w2t7","w2t8"]],
+["3.2","F","Spring","Validation and error handling",[
+ ["Check input at the door"],
+ ["One place for errors"],
+ ["Log it, don't leak it"]],
+ "A negative amount returns a clean `400`, and an unknown account returns a clean `404`.",
+ ["How do you handle errors in one place for all controllers?"],["w3t7.0"],["w3t7"]],
+["3.3","F","Spring","Transactions, locking and the N+1 problem",[
+ ["All or nothing"],
+ ["Two @Transactional traps"],
+ ["Lazy loading and N+1"],
+ ["Two people, one balance"]],
+ "Build `/transfers` with `@Transactional`, and explain how two transfers at once can't push a balance below zero.",
+ ["Why can @Transactional silently do nothing on a call inside the same class?","How do you find and fix an N+1 problem?"],["w4t6.0","w4t5.0","w4t4.0"],["w4t3","w4t4","w4t5","w4t6","w4t8"]],
+["S5","F","Spring","Talking to other services",[
+ ["Call another API"],
+ ["Never wait forever"],
+ ["Try again, carefully"],
+ ["Stop calling a broken service"]],
+ "Make a small “fraud check” app that is sometimes slow and sometimes down. Your wallet must keep answering within 3 seconds.",
+ ["Another service you depend on is down. What should your app do?","Which calls are safe to retry, and which are not?"],[],[]]]},
+
+{t:"Login with JWT, Kafka, and running it for real",g:4,gate:"The Wallet API needs a JWT, and a repeated transfer moves money only once. You can also explain an event-driven pipeline out loud in 3 minutes.",extra:["w5d5","w6d1","w2d0","w2d3"],topics:[
 ["4.2","F","Spring","Login, JWT and safe retries",[
- ["The security filter chain","Every request passes through «filters» before your controller. A `SecurityFilterChain` bean sets the rules. Stateless means no session: each request brings its own token."],
- ["JWT and passwords","A «JWT» has a header, a payload and a signature. Anyone can read it, but nobody can change it unnoticed. Store passwords with «BCrypt». `401` means “who are you?”, `403` means “not allowed”. Also check that the account belongs to this user."],
- ["Idempotency keys","The client sends a unique key with `POST /transfers`. Save it with a «unique constraint»; if the key comes again, return the saved answer. A retry then never charges twice."]],
+ ["The security filter chain"],
+ ["JWT and passwords"],
+ ["Idempotency keys"]],
  "Protect the wallet routes with JWT, and show that sending one `Idempotency-Key` twice moves money once.",
  ["What happens, step by step, when a request with a JWT reaches a Spring Boot app?","How do you make payments safe to retry?"],["w5t0.0","w5t1.0","w5t5.0"],["w5t0","w5t1","w5t2","w5t3","w5t5","w5t7"]],
 ["4.3","F","Kafka","Kafka and event-driven systems",[
@@ -809,9 +846,16 @@ const WEEKS=[
  ["Duplicates and bad messages","«At-least-once delivery» means a message can arrive twice, so remember event IDs and skip repeats. A message that keeps failing goes to a «dead letter queue» (DLQ)."],
  ["Your 3-minute pipeline story","Pick a pipeline you know. Name the stages, where a message can fail, and how you find the fault from logs."]],
  "Tell the 3-minute pipeline story aloud while drawing it as boxes and arrows.",
- ["What happens with 3 partitions and 4 consumers in one group?","How do you stop an event being processed twice?"],["w6t0.0","w6t1.0","w6t3.0"],["w6t0","w6t1","w6t2","w6t3","w6t4","w6t5","w6t7","w6t8"]]]},
+ ["What happens with 3 partitions and 4 consumers in one group?","How do you stop an event being processed twice?"],["w6t0.0","w6t1.0","w6t3.0"],["w6t0","w6t1","w6t2","w6t3","w6t4","w6t5","w6t7","w6t8"]],
+["S4","F","Spring","Running it like a real company",[
+ ["Is the app healthy?"],
+ ["Follow one request through the logs"],
+ ["Jobs that run by themselves"],
+ ["One app or many services"]],
+ "Break your wallet on purpose (stop the database), then find out what is wrong using only the health page and the logs.",
+ ["Your service is slow in production. Where do you look first?","One app or microservices for a new product: which, and why?"],[],["w7t6"]]]},
 
-{t:"JavaScript from zero and React basics",gate:"Learn with AI first. Then, from a blank file and on your own, write a React counter and a todo list you can search.",extra:["w2d4","w4d1","w6d0","w5d3","w2d2","w2d1"],topics:[
+{t:"JavaScript from zero and React basics",g:5,gate:"Learn with AI first. Then, from a blank file and on your own, write a React counter and a todo list you can search.",extra:["w2d4","w4d1","w6d0","w5d3","w2d2","w2d1"],topics:[
 ["5.1","L","JS","JavaScript basics",[
  ["Values and comparing","Use `const` by default and `let` when it changes. Numbers and strings are copied; objects and arrays are shared by reference. Use `===`, because `==` converts types first. `0`, `\"\"`, `null`, `undefined` and `NaN` count as false."],
  ["Functions","Normal and arrow functions, default parameters, and template strings with backticks and `${name}`."],
@@ -827,7 +871,7 @@ const WEEKS=[
  "Build a todo app from scratch: add, complete, delete and live search.",
  ["What makes a React component render again?","Why shouldn't an array index be the key in a list that changes?"],[["doc","react.dev: quick start","https://react.dev/learn"],["prac","react.dev: build tic-tac-toe","https://react.dev/learn/tutorial-tic-tac-toe"]],["x1"]]]},
 
-{t:"Async JavaScript, TypeScript and Next.js",gate:"Build a React page in TypeScript that loads a public API, shows loading and error states, and filters the results. Learn with AI, then write the final version yourself.",extra:["w8d1","w8d2","w5d0","w6d2","w5d1"],topics:[
+{t:"Async JavaScript, TypeScript and Next.js",g:6,gate:"Build a React page in TypeScript that loads a public API, shows loading and error states, and filters the results. Learn with AI, then write the final version yourself.",extra:["w8d1","w8d2","w5d0","w6d2","w5d1"],topics:[
 ["6.1","L","JS","Async code and TypeScript",[
  ["Promises and async/await","A «promise» is a result that arrives later. `await` pauses the function until it does. Catch failures with `try/catch`."],
  ["fetch","Check `res.ok`, because `fetch` does not fail on a 404 or 500. Then `await res.json()`. `Promise.all` runs several calls at the same time."],
@@ -843,7 +887,7 @@ const WEEKS=[
  "Take 3 pages in NomadAI and explain which parts run on the server, which in the browser, and why.",
  ["Why does useEffect run twice in development?","When does a component need \"use client\"?"],["w8t3.0","w8t2.1","w8t3.1"],["w8t2","w8t3"]]]},
 
-{t:"How JavaScript works inside, and Express",gate:"From a blank file, write an Express API with 4 routes (GET, POST, PUT, DELETE), input checks and one error handler. Learn with AI, then write the final version yourself.",extra:["w8d0","w5d2","w6d3","w6d4","w4d0","w6d6"],topics:[
+{t:"How JavaScript works inside, and Express",g:7,gate:"From a blank file, write an Express API with 4 routes (GET, POST, PUT, DELETE), input checks and one error handler. Learn with AI, then write the final version yourself.",extra:["w8d0","w5d2","w6d3","w6d4","w4d0","w6d6"],topics:[
 ["7.1","L","JS","JavaScript internals",[
  ["Scope and hoisting","Code can see variables from where it was written. `var` is lifted to the top as `undefined`; `let` and `const` can't be used before their line."],
  ["Closures","A function remembers the variables around it, even after the outer function has finished. That is how private counters and «debounce» work."],
@@ -859,7 +903,7 @@ const WEEKS=[
  "Build a 4-route Express API with a request logger and a central error handler.",
  ["What happens if middleware neither calls next() nor sends a response?"],[["doc","Express: getting started","https://expressjs.com/en/starter/installing.html"],["doc","Express: writing middleware","https://expressjs.com/en/guide/writing-middleware.html"],["doc","Express: error handling","https://expressjs.com/en/guide/error-handling.html"]],["x2"]]]},
 
-{t:"Own the projects on your resume",gate:"Rebuild Clubify's login and role middleware by hand, draw NomadAI's “generate itinerary” request from memory, and defend MatsyaMitra's offline sync.",extra:["w8d3","w8d4","w8d5","w11d2","w6d5"],topics:[
+{t:"Own the projects on your resume",g:8,gate:"Rebuild Clubify's login and role middleware by hand, draw NomadAI's “generate itinerary” request from memory, and defend MatsyaMitra's offline sync.",extra:["w8d3","w8d4","w8d5","w11d2","w6d5"],topics:[
 ["8.1","L","SQL","SQL practice: the first 10 of LeetCode SQL 50",[
  ["Joins with totals","Combine `INNER` or `LEFT JOIN` with `COUNT`, `SUM` and `AVG`."],
  ["WHERE or HAVING","`WHERE` filters rows before grouping. `HAVING` filters groups after it."],
@@ -881,7 +925,7 @@ const WEEKS=[
  ["Why X and not Y","Write 3 honest lines each for React Native with Expo, WatermelonDB, Groq and the Notion API, including what you gave up."]],
  "Answer “why not something else?” for every tool without hesitating.",[],["w8t7.0"],["w8t7"]]]},
 
-{t:"SQL depth, Docker, caching and tests",gate:"One `docker compose up` starts the Wallet API and PostgreSQL. It has 10 or more passing tests and a clear README.",extra:["w4d4","w4d5","w5d4","w7d0","w7d1","w7d2","w7d4"],topics:[
+{t:"SQL depth, Docker, caching and tests",g:9,gate:"One `docker compose up` starts the Wallet API and PostgreSQL. It has 10 or more passing tests and a clear README.",extra:["w4d4","w4d5","w5d4","w7d0","w7d1","w7d2","w7d4"],topics:[
 ["9.1","L","SQL","SQL interview queries and indexes",[
  ["Window functions","`WITH` names a query so you can reuse it. `ROW_NUMBER`, `RANK` and `DENSE_RANK` number rows inside each group; `LAG` looks at the row before."],
  ["Indexes","A «B-tree index» is like a sorted phone book. An index on `(user_id, created_at)` helps only if you filter by `user_id` first. Every index makes writes a little slower."],
@@ -892,15 +936,17 @@ const WEEKS=[
  ["Images and layers","An image is the recipe, a container is it running. Docker reuses unchanged layers, so copy `pom.xml` before `src/`. A «multi-stage build» leaves build tools out of the final image."],
  ["Compose","One file starts all your services. They reach each other by service name, such as `postgres:5432`. A «volume» keeps the database's data after a restart."]],
  "`docker compose up` starts the Wallet API and PostgreSQL from nothing.",
- ["Why use a multi-stage Dockerfile for a Spring Boot app?"],["w7t3.0","w7t3.1"],["w7t3","w7t4","w7t5","w7t6","w7t8"]],
+ ["Why use a multi-stage Dockerfile for a Spring Boot app?"],["w7t3.0","w7t3.1"],["w7t3","w7t4","w7t5","w7t8"]],
 ["9.3","F","Arch","Caching, rate limits and tests",[
  ["Cache-aside with Redis","Look in the cache first; on a miss, read the database and store the result. A «TTL» makes it expire, «LRU» drops the least recently used. Delete the key when the data changes. Know String, Hash, List, Set and Sorted Set."],
  ["Rate limiting","A «fixed window» counts requests per minute. A «token bucket» refills slowly, so it allows short bursts. Over the limit returns `429`."],
- ["JUnit and Mockito","Test the service rules with a fake repository: a normal transfer, too little balance, and a repeated idempotency key."]],
+ ["JUnit and Mockito"],
+ ["Test the web part alone"],
+ ["Test with a real database"]],
  "10 passing tests, failures included, and you can explain what happens to the cache when a balance changes.",
  ["When a balance changes, why is deleting the cached value safer than updating it?"],["w5t6.1","w7t0.0","w7t1.0"],["w7t0","w7t1","w7t2","w7t7","w5t6","w5t8"]]]},
 
-{t:"Low-level design and system design",gate:"Code 2 design problems in Java, 90 minutes each, that run from `main`. Then explain 3 systems at a whiteboard, 45 minutes each.",extra:["w7d3","w7d5","w9d0","w9d1","w9d2","w9d3","w9d4","w10d0","w10d1"],topics:[
+{t:"Low-level design and system design",g:10,gate:"Code 2 design problems in Java, 90 minutes each, that run from `main`. Then explain 3 systems at a whiteboard, 45 minutes each.",extra:["w7d3","w7d5","w9d0","w9d1","w9d2","w9d3","w9d4","w10d0","w10d1"],topics:[
 ["10.1","L","Core","Find bugs by reading",[
  ["Trace 2 snippets a day","Work through short Java or JavaScript code on paper before running it: loops, recursion, async order and nulls."]],
  "You regularly spot off-by-one, null and scope bugs on paper.",[],[],["w10t8"]],
@@ -916,7 +962,7 @@ const WEEKS=[
  ["Three systems aloud","A URL shortener, a notification or document pipeline, and a payment wallet with a «double-entry ledger» and idempotency."]],
  "Present all 3 aloud, 45 minutes each, without freezing.",[],["w10t0.0","w10t3.0","w10t5.0"],["w10t0","w10t1","w10t2","w10t3","w10t4","w10t5","w10t6","w10t7","w6t6"]]]},
 
-{t:"Working with AI, your stories and your resume",gate:"Finish 1 AI-assisted build, 1 debugging drill and 6 spoken stories, and have two 1-page resumes ready.",extra:["w10d2","w10d3","w10d4","w11d0","w11d1","w11d3","w11d4"],topics:[
+{t:"Working with AI, your stories and your resume",g:11,gate:"Finish 1 AI-assisted build, 1 debugging drill and 6 spoken stories, and have two 1-page resumes ready.",extra:["w10d2","w10d3","w10d4","w11d0","w11d1","w11d3","w11d4"],topics:[
 ["11.1","L","Core","Keep both languages fresh",[
  ["15 + 15 minutes a day","One small Java exercise and one small JavaScript or TypeScript exercise, so neither goes rusty."]],
  "You did both on at least 5 days this week.",[],[],[]],
@@ -932,7 +978,7 @@ const WEEKS=[
  ["Two 1-page resumes","A: Java backend, with the Wallet API first. B: full-stack and AI, with NomadAI first. Cut every word you can't defend."]],
  "All 6 stories told without reading, and both resumes fit one page with working links.",[],["w11t5.0"],["w11t5","w11t6","w11t7"]]]},
 
-{t:"Mock interviews and applications",gate:"Finish 4 full mocks (DSA, low-level design, system design, behavioural), list 30 companies and send 25 or more personal referral requests.",extra:["w12d0","w12d1","w12d2"],topics:[
+{t:"Mock interviews and applications",g:12,gate:"Finish 4 full mocks (DSA, low-level design, system design, behavioural), list 30 companies and send 25 or more personal referral requests.",extra:["w12d0","w12d1","w12d2"],topics:[
 ["12.1","F","Mock","Four full mocks",[
  ["DSA, 45 min","2 new mediums in Java. Say the simple solution, then the better one with its complexity, before you code."],
  ["Low-level design, 90 min","A problem you haven't seen, such as a vending machine or library, with a working `main`."],
@@ -947,15 +993,20 @@ const WEEKS=[
  "25 requests logged in Applications, and your first interview loop started.",[],["w12t9.0","w12t5.0","w12t6.1"],["w12t4","w12t5","w12t6","w12t7","w12t8","w12t9"]]]}
 ];
 /* ---------- one short page to read per point, in point order (null = nothing to read, just do it) ---------- */
-const J="https://dev.java/learn/",SB="https://docs.spring.io/spring-boot/reference/",SF="https://docs.spring.io/spring-framework/reference/",JD="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/",JT="https://docs.oracle.com/javase/tutorial/",PG="https://www.postgresql.org/docs/current/",JS="https://javascript.info/",RE="https://react.dev/",TH="https://www.techinterviewhandbook.org/",HI="https://www.hellointerview.com/learn/",EX="https://expressjs.com/en/guide/";
+const J="https://dev.java/learn/",SB0="https://docs.spring.io/spring-boot/",SB=SB0+"reference/",MD="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/",SF="https://docs.spring.io/spring-framework/reference/",JD="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/",JT="https://docs.oracle.com/javase/tutorial/",PG="https://www.postgresql.org/docs/current/",JS="https://javascript.info/",RE="https://react.dev/",TH="https://www.techinterviewhandbook.org/",HI="https://www.hellointerview.com/learn/",EX="https://expressjs.com/en/guide/";
 const READ={
 "1.1":[J+"first-steps/first-java-code/getting-started/",J+"language/constructs/numbers-strings/autoboxing/",J+"language/constructs/numbers-strings/strings/",J+"language/oop/interfaces/",J+"api/collections-and-streams/collections-framework/"],
-"1.2":[SB+"using/using-the-springbootapplication-annotation.html",SF+"core/beans/introduction.html",SF+"core/beans/classpath-scanning.html",SF+"core/beans/dependencies/factory-collaborators.html"],
-"1.3":["https://spring.io/guides/gs/rest-service",SF+"web/webmvc/mvc-controller/ann-requestmapping.html",SF+"web/webmvc/mvc-controller/ann-methods/requestbody.html",SF+"web/webmvc/mvc-controller/ann-methods/responseentity.html"],
+"S1":[MD+"Introduction",MD+"Web_frameworks","https://spring.io/projects/spring-boot/",SB0+"tutorial/first-application/index.html"],
+"S2":["https://en.wikipedia.org/wiki/Database_transaction",SF+"overview.html","https://blog.bytebytego.com/p/how-netflix-runs-on-java",MD+"Web_frameworks",SB+"packaging/native-image/introducing-graalvm-native-images.html"],
+"S3":["https://spring.io/quickstart/",SB+"using/structuring-your-code.html",SB+"features/spring-application.html","https://spring.io/guides/gs/spring-boot/"],
+"S4":[SB+"actuator/endpoints.html",SB+"actuator/tracing.html","https://spring.io/guides/gs/scheduling-tasks/","https://martinfowler.com/bliki/MonolithFirst.html"],
+"S5":["https://spring.io/guides/gs/consuming-rest/",SB+"io/rest-client.html",SF+"core/resilience.html","https://martinfowler.com/bliki/CircuitBreaker.html"],
+"1.2":[SB+"using/using-the-springbootapplication-annotation.html",SF+"core/beans/introduction.html",SF+"core/beans/classpath-scanning.html",SF+"core/beans/dependencies/factory-collaborators.html",SF+"core/beans/annotation-config/autowired-primary.html",SF+"core/beans/factory-scopes.html"],
+"1.3":["https://spring.io/guides/gs/rest-service",SF+"web/webmvc/mvc-controller/ann-requestmapping.html",SF+"web/webmvc/mvc-controller/ann-methods/requestbody.html",SF+"web/webmvc/mvc-controller/ann-methods/responseentity.html",SF+"web/webmvc/mvc-servlet.html"],
 "1.4":[TH+"resume/",TH+"behavioral-interview/"],
 "2.1":[JD+"util/HashMap.html",JD+"lang/Object.html#equals(java.lang.Object)",J+"api/collections-and-streams/collections-framework/intro/",J+"language/annotations-exceptions/exceptions/"],
-"2.2":["https://spring.io/guides/tutorials/rest",J+"language/oop/records/",SB+"features/profiles.html"],
-"2.3":["https://spring.io/guides/gs/accessing-data-jpa","https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html",PG+"tutorial-join.html",JT+"jdbc/basics/prepared.html"],
+"2.2":["https://www.petrikainulainen.net/software-development/design/understanding-spring-web-application-architecture-the-classic-way/",J+"language/oop/records/",SB+"features/profiles.html"],
+"2.3":["https://spring.io/guides/gs/accessing-data-jpa","https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html",PG+"tutorial-join.html",JT+"jdbc/basics/prepared.html",SB0+"how-to/data-initialization.html","https://docs.spring.io/spring-data/jpa/reference/repositories/query-methods-details.html"],
 "2.4":[TH+"self-introduction/",null],
 "3.1":[J+"language/fp/lambdas/",J+"api/collections-and-streams/streams/",JD+"util/stream/package-summary.html",J+"api/collections-and-streams/streams/optionals/"],
 "3.2":[SB+"io/validation.html",SF+"web/webmvc/mvc-controller/ann-advice.html",SB+"features/logging.html"],
@@ -975,7 +1026,7 @@ const READ={
 "8.4":["https://watermelondb.dev/docs/Sync/Intro",null],
 "9.1":[PG+"tutorial-window.html","https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys",PG+"using-explain.html"],
 "9.2":["https://docs.docker.com/build/building/multi-stage/","https://docs.docker.com/compose/gettingstarted/"],
-"9.3":["https://redis.io/docs/latest/develop/data-types/",HI+"system-design/problem-breakdowns/distributed-rate-limiter","https://spring.io/guides/gs/testing-web"],
+"9.3":["https://redis.io/docs/latest/develop/data-types/",HI+"system-design/problem-breakdowns/distributed-rate-limiter","https://docs.junit.org/current/writing-tests/intro.html",SB+"testing/spring-boot-applications.html",SB+"testing/testcontainers.html"],
 "10.1":[null],
 "10.2":["https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design","https://refactoring.guru/design-patterns/catalog",HI+"low-level-design/in-a-hurry/delivery","https://github.com/ashishps1/awesome-low-level-design"],
 "10.3":[HI+"system-design/in-a-hurry/delivery",HI+"system-design/in-a-hurry/key-technologies",HI+"system-design/problem-breakdowns/bitly"],
@@ -992,16 +1043,45 @@ const WHY={
  "You use text in almost every program. “Why can't a String change?” is a very common first question.",
  "All Spring Boot code is made of classes and interfaces. If these feel shaky, everything after this will too.",
  "These five solve most interview problems. They are the Java versions of `vector`, `unordered_map` and the rest from C++."],
+"S1":["This is the ground floor. Everything else about Spring Boot makes sense once you know what problem it solves.",
+ "You can't judge a tool for building backends until you know what a backend has to do.",
+ "“Why use a framework at all?” is easy to answer once you've seen the work it saves.",
+ "People mix these two up all the time. Knowing the difference is a quick way to sound sure of yourself.",
+ "These four things are the real answer to “why Spring Boot?”."],
+"S2":["Anyone can say “I use Spring Boot”. Saying why, and when you wouldn't, is what a good engineer sounds like.",
+ "You want to work on systems like this, so start from their problems, not from the tool.",
+ "It links each feature to a real need, so you remember why it exists.",
+ "It shows where the jobs are, and that this isn't only a classroom tool.",
+ "“Why not Node or Go?” is a fair question, and “because I know Java” is a weak answer.",
+ "Knowing the limits of your tool is what separates someone who chose it from someone who was told to use it."],
+"S3":["Time to see it run. You'll know what every file and every line in the log is there for.",
+ "Every new service starts this way, and it takes two minutes.",
+ "You can't feel at home in a project until you know where things live.",
+ "When an app won't start, the answer is in this log. Reading it calmly saves hours.",
+ "This is the moment it becomes real: you typed it, and a browser got an answer."],
+"S4":["Writing the code is half the job. The other half is knowing what it's doing once real people use it.",
+ "You want to know something is wrong before your customers tell you.",
+ "In a big company, finding where it broke takes longer than fixing it.",
+ "A lot of banking work happens at night, with no one clicking anything.",
+ "It's one of the most asked design questions, and “always microservices” is the wrong answer."],
+"S5":["Real services depend on each other. How yours behaves when another one breaks is what interviewers dig into.",
+ "Almost no backend works alone, so this is everyday code.",
+ "One slow service can take down ten healthy ones. This is the cheapest protection there is.",
+ "Done well, it hides small failures. Done badly, it charges people twice.",
+ "It keeps one broken part from breaking everything else."],
 "1.2":["Spring Boot does a lot without telling you. Once you know how it builds your objects, the rest stops feeling like magic.",
  "It's the first line of every Spring Boot app, so you should know what it does.",
  "This is the idea all of Spring is built on, and the most common Spring interview question.",
  "You will write one of these on nearly every class you make.",
- "It's how good teams write Spring code, and interviewers ask why."],
+ "It's how good teams write Spring code, and interviewers ask why.",
+ "Everyone meets this error in their first month. You'll know what it means straight away.",
+ "Getting this wrong shows one customer another customer's data. Interviewers ask whether these objects are safe to share."],
 "1.3":["This is the part of a backend other apps talk to. Building these is the daily work in the jobs you want.",
  "It's how your Java code becomes something a website or phone app can call.",
  "Every API you build or read uses these four.",
  "Your code can't do anything useful until it can read what the caller sent.",
- "The caller's app decides what to do next from this number. Sending 200 for a failure hides bugs."],
+ "The caller's app decides what to do next from this number. Sending 200 for a failure hides bugs.",
+ "“What happens when a request arrives?” is a standard question, and it tells you where to look when something goes wrong."],
 "1.4":["Interviewers pick questions straight from your resume, so find the weak spots before they do.",
  "One skill you can't explain makes people doubt the others.",
  "“Tell me about this project” comes up in nearly every interview. Short notes stop you from rambling."],
@@ -1018,7 +1098,9 @@ const WHY={
  "It saves you from writing the same database code for every table.",
  "You get the basic database work without writing it, which is why most Spring teams use it.",
  "Most backend interviews include at least one SQL question, and joins are the usual one.",
- "When JPA does something odd, this is what's really running. SQL injection is also a standard security question."],
+ "When JPA does something odd, this is what's really running. SQL injection is also a standard security question.",
+ "Real tables change every month. This is how teams do it without losing data or sleep.",
+ "Nearly every screen with a list needs it, and forgetting it is how a fast app becomes slow."],
 "2.4":["By now you know enough for a first Java interview. This checks that you can say it, not just know it.",
  "“What do you do now?” is usually the first question, and it sets the tone.",
  "Knowing an answer and saying it clearly are two different skills. Only speaking builds the second."],
@@ -1105,7 +1187,9 @@ const WHY={
 "9.3":["These keep an app fast and safe when many people use it. They come up in every system design round.",
  "Asking the database for the same thing thousands of times is slow. This is the usual fix.",
  "It stops one user, or a bot, from taking your service down.",
- "Good companies won't hire a developer who can't test their own code."],
+ "Good companies won't hire a developer who can't test their own code.",
+ "It proves your API answers correctly, in a second or two and without a database.",
+ "Some bugs appear only with the real database, and it's much better to meet them here."],
 "10.1":["AI writes a lot of code now, so companies test whether you can spot what's wrong with it.",
  "Some interviews give you broken code and no tools. Reading carefully is the whole skill."],
 "10.2":["Many Indian product companies have a round where you design and write a small system in 60 to 90 minutes.",
@@ -1138,6 +1222,185 @@ const WHY={
  "A list stops you from applying at random and giving up after two rejections.",
  "A referral usually gets your resume read by a person, which a job portal often doesn't.",
  "Knowing your number before they ask is how you avoid accepting too little."]};
+/* ---------- Spring Boot in detail: [what to learn, in real life, how to learn it, more links], in point order ----------
+   One story runs through it: a payments app where Asha sends Ravi ₹500. */
+const DETAIL={
+"S1":[
+ [["A «backend» is the program on a server that an app talks to. You never see it, but it makes the decisions.","The app sends a «request» (“send ₹500”). The backend checks it, changes the data and sends back a «response» (“done”).","An «API» is the list of requests a backend accepts.","The data sits in a «database», so it is still there tomorrow."],
+  "Asha taps Pay. Her phone can't be trusted to say “I have enough money”, because a phone can be tampered with. So the backend checks the balance, moves the money and tells both phones.",
+  ["Read the first half of the page, up to the part on dynamic sites.","Draw four boxes: phone, backend, database, Ravi's phone. Add an arrow for each step of the payment."]],
+ [["A «framework» is ready-made code that handles the jobs every app needs, so you only write what is special about yours.","Without one, you would write code to listen for requests, read JSON, open database connections and handle errors, all by hand.","A «library» is code you call. A framework is the other way round: it calls your code at the right moment."],
+  "Building a house, you don't make your own bricks and wiring. A payments team writes the rules for moving money, and the framework does the plumbing.",
+  ["Read the section on what a web framework can do for you.","Ask AI: “Show me a tiny Java web server with no framework, then the same thing in Spring Boot.” Count the lines."]],
+ [["«Spring» came first. It's a large Java framework that builds your objects and connects them, and has parts for web, data and security.","Spring was powerful but slow to set up. You had to write a lot of configuration before anything ran.","«Spring Boot» sits on top of Spring and does that setup for you with sensible defaults.","So it isn't Spring or Spring Boot. Every Spring Boot app is a Spring app."],
+  "Spring is a full kitchen where you connect the gas and water yourself. Spring Boot is the same kitchen, already connected. You can still change any tap.",
+  ["Read the short introduction at the top of the page.","Say the difference out loud in two sentences. It's a common first question."],[["Spring: why Spring?","https://spring.io/why-spring/"]]],
+ [["«Starters»: one line in your project brings in a whole set of libraries that work together.","«Auto-configuration»: it sees which libraries you have and sets them up. Add a database library and it prepares the connection.","An «embedded server»: the web server (Tomcat) is inside your app, so you run it like any Java program.","Ready for real use: health checks, settings for each environment and logging are already there."],
+  "A new team wants a refunds service by Friday. They pick three starters, write the refund rules, and run one file. Nobody spends two days installing a server.",
+  ["Read the page and look for the words starter and auto-configuration.","Match each of the four ideas to a pain it removes. Write one line for each."],[["Spring Boot: list of starters","https://docs.spring.io/spring-boot/reference/using/build-systems.html"]]]],
+"S2":[
+ [["It must be «all or nothing». Money taken from one account must always reach the other.","It must be safe. Only the right person can move the money, and every step can be checked later.","It must handle repeats. If a phone retries, the customer must not pay twice.","It must last. Banks run the same system for many years, so it can't break with every update.","It must talk to old and new systems: databases, message queues and other banks."],
+  "At 9 pm on a festival night, thousands of people pay at once. One server dies halfway through Asha's payment. Her money must be either with her or with Ravi, never lost.",
+  ["Read the opening part of the page, on why transactions exist.","Write down three ways Asha's payment could go wrong. Keep the list, because the next point answers it."]],
+ [["All or nothing: you put `@Transactional` on a method, and Spring undoes everything if one step fails.","Safe: Spring Security handles login and permissions, so you don't invent your own.","Lasts: Spring tries hard not to break old code, and companies can pay for longer support.","Connects: there are ready parts for databases, Kafka and big nightly jobs.","Java helps too. It catches many mistakes before the code runs, and `BigDecimal` keeps money exact.","But it isn't magic. A careless team can still lose money with Spring Boot."],
+  "For Asha's payment, `transfer()` takes ₹500 from her and adds it to Ravi. If adding fails, Spring puts her ₹500 back. You wrote the two steps, and Spring wrote the safety net.",
+  ["Read the “design philosophy” part. Look for what it says about old code still working.","Go back to your three problems and write which Spring Boot part helps with each."],[["Spring: managing transactions","https://docs.spring.io/spring-framework/reference/data-access/transaction/motivation.html"]]],
+ [["Netflix moved its Java services, about 3,000 of them, to Spring Boot.","PayPal spoke publicly about adding Spring Boot to its own Java framework.","JPMorganChase and Goldman Sachs have listed Bengaluru jobs that ask for Java and Spring Boot, often with Kafka.","It is mostly used for the services behind the screen: payments, accounts, orders, notifications and reports.","Not everyone uses it. Zerodha, a large Indian stockbroker, writes its fastest services in Go."],
+  "You press play on Netflix. Your request reaches services written in Spring Boot, which decide what to show you. The video itself comes from other systems.",
+  ["Read the part about Spring Boot in the Netflix article.","Open three backend jobs in Bengaluru or Hyderabad and count how many mention Spring Boot."],[["Spring blog: Spring Boot at PayPal","https://spring.io/blog/2017/01/23/springone-platform-2016-replay-spring-boot-at-paypal/"],["Zerodha: our technology","https://zerodha.tech/blog/hello-world/"]]],
+ [["**Node.js with Express**: quick to start, and the same language as the browser. You choose and connect most parts yourself.","**Python with Django or FastAPI**: a good fit next to data and AI work. Usually slower at heavy computing.","**Go**: small, fast programs that start quickly and need little memory. Fewer things come built in.","**Quarkus and Micronaut**: also Java, and built to start fast. Fewer people know them.","**Spring Boot**: the most ready-made parts for large business systems. It costs you more memory and more to learn."],
+  "NomadAI, a travel planner, uses Next.js because the screen and the server live together. A bank's transfer service needs strict rules and a long life, so Spring Boot suits it better.",
+  ["Read the part on how to choose a web framework.","Make a table with the five options and two columns: good at, weak at. Ask AI to question one row."]],
+ [["Very small jobs. A script or a simple site doesn't need it.","Code that starts and stops all the time, such as small cloud functions. Java apps can take seconds to start. A «native image» fixes much of that, but builds get slower and harder.","Very little memory. An idle Spring Boot app often needs a few hundred MB, and Go needs far less.","Work that is mostly machine learning. Python has the better tools.","When nobody on the team knows Java and it has to ship this week.","Trading systems where every microsecond counts often use C++ or specially tuned Java."],
+  "A startup needs one small function that resizes a photo a few times an hour. Spring Boot would mostly sit waking up and waiting. A short Node or Python function is the better pick.",
+  ["Read the introduction on native images, to see the cost of a fast start.","Practise this answer aloud: “I'd pick Spring Boot for … but not for …, because …”. Interviewers trust people who know the limits."]]],
+"S3":[
+ [["`start.spring.io` is a website that makes an empty project for you.","Choose **Maven**, **Java 21**, the newest version without SNAPSHOT or RC in its name, and **Jar**.","Add one «dependency»: **Spring Web**. That is enough for an API.","Download it, unzip it, and open the folder in IntelliJ."],
+  "This is how many real services begin. Someone on the team opens the same page, picks the parts and shares the project within minutes.",
+  ["Read step 1 and step 2 of the quickstart.","Make a project called `wallet`. You will grow this same project for the next few weeks."],[["Create your project here","https://start.spring.io/"]]],
+ [["`pom.xml` is the shopping list: which libraries and which Java version. «Maven» reads it and downloads them.","`src/main/java` holds your code. The class with `main` starts everything.","`src/main/resources` holds settings, such as `application.properties`.","`src/test/java` holds your tests.","Keep your classes in the same package as the main class, or below it. Spring only looks there."],
+  "On your first day at a new job you can open any Spring Boot project and find your way, because nearly all of them are laid out like this.",
+  ["Read the page, and look at the sample folder layout.","Open your `pom.xml` and say what each dependency is for. Ask AI about any line you can't explain."],[["Spring Boot: dependencies and starters","https://docs.spring.io/spring-boot/reference/using/build-systems.html"]]],
+ [["`main` calls `SpringApplication.run`, and Spring Boot takes over.","It looks through your packages and builds the objects it finds.","It starts Tomcat, the web server, on «port» 8080. A port is like a door number on your computer.","The log tells the whole story. Learn to find “Tomcat started” and “Started … in … seconds”.","If port 8080 is busy, set `server.port=8081` in the settings."],
+  "When a payment service won't start at 2 am, the engineer reads this same log. The line that says why is usually near the bottom, after “Caused by”.",
+  ["Read the first part of the page, on starting up.","Run the app and find those two lines in the log. Then start it twice on purpose, and read the error."]],
+ [["A «controller» is a class that answers requests. Mark it with `@RestController`.","`@GetMapping(\"/hello\")` means: when someone asks for /hello, run this method.","Whatever you return is sent back. Return an object and it becomes JSON.","Open `localhost:8080/hello` in the browser to see it. Localhost means your own computer."],
+  "When Asha opens her app, it asks for `/accounts/asha/balance` and gets back `{\"balance\": 2500}`. The app only draws that number on the screen.",
+  ["Follow the guide and type it yourself instead of pasting.","Add `/balance`, which returns an account name and an amount as JSON. Change the amount, restart, and see it change."]]],
+"1.2":[
+ [["It's three things in one line.","It marks the class as a place for settings.","It looks through this package and the ones below it for classes to manage. This is «component scanning».","It turns on «auto-configuration», which sets up whatever your libraries need.","Put a class outside that package and Spring won't see it. It's a very common beginner bug."],
+  "You add a `PaymentService` in a different package, and the app says it can't find it. Nothing is wrong with your code. It's just outside the folder Spring looks in.",
+  ["Read the page. It's short.","Move one class to another package, run the app, and read the error. Then move it back."],[["Spring Boot: auto-configuration","https://docs.spring.io/spring-boot/reference/using/auto-configuration.html"]]],
+ [["A «bean» is an object that Spring creates and looks after.","Normally you write `new PaymentService()`. With Spring you don't. Spring makes it for you. That is «inversion of control».","«Dependency injection» means Spring hands an object the other objects it needs.","All beans live in the «application context». Think of it as the box Spring keeps them in.","The gain: you can swap one part for another without changing the code that uses it."],
+  "`TransferService` needs something that sends an SMS. In real use Spring gives it the real sender. In a test you give it a fake one, so no real messages go out.",
+  ["Read the introduction. Skip anything about XML.","Write a class that makes its own helper with `new`. Then let Spring pass the helper in. Ask AI which one is easier to test, and why."]],
+ [["`@Component` on a class means: Spring, please make one of these.","`@Service` and `@Repository` do the same, but also tell the reader what the class is for.","`@Bean` goes on a method that builds the object. Use it for classes you didn't write, because you can't add `@Component` to them.","`@Bean` methods live in a class marked `@Configuration`."],
+  "`TransferService` is your class, so it gets `@Service`. The object that calls an SMS company comes from their library, so you build it in a `@Bean` method with your key.",
+  ["Read the first half, up to the section on automatic detection.","Make one bean each way in your `wallet` project, and use both in a controller."],[["Spring: the @Bean annotation","https://docs.spring.io/spring-framework/reference/core/beans/java/bean-annotation.html"]]],
+ [["Ask for what you need in the constructor. Spring passes it in, and with one constructor you don't even need `@Autowired`.","You can make the field `final`, so nobody changes it later.","If something is missing, the app fails when it starts, not in the middle of a payment.","In a test you can simply write `new TransferService(fakeRepository)`.","A constructor with eight things in it is a warning: the class does too much."],
+  "With `@Autowired` on a field, a missing part can hide. With a constructor, Java won't let the object exist without it.",
+  ["Read the part on constructor-based injection, and the note on which type to prefer.","Change one class from field injection to constructor injection, and say aloud what got better."]],
+ [["If two beans fit, Spring doesn't know which to use and the app won't start.","`@Primary` marks the one to use by default.","`@Qualifier(\"name\")` picks one by name in one place.","You can also ask for a `List` of them and get them all."],
+  "`PaymentMethod` has two versions, UPI and card. Spring asks: which one? You make UPI the default, and the checkout page asks for a list so it can show both.",
+  ["Read the page, then the one on qualifiers.","Make two classes for one interface. Read the error, then fix it with `@Primary`, and again with `@Qualifier`."],[["Spring: qualifiers","https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-qualifiers.html"]]],
+ [["By default Spring makes one object of each bean and everybody shares it. This is «singleton» scope.","So never keep one user's data in a field of a service. The next user would see it.","«Prototype» scope makes a new object each time you ask. You rarely need it.","`@PostConstruct` runs a method once, after the bean is ready."],
+  "A developer stores `currentUser` in a field of `TransferService`. With one tester it works. With a thousand users, Ravi's request sees Asha's name.",
+  ["Read the sections on singleton and prototype.","Put a counter in a service field and call it from two browser tabs. Explain why both tabs see the same number."]]],
+"1.3":[
+ [["`@RestController` tells Spring that this class answers web requests and returns data.","Plain `@Controller` is for returning web pages.","«JSON» is the text format apps use to swap data.","A library called «Jackson» turns your Java object into JSON, and JSON back into an object. You don't call it yourself."],
+  "You return an `Account` object. Asha's phone receives `{\"id\": 7, \"balance\": 2500}`. An iPhone, an Android phone and a website can all read it.",
+  ["Follow the guide from start to end.","Return a list of two accounts, and look at the JSON in your browser."]],
+ [["`@GetMapping` reads and should never change anything.","`@PostMapping` creates something new.","`@PutMapping` replaces something, and `@DeleteMapping` removes it.","Use names of things in the path, such as `/accounts`, and let the action come from GET or POST.","Put `@RequestMapping(\"/accounts\")` on the class so you don't repeat it."],
+  "`POST /transfers` starts a payment. `GET /transfers/42` shows it. If a GET moved money, just refreshing the page would pay again.",
+  ["Read the top part, on mapping annotations.","Write paths for a library app: list books, get one, add one, remove one. Ask AI to check them."]],
+ [["`@PathVariable` takes a part of the path: the 5 in `/accounts/5`.","`@RequestParam` takes what comes after the question mark: `?month=1`.","`@RequestBody` takes the JSON that was sent, and fills a Java object with it.","Rule of thumb: path for which one, question mark for filters, body for new data."],
+  "`GET /accounts/5/payments?month=1` means: for account 5, show January. `POST /transfers` carries the amount and the receiver in the body.",
+  ["Read the page. It's short.","Write one endpoint of each kind, and call all three in Postman."]],
+ [["Every response carries a number that says how it went.","`200` is fine, `201` means created, and `204` means done with nothing to send back.","`400` means the caller sent something wrong, `404` means it doesn't exist, and `409` means it clashes with something.","`500` means your code broke. Callers should rarely see one.","`ResponseEntity` lets you choose the number, the headers and the body."],
+  "Ravi's bank gets `400`, so it knows not to try again. If it gets `503`, it waits and retries. The wrong number can cause a wrong payment.",
+  ["Read the page, then look up each number above.","Make `GET /accounts/99` return `404` when there is no account 99."],[["MDN: every status code","https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"]]],
+ [["The request reaches Tomcat, which hands it to one of its threads.","It passes the filters, where login checks happen.","The «DispatcherServlet» is the front desk. It finds which controller method fits the path.","Spring reads the input, calls your method and turns the result into JSON.","Then it all travels back the same way."],
+  "Think of a bank branch. The guard checks you (filter), the front desk sends you to counter 4 (DispatcherServlet), and the clerk does the work (controller).",
+  ["Read the page once without trying to remember the class names.","Draw the path for `POST /transfers` from memory, then tell it as a story in one minute."],[["Spring: the steps in order","https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet/sequence.html"]]]],
+"2.2":[
+ [["The **controller** only deals with the web: read the input, send the answer.","The **service** holds the rules, such as “you can't send more than you have”.","The **repository** only talks to the database.","Each layer calls the one below it, never the one above.","If you see SQL in a controller, or web code in a service, something is in the wrong place."],
+  "One day the same transfer must also work from a nightly job, not only from the app. If the rule lives in the service, the job can just call it.",
+  ["Read the page from the top, and notice what each class is responsible for.","Take one endpoint from your `wallet` and split it into three classes."]],
+ [["An «entity» is a class that matches a database table.","A «DTO» is a small class for what goes in or out of your API.","A Java `record` is ideal for a DTO: one line, and it can't be changed.","If you return the entity, you may send out private columns. Changing a table can also break every app that uses your API."],
+  "The `User` table has a password column. Return the entity and the password hash goes to the phone. Return `UserResponse(name, city)` and it can't happen.",
+  ["Read about records first.","Make `CreateAccountRequest` and `AccountResponse` records, and turn an entity into one by hand."]],
+ [["Settings live in `application.properties` or `application.yml`, not in your code.","A «profile» is a named set of settings, such as `dev` and `prod`.","`application-dev.yml` is used only when the `dev` profile is on.","Passwords and keys come from «environment variables», never from a file you push to GitHub.","`@ConfigurationProperties` puts a group of settings into one class."],
+  "On your laptop the app uses a test database. On the server the same code uses the real one. Only the settings changed, not one line of Java.",
+  ["Read the page on profiles, then skim the one on settings.","Make a `dev` and a `prod` profile with different ports, and start the app in each."],[["Spring Boot: settings from outside","https://docs.spring.io/spring-boot/reference/features/external-config.html"]]]],
+"2.3":[
+ [["`@Entity` means: this class is a row in a table.","`@Id` is the column that makes each row unique. `@GeneratedValue` lets the database number the rows.","`@Column` changes the details of one column, such as `nullable = false`.","Use `BigDecimal` for money. With `double`, 0.1 + 0.2 isn't exactly 0.3.","«JPA» is the set of rules, and «Hibernate» is the tool that does the work."],
+  "An `Account` object with id 7 and balance 2500 becomes one row in the `account` table. You change the object, and Hibernate writes the SQL.",
+  ["Follow the guide as far as the entity class.","Create `Account` with an id, an owner and a balance, and turn on SQL logging to watch what Hibernate does."]],
+ [["Write an interface that extends `JpaRepository<Account, Long>`, and Spring writes the class for you.","You get `save`, `findById`, `findAll` and `deleteById` for free.","Name a method `findByOwner`, and Spring makes the query from the name.","For anything harder, write the query yourself with `@Query`.","`findById` gives an `Optional`, because the row may not exist."],
+  "`findByOwnerAndStatus(\"asha\", \"OPEN\")` becomes a full SQL query. Nobody wrote it by hand.",
+  ["Read the section on how queries are made from method names.","Add `findByBalanceGreaterThan` and call it. Look at the SQL it makes."]],
+ [["`SELECT` picks columns, `WHERE` keeps some rows, and `GROUP BY` makes totals.","A «primary key» names each row. A «foreign key» points to a row in another table.","`INNER JOIN` keeps only rows that match in both tables.","`LEFT JOIN` keeps every row on the left, even when nothing matches.","You still need SQL with JPA, because slow queries are fixed by reading the SQL."],
+  "“Show every customer and their payments.” With `INNER JOIN`, customers who never paid vanish from the report. With `LEFT JOIN` they stay, with an empty payment.",
+  ["Read the page on joins and type the examples.","On paper, draw 3 customers and 2 payments. Write the result of each join, then check it in the database."]],
+ [["«JDBC» is Java's plain way to talk to a database. JPA uses it underneath.","You open a connection, prepare the SQL, run it and read the rows.","`PreparedStatement` sends values apart from the SQL, which stops «SQL injection».","Opening a connection is slow, so Spring Boot keeps a few ready in a «connection pool» (HikariCP)."],
+  "Someone types `' OR 1=1 --` in the name box. If you glue text into SQL, they see every account. With a prepared statement it's just a strange name.",
+  ["Read the page on prepared statements.","Ask AI for the same query in plain JDBC and in JPA. Point to what JPA saved you from writing."]],
+ [["Your tables will change, and real customer data is already in them.","«Flyway» keeps each change in a numbered file, such as `V1__create_accounts.sql`.","When the app starts, it runs only the files it hasn't run before.","So every laptop and every server has the same tables.","Never edit a file that has already run. Add a new one."],
+  "You add a `status` column. Without Flyway, someone forgets to add it on the real server, and payments fail the moment the new code goes live.",
+  ["Read the part on migration tools.","Add Flyway to `wallet`, create the accounts table in `V1`, then add a column in `V2`."],[["Flyway: documentation","https://documentation.red-gate.com/fd"]]],
+ [["Never send all the rows. Send one page at a time.","Take a `Pageable` in your method and return a `Page` of results.","The caller asks with `?page=0&size=20&sort=date,desc`.","Set a highest page size, so nobody asks for a million rows.","Late pages get slow. Big systems ask for “rows after this one” instead."],
+  "Asha has 9,000 payments. Her phone shows 20 at a time and asks for more as she scrolls. Sending all 9,000 would take seconds and waste her data.",
+  ["Read the section on paging and sorting.","Add 100 payments to your database, and return page 2 with 10 rows, newest first."]]],
+"3.2":[
+ [["Put rules on the fields of your request: `@NotBlank`, `@NotNull`, `@Positive`, `@Email`.","Add `@Valid` before the parameter in the controller. Without it, the rules do nothing.","If a rule fails, Spring answers `400` and your method never runs.","These check the shape of the data. Rules like “enough balance” belong in the service."],
+  "Someone sends an amount of -500. Without a check, Asha would receive money from Ravi by “paying” him.",
+  ["Read the page, then look at the rules you can use.","Send an empty name and a negative amount to your API. Both must return `400`."]],
+ [["Throw a clear exception in the service, such as `AccountNotFoundException`.","`@ExceptionHandler` says which method answers for which exception.","`@RestControllerAdvice` makes that work for every controller.","Always return the same shape: a code, a message and a time.","Keep a last handler for surprises, which answers `500` with a polite message."],
+  "An app developer at Ravi's bank reads your errors. When they always look the same, they write the handling once.",
+  ["Read the page on controller advice.","Make one class that turns a missing account into `404` and a low balance into `409`."]],
+ [["A «log» is the diary your app writes while it runs.","Use `log.info` for normal events, `log.warn` for odd ones and `log.error` for failures.","Write `log.info(\"Transfer {} done\", id)` instead of joining text.","Never log passwords, card numbers or tokens.","The caller gets a short message, and the details stay in your log."],
+  "Asha says her payment failed at 9:04 pm. Support searches the log for her transfer number and finds the reason in a minute.",
+  ["Read the sections on log levels.","Add one log line at the start and end of a transfer, and one when it fails. Read them as if you were support."]]],
+"3.3":[
+ [["A «transaction» is a group of steps that all happen, or none do.","«ACID» is four promises: all or nothing, rules always kept, transactions don't disturb each other, and saved means saved.","In Spring, put `@Transactional` on the service method.","If the method throws a `RuntimeException`, everything in it is undone. This is a «rollback»."],
+  "Step 1 takes ₹500 from Asha. Then the power fails before step 2. Without a transaction the money is gone. With one, step 1 is undone.",
+  ["Read the page. It uses a bank transfer as its example.","Throw an error between the two steps, with and without `@Transactional`, and compare the balances."]],
+ [["Spring wraps your bean in a «proxy», a helper that starts the transaction before your method and ends it after.","**Trap 1:** a call from inside the same class doesn't go through the proxy, so there is no transaction.","**Trap 2:** checked exceptions don't undo anything by default. Use `rollbackFor`, or throw unchecked ones.","Private methods don't get one either."],
+  "A batch method calls `this.transfer()` for 1,000 people and looks safe. It isn't. When number 300 fails halfway, the money is already taken.",
+  ["Read the page, and find the note on calls within the same class.","Make the bug on purpose, watch the balance go wrong, then move the method to another bean."]],
+ [["«Lazy loading» means related data is fetched only when you touch it.","Load 100 orders in one query, then touch each customer: 100 more queries. That is «N+1».","It feels fine with 5 rows and falls apart with 5,000.","Turn on SQL logging to see it. Fix it with `JOIN FETCH` or an entity graph."],
+  "The payments page takes 6 seconds. The log shows 101 queries for one screen. One `JOIN FETCH` turns them into a single query.",
+  ["Read the article up to the first fix.","Cause it in your project with 50 rows, count the queries in the log, fix it, and count again. This is a real story for interviews."]],
+ [["Two requests can read the same balance at the same moment, and both think there is enough.","«Optimistic locking»: add a `@Version` field. The second save fails, and you try again.","«Pessimistic locking»: the first request locks the row and the second waits.","Use optimistic when clashes are rare, and pessimistic when they are common and matter a lot."],
+  "Asha has ₹500 and taps Pay on two phones at once. Both see ₹500. Without a lock she spends ₹1,000 she doesn't have.",
+  ["Read the page on locking.","Ask AI to help you write a test with two threads paying at once. Run it without `@Version`, then with it."]]],
+"S4":[
+ [["«Actuator» is a starter that adds pages about your app's health.","`/actuator/health` says whether the app and its database are fine.","Only health is open to the web at first. Choose carefully what else to show, because some pages reveal secrets.","«Metrics» are numbers over time, such as requests per second and how slow they are."],
+  "A company runs ten copies of the payments service. Every few seconds something asks each one “are you healthy?”. One says no, and it stops getting customers.",
+  ["Read the first part of the page, on exposing endpoints.","Add Actuator, stop your database, and watch the health page change."]],
+ [["One payment touches many services, and each writes its own log.","Give every request an ID at the door, and put it on every log line. This is a «correlation ID».","Pass the same ID to the next service, in a header.","Then one search shows the whole journey.","Tools can collect this for you. That is called «tracing»."],
+  "“Payment 8812 failed.” You search one ID and see it: wallet fine, fraud check fine, SMS service timed out.",
+  ["Read the introduction to tracing.","Write a filter that makes an ID for each request and adds it to the log. Ask AI to explain `MDC`."]],
+ [["`@Scheduled` runs a method at set times. Turn it on with `@EnableScheduling`.","Run two copies of the app and both will run the job. Use a lock, so that only one does.","«Spring Batch» is for big jobs: it reads in pieces, saves its place and can continue after a crash.","Make the job safe to run twice."],
+  "At midnight a bank adds interest to 10 million accounts. The job dies at 6 million. Spring Batch carries on from there, and nobody gets interest twice.",
+  ["Follow the scheduling guide. It takes 15 minutes.","Add a job that logs the total balance every minute, then ask AI what breaks when two copies run."],[["Spring guide: a batch job","https://spring.io/guides/gs/batch-processing/"]]],
+ [["A «monolith» is one app that does everything. It's simpler to build, test and fix.","«Microservices» are many small apps, each with its own job and database.","They let many teams work on their own, but calls can fail, and one change may touch several services.","Good advice: start with one well-organised app, and split it when you have a reason.","Spring Boot is used for both."],
+  "Three people building a wallet should make one app. A bank with 200 teams needs to split it, or everyone waits for everyone.",
+  ["Read the article. It's short.","Prepare a one-minute answer to “would you use microservices here?” for your own wallet."]]],
+"S5":[
+ [["Real services often ask other services for something.","`RestClient` is Spring's simple tool for that: say the address, and say which class the answer should become.","Put it in its own class, such as `FraudClient`, so the rest of your code doesn't know about the web call.","Check what happens on a `404` or a `500`, not only when it works."],
+  "Before moving Asha's ₹500, your wallet asks the fraud service “is this normal?”. It waits for a yes or a no.",
+  ["Follow the guide.","Call any free public API from your `wallet`, and print one field of the answer."],[["Spring: REST clients","https://docs.spring.io/spring-framework/reference/integration/rest-clients.html"]]],
+ [["A «timeout» is the longest you agree to wait.","Without one, a stuck service can leave your threads waiting, until your whole app stops answering.","Set two: how long to connect, and how long to wait for the answer.","Choose a number on purpose. Two seconds is often plenty."],
+  "The SMS company is slow today. With no timeout, every payment waits for the SMS, and soon nobody can pay. With one, the payment goes through and the SMS follows later.",
+  ["Read the page, and look for the settings for HTTP clients.","Write an endpoint that sleeps for 10 seconds, call it with a 2-second limit, and handle the error."]],
+ [["Some failures pass quickly, so trying again can work.","Wait a little longer each time. This is «backoff».","Only retry what is safe to do twice, such as a read, or a payment with an idempotency key.","Spring has `@Retryable` for this. Turn it on with `@EnableResilientMethods`.","Stop after a few tries. Endless retries can finish off a struggling service."],
+  "A transfer times out. Did the money move or not? If you retry without a key, Asha may pay twice. With a key, the second try just returns the first answer.",
+  ["Read the section on `@Retryable`.","Make an endpoint that fails twice and then works. Call it with retries and read the log."]],
+ [["When a service is clearly down, stop calling it for a while. This is a «circuit breaker».","Closed means calls go through. Open means they fail at once. Half-open means a few calls test whether it's back.","Have a plan B: a saved answer, or a polite “try later”.","In Spring Boot this usually comes from a library called «Resilience4j»."],
+  "It works like the breaker in your house. One bad appliance trips it, and the rest of the house is safe. If the offers service dies, payments must still work.",
+  ["Read the article, and look at the drawing of the three states.","Explain the three states aloud. Then decide what your wallet should do if the fraud check is down. It's a great interview discussion."],[["Resilience4j: circuit breaker","https://resilience4j.readme.io/docs/circuitbreaker"]]]],
+"4.2":[
+ [["Spring Security puts a row of checks, called «filters», in front of your controllers.","Each filter does one job: read the token, check who you are, check what you may do.","You set the rules in one `SecurityFilterChain` bean: which paths are open, and which need login.","Add the security starter and everything is locked at first. That surprises many beginners.","«Stateless» means the server remembers nothing, so every request brings its own proof."],
+  "Like an airport: ticket check, then security, then the gate. Fail one and you never reach the plane, which here is your controller.",
+  ["Read the page until the drawing of the chain makes sense.","Add the starter, see every call get `401`, then open only `/hello`."],[["Spring Boot: security","https://docs.spring.io/spring-boot/reference/web/spring-security.html"]]],
+ [["A «JWT» is a signed note: who you are and when it expires.","It has three parts: header, payload and signature.","Anyone can read it, so never put secrets in it. Nobody can change it without breaking the signature.","Store passwords only as «BCrypt» hashes, never as plain text.","`401` means “who are you?”. `403` means “I know you, but no”.","Also check that account 7 really belongs to this user."],
+  "Ravi is logged in and changes the address from `/accounts/8` to `/accounts/7`. If you check only the login, he sees Asha's money. This mistake is very common in real apps.",
+  ["Read the introduction, then paste the sample token into the site's decoder.","Write a test where Ravi asks for Asha's account. It must get `403`."],[["OWASP: broken access checks","https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"]]],
+ [["«Idempotent» means doing it twice has the same effect as doing it once.","The phone makes a unique key for each payment, and sends it with the request.","Save the key and the answer in the same transaction as the payment.","If the key comes again, send the saved answer and do nothing else.","A «unique constraint» in the database stops two at the same moment."],
+  "Asha taps Pay in a lift. The money moves, but the answer never reaches her phone. The app tries again with the same key and gets “already done”.",
+  ["Read how Stripe, a payments company, does it.","Add it to `/transfers`, send the same request twice in Postman, and check that the balance changed once."]]]};
+/* two more points about tests, in the later testing topic */
+DETAIL["9.3"]=[,,
+ [["«JUnit» runs your tests. «Mockito» makes fake versions of the things your class needs.","Test the service first, because that is where the rules are.","Each test has three parts: set up, do it, check the result.","Test the sad paths too: too little balance, unknown account, the same key twice.","Name a test after what it proves, such as `rejectsTransferWhenBalanceIsTooLow`."],
+  "Someone changes the fee rule on a Friday evening. A test fails in two seconds, so customers never see the bug.",
+  ["Read the first sections of the page.","Write three tests for `transfer()` with a fake repository. Break the code on purpose and see them fail."],[["Mockito","https://site.mockito.org/"]]],
+ [["`@WebMvcTest` starts only the web part of your app, so it's quick.","`MockMvc` sends pretend requests without a real server.","Use `@MockitoBean` to replace the service with a fake.","Check the status number, the JSON and the error shape."],
+  "You want to be sure that a negative amount gives `400` with the right message. You don't need a database to prove that.",
+  ["Read the page, and find the part on `@WebMvcTest`.","Write two tests for `POST /transfers`: one good, and one with a negative amount."],[["Spring: MockMvc","https://docs.spring.io/spring-framework/reference/testing/mockmvc.html"]]],
+ [["`@SpringBootTest` starts the whole app. It's slower, so write only a few.","«Testcontainers» starts a real PostgreSQL in Docker just for the test, and removes it afterwards.","A fake in-memory database can behave differently from the real one.","Aim for many small tests, some web tests and a few full ones."],
+  "A query works in the in-memory database and fails in PostgreSQL. You find out from a test, not from a customer.",
+  ["Read the page on Testcontainers.","Write one full test: create two accounts, transfer money, and read both balances from a real database."]]];
 /* why each problem pattern is worth learning */
 const PATTERN={
 "Arrays & Hashing":"Remembering what you've already seen in a `HashMap` turns many slow answers into fast ones. It's the most common pattern in interviews.",
@@ -1170,14 +1433,15 @@ Object.entries(NEW_DEEP).forEach(([id,[tag,text,refs,learn]])=>ITEMS.push({id,ki
 const refOf=(r,i)=>{if(typeof r==="string"){const [,w,t,n]=r.match(/^w(\d+)t(\d+)\.(\d+)$/);r=OLD[w-1].tasks[t][2][n];}return[r[0],r[1],r[2]];};
 /* reading first, videos last */
 const readFirst=l=>{const d=l.filter(x=>x[0]!=="yt");return[...d.map((x,i)=>[...x,i===0]),...l.filter(x=>x[0]==="yt")];};
-WEEKS.forEach((w,i)=>{w.topics.forEach(([no,block,area,title,pts,proof,checks,links,deep])=>{const t={no,w:i+1,block,area,title,deep,refs:readFirst(links.map(refOf))};
+WEEKS.forEach((w,i)=>{w.topics.forEach(([no,block,area,title,pts,proof,checks,links,deep])=>{const D=DETAIL[no]||[],t={no,w:i+1,block,area,title,deep,refs:readFirst(links.map(refOf))};
     const add=(k,x)=>{ITEMS.push({id:`t${no}${k}`,w:i+1,topic:t,refs:[],...x});return`t${no}${k}`;};
-    t.points=pts.map((p,j)=>add("p"+j,{kind:"point",tag:area,text:p[0],why:p[1],read:READ[no][j],need:WHY[no][j+1]}));t.proof=add("x",{kind:"proof",tag:"Prove it",text:proof});
+    t.points=pts.map((p,j)=>add("p"+j,{kind:"point",tag:area,text:p[0],why:D[j]?D[j][0].join(" "):p[1],more:D[j],read:READ[no][j],need:WHY[no][j+1]}));t.proof=add("x",{kind:"proof",tag:"Prove it",text:proof});
     t.checks=checks.map((q,j)=>add("q"+j,{kind:"check",tag:"Say it",text:q}));TOPICS.push(t);
     deep.forEach(id=>Object.assign(ITEMS.find(x=>x.id===id),{w:i+1,topic:t}));});
   w.extra.forEach(id=>{const [,a,b]=id.match(/^w(\d+)d(\d+)$/);ITEMS.push({id,w:i+1,kind:"drill",tag:"Say it",text:OLD[a-1].drills[b],refs:[]});});});
 const byId=Object.fromEntries(ITEMS.map(x=>[x.id,x])), bySlug=Object.fromEntries(DSA.map(p=>[p.slug,p])), CORE=ITEMS.filter(x=>x.kind!=="deep"), DEEP=ITEMS.filter(x=>x.kind==="deep");
 const tk=id=>S.tasks[id]||{}, dk=s=>S.dsa[s]||{}, gk=k=>"v2"+k; /* milestones changed with the new plan, so they are saved under new names */
+const GATES=WEEKS.map(w=>"g"+w.g), isGate=k=>GATES.includes(k), weekOf=k=>byId[k]?.w||GATES.indexOf(k)+1;
 const edit=(box,id)=>S[box][id]||(S[box][id]={});
 const isDone=k=>k[1]===":"?!!dk(k.slice(2))[k[0]==="p"?"done":"rev"]:k[0]==="g"?!!obj(S.gates[gk(k)]).done:!!tk(k).done;
 const doneOn=k=>k[1]===":"?dk(k.slice(2))[k[0]==="p"?"date":"revDate"]:k[0]==="g"?obj(S.gates[gk(k)]).date:tk(k).date;
@@ -1185,7 +1449,7 @@ const shaky=k=>!!tk(k).shaky&&!isDone(k);
 function setDone(k,v){const d=v?iso(today()):"";
   if(k[1]===":"){const s=edit("dsa",k.slice(2));if(k[0]==="p"){s.done=v;s.date=d;if(!v){s.rev=false;s.revDate="";}}else{s.rev=v;s.revDate=d;if(v){s.rd=d;s.was=!!s.flag;s.flag=false;}else{delete s.rd;if(s.was)s.flag=true;delete s.was;}}}
   else{const s=k[0]==="g"?edit("gates",gk(k)):edit("tasks",k);s.done=v;s.date=d;if(v)delete s.shaky;}}
-const PLAN_KEYS=[...CORE.map(x=>[x.id,x.w]),...DSA.map(p=>["p:"+p.slug,p.week]),...WEEKS.map((_,i)=>["g"+(i+1),i+1])];
+const PLAN_KEYS=[...CORE.map(x=>[x.id,x.w]),...DSA.map(p=>["p:"+p.slug,p.week]),...GATES.map((k,i)=>[k,i+1])];
 const TOTAL=PLAN_KEYS.length;
 const totalDone=()=>PLAN_KEYS.filter(([k])=>isDone(k)).length;
 const dueDate=p=>plus(D8(dk(p.slug).date||iso(today())),7);
@@ -1206,7 +1470,7 @@ const putIn=(out,d,k)=>(out[d]=out[d]||[]).push(k);
 function layDSA(from,keep,out){const l=DSA.map(p=>"p:"+p.slug).filter(keep);let i=0;for(let d=from;i<l.length;d=plus(d,1))if(!isWE(d)){const d0=iso(d);for(let j=(out[d0]||[]).filter(k=>k.startsWith("p:")).length;j<S.perDay&&i<l.length;j++)putIn(out,d0,l[i++]);}}
 function layTopics(from,keep,out){const groups=[];
   WEEKS.forEach((_,i)=>{const n=i+1,tr=b=>topicsOf(n).filter(t=>t.block===b).flatMap(t=>[...t.points,t.proof]).filter(keep);
-    const g={tracks:[tr("L"),tr("F")],checks:topicsOf(n).flatMap(t=>t.checks).filter(keep),drills:CORE.filter(x=>x.kind==="drill"&&x.w===n).map(x=>x.id).filter(keep),gate:["g"+n].filter(keep)};
+    const g={tracks:[tr("L"),tr("F")],checks:topicsOf(n).flatMap(t=>t.checks).filter(keep),drills:CORE.filter(x=>x.kind==="drill"&&x.w===n).map(x=>x.id).filter(keep),gate:[GATES[i]].filter(keep)};
     g.n=g.tracks[0].length+g.tracks[1].length;if(!g.n&&!g.checks.length&&!g.drills.length&&!g.gate.length)return;
     /* after a move, a week with little left joins the next one */
     const p=groups.at(-1);if(p&&p.n<6){p.tracks=p.tracks.map((t,j)=>[...t,...g.tracks[j]]);["checks","drills","gate"].forEach(k=>p[k].push(...g[k]));p.n+=g.n;}else groups.push(g);});
@@ -1214,11 +1478,13 @@ function layTopics(from,keep,out){const groups=[];
     g.tracks.forEach(l=>l.forEach((k,i)=>{const x=day(Math.floor((l.length>L?i+.5:i)*L/l.length));putIn(out,x,k);when[byId[k].topic.no]=x;}));
     g.gate.forEach(k=>putIn(out,iso(end),k));
     /* questions go to the lightest day, after their topic, or in the second half of the week; the build counts as three */
-    const load=x=>(out[x]||[]).reduce((s,k)=>s+(/^g\d/.test(k)?3:1),0);[...g.checks,...g.drills].forEach(k=>{const t=byId[k].topic,a=!t?Math.floor(L/2):when[t.no]?days(d,D8(when[t.no])):0;let b=L;for(let i=L;i>=a;i--)if(load(day(i))<load(day(b)))b=i;putIn(out,day(b),k);});
+    const load=x=>(out[x]||[]).reduce((s,k)=>s+(isGate(k)?3:1),0);[...g.checks,...g.drills].forEach(k=>{const t=byId[k].topic,a=!t?Math.floor(L/2):when[t.no]?days(d,D8(when[t.no])):0;let b=L;for(let i=L;i>=a;i--)if(load(day(i))<load(day(b)))b=i;putIn(out,day(b),k);});
     d=plus(end,1);});}
 let PL={days:{},at:{},was:{}};
-function schedule(){const o={};if(S.plan)for(const d in S.plan.days)o[d]=[...S.plan.days[d]];else{layTopics(D8(S.start),()=>true,o);layDSA(D8(S.start),()=>true,o);}
-  const have=new Set(Object.values(o).flat()),last=Object.keys(o).sort().at(-1)||S.start;ALL.forEach(k=>{if(!have.has(k))putIn(o,last,k);});
+/* topics added after someone moved their plan get dates from today on, like any other unfinished work */
+function addNew(){if(!S.plan)return;const have=new Set(Object.values(S.plan.days).flat()),add=new Set(ALL.filter(k=>!have.has(k)));if(!add.size)return;
+  const t=today(),from=t<D8(S.start)?D8(S.start):t,keep=k=>add.has(k);layTopics(from,keep,S.plan.days);layDSA(from,keep,S.plan.days);save();}
+function schedule(){addNew();const o={};if(S.plan)for(const d in S.plan.days)o[d]=[...S.plan.days[d]];else{layTopics(D8(S.start),()=>true,o);layDSA(D8(S.start),()=>true,o);}
   /* bookmarked problems come back on a weekend, at least 7 days after you solved them, three a day at most */
   DSA.forEach(p=>{const s=dk(p.slug);if(s.rev&&s.rd)putIn(o,s.rd,"r:"+p.slug);});
   DSA.filter(p=>{const s=dk(p.slug);return s.done&&s.flag&&!s.rev;}).sort((a,b)=>dueDate(a)-dueDate(b)).forEach(p=>{let x=dueDate(p);if(x<today())x=today();while(!isWE(x)||(o[iso(x)]||[]).filter(k=>k.startsWith("r:")).length>=3)x=plus(x,1);putIn(o,iso(x),"r:"+p.slug);});
@@ -1237,7 +1503,7 @@ function moveOn(topics){const t=iso(today()),o=PL.days,out={},was={...PL.was},wo
 S=load();
 /* activity is worked out from the items themselves, so un-ticking always corrects it */
 function activity(){const m={};const add=k=>{const d=isDone(k)?doneOn(k):k[1]!==":"&&shaky(k)?tk(k).shaky:"";if(d)m[d]=(m[d]||0)+1;};
-  ITEMS.forEach(x=>add(x.id));DSA.forEach(p=>{add("p:"+p.slug);add("r:"+p.slug);});WEEKS.forEach((_,i)=>add("g"+(i+1)));return m;}
+  ITEMS.forEach(x=>add(x.id));DSA.forEach(p=>{add("p:"+p.slug);add("r:"+p.slug);});GATES.forEach(add);return m;}
 function streak(a){let d=today(),n=0;if(!a[iso(d)])d=plus(d,-1);while(a[iso(d)]){n++;d=plus(d,-1);}return n;}
 function best(a){let b=0;Object.keys(a).forEach(k=>{if(a[iso(plus(D8(k),-1))])return;let n=0,d=D8(k);while(a[iso(d)]){n++;d=plus(d,1);}b=Math.max(b,n);});return b;}
 /* items the plan expects by the START of day d, counted from week 1 */
@@ -1256,14 +1522,14 @@ function switchTo(id){const p=person(id);if(!p||p===ME)return;save();ME=p;KEY=p[
   S=load();snap=null;clearTimeout(toastT);UI.just=null;UI.zoom="near";UI.seenCal.clear();UI.seenDay.clear();go(UI.tab==="day"?"cal":UI.tab);toast(`Showing ${p[1]}'s tracker.`);}
 function hideToast(){const t=$("#toast");if(t.matches(":hover")||t.contains(document.activeElement)){toastT=setTimeout(hideToast,2000);return;}t.classList.remove("on");}
 const slugOf=k=>k.slice(2);
-function nameOf(k){return k[1]===":"?bySlug[k.slice(2)].title:k[0]==="g"?`Week ${k.slice(1)} build`:{point:"Point",proof:"Check",check:"Question",drill:"Question",deep:"Extra task"}[byId[k].kind];}
+function nameOf(k){return k[1]===":"?bySlug[k.slice(2)].title:k[0]==="g"?`Week ${weekOf(k)} build`:{point:"Point",proof:"Check",check:"Question",drill:"Question",deep:"Extra task"}[byId[k].kind];}
 /* run a change, then notice what it opened or finished */
 function change(k,msg,fn){const t=byId[k]?.topic,pr=t&&proven(t),d=PL.at[k],was=d&&level(d);UI.sticky.add(k[1]===":"?k.slice(2):k);UI.it.delete("c-"+k);
   act(()=>d&&was<1&&level(d)===1?`${d===iso(today())?"Today":dated(d)} is full. Well done.`:t&&!pr&&proven(t)?`Topic finished: ${t.title}.`:msg,fn);UI.just=null;}
 function tick(k,v){let msg;const x=byId[k];
   if(!v)msg=`${nameOf(k)} set back to not done.`;
   else if(k[1]===":")msg=k[0]==="p"?dk(slugOf(k)).flag?`${nameOf(k)} solved. It comes back on a weekend, in a week or so.`:`${nameOf(k)} solved. Needed help? Bookmark it, and it comes back.`:`${nameOf(k)} re-solved from memory.`;
-  else if(k[0]==="g")msg=`Week ${k.slice(1)} build done.`;
+  else if(k[0]==="g")msg=`Week ${weekOf(k)} build done.`;
   else if(x.kind==="point"){const n=x.topic.points.filter(p=>p!==k&&!isDone(p)).length;msg=n?`Done. ${plural(n,"point")} left in ${x.topic.title}.`:`Every point in ${x.topic.title} is done.`;}
   else msg={proof:"Check done.",deep:"Extra done. It counts toward your streak."}[x.kind]||"Question answered.";
   UI.just=v?k:null;change(k,msg,()=>setDone(k,v));}
@@ -1273,7 +1539,7 @@ function flag(box,id){const on=!(S[box][id]||{}).flag;UI.sticky.add(id);act(on?b
 /* ---------- ask AI: a ready question for anything in the plan ---------- */
 const AIS={claude:["Claude",q=>"https://claude.ai/new?q="+encodeURIComponent(q)],chatgpt:["ChatGPT",q=>"https://chatgpt.com/?q="+encodeURIComponent(q)],gemini:["Gemini",()=>"https://gemini.google.com/app"],copy:["Copy only",null]};
 const HOW="I learn by reading, not from videos. Use short paragraphs and plain English, and explain each technical word the first time you use it. Go one part at a time, then stop and wait: I will ask follow-ups like \"what is this?\". When I say \"test me\", ask me 3 questions, one at a time, and tell me what I missed.";
-const plain=t=>t.replace(/[`«»]/g,"");
+const plain=t=>t.replace(/[`«»]|\*\*/g,"");
 function askText(k,term){
   if(k[1]===":"){const p=bySlug[k.slice(2)],name=`the LeetCode problem "${p.title}" (pattern: ${p.group}, technique: ${p.tech})`;
     return k[0]==="r"?`I am solving ${name} again from memory, in Java. Do not show me the solution. Give me one small hint at a time, only when I ask. When I paste my code, tell me if it is right and what its time and space complexity are.`
@@ -1282,8 +1548,8 @@ function askText(k,term){
   if(term)return `What is ${term}? I came across it${about}. Explain it in 3 or 4 plain sentences, show one tiny example, and say why it matters here.\n\n${HOW}`;
   if(x.kind==="proof")return `Review my attempt at this task: ${plain(x.text)}\n\nDo not write it for me. Tell me what is right, what would break, and what an interviewer would question. Then ask me 2 questions about why I did it this way.\n\nMy attempt:\n`;
   if(x.kind==="check"||x.kind==="drill")return `Be my interviewer for a software developer job. Ask me this question: "${x.text}"\n\nWait for my answer. Then tell me what was good and what was missing, show a strong 60-second answer in plain English, and ask one follow-up.`;
-  const code=["Career","Mock","Project","Core"].includes(x.tag)?"then a concrete example":"then a small code example with a comment on each important line",need=x.kind==="point"?x.why:x.learn.slice(0,-1).join("\n");
-  return `Teach me this from the start: ${plain(x.text)}${x.topic?` (topic: ${x.topic.title})`:""}.\n\nWhat I need to understand:\n${plain(need)}\n\nStart with what it is and why it exists, ${code}, then one mistake people often make.\n\n${HOW}`;}
+  const code=["Career","Mock","Project","Core"].includes(x.tag)?"then a concrete example":"then a small code example with a comment on each important line",need=x.more?x.more[0].map(l=>"- "+l).join("\n"):x.kind==="point"?x.why:x.learn.slice(0,-1).join("\n");
+  return `Teach me this from the start: ${plain(x.text)}${x.topic?` (topic: ${x.topic.title})`:""}.\n\nWhat I need to understand:\n${plain(need)}\n\n${x.more?`A real-life example I already have: ${plain(x.more[1])}\n\n`:""}Start with what it is and why it exists, ${code}, then one mistake people often make.\n\n${HOW}`;}
 function copyText(t){let ok=false;const put=e=>{e.clipboardData.setData("text/plain",t);e.preventDefault();ok=true;};
   document.addEventListener("copy",put);try{document.execCommand("copy");}catch(e){}document.removeEventListener("copy",put);
   return navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>ok):Promise.resolve(ok);}
@@ -1291,7 +1557,7 @@ function ask(k,term){const q=askText(k,term),[name,url]=AIS[S.ai];const copied=c
   copied.then(ok=>toast(url?ok?`${name} opened, and the question is copied. If its box is empty, paste.`:`${name} opened with your question.`:ok?"Question copied. Paste it into your AI.":"This browser blocked copying. Choose Claude or ChatGPT in Settings."));}
 const askBtn=(k,label="Ask AI")=>`<button class="ref ask" data-ask="${esc(k)}">${I("chat")}${label}</button>`;
 /* `code` and «jargon» in an explanation can be tapped to ask what they are */
-const terms=(t,k)=>esc(t).replace(/`([^`]+)`/g,(_,w)=>`<button class="term" data-ask="${k}" data-term="${w}" title="Ask AI: what is ${w}?">${w}</button>`).replace(/«([^»]+)»/g,(_,w)=>`<button class="term word" data-ask="${k}" data-term="${w}" title="Ask AI: what is ${w}?">${w}</button>`);
+const terms=(t,k)=>esc(t).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,(_,w)=>`<button class="term" data-ask="${k}" data-term="${w}" title="Ask AI: what is ${w}?">${w}</button>`).replace(/«([^»]+)»/g,(_,w)=>`<button class="term word" data-ask="${k}" data-term="${w}" title="Ask AI: what is ${w}?">${w}</button>`);
 const site=u=>new URL(u).hostname.replace(/^(www|docs|developer)\./,"");
 
 /* ---------- pieces ---------- */
@@ -1324,7 +1590,7 @@ function dsaItem(k,o={}){const p=bySlug[k.slice(2)],redo=k[0]==="r",s=dk(p.slug)
    <div class="acts"><a class="ref" href="${lc(p)}" target="_blank" rel="noopener">${I("code")}Solve on LeetCode</a><a class="ref" href="${esc(yt("NeetCode "+p.title))}" target="_blank" rel="noopener">${I("play")}Video</a>${askBtn(k,redo?"Ask for a hint":"Ask AI")}${redo?"":reBtn(p)}${flagBtn("dsa",p.slug,!!s.flag)}</div>
    <textarea rows="1" data-note="${p.slug}" placeholder="Add a note" aria-label="Note for ${esc(p.title)}">\n${esc(s.note)}</textarea>`});}
 const meter=(n,t)=>`<div class="meter"><i style="width:${t?100*n/t:0}%"></i></div>`;
-const gateRow=n=>`<label class="gate ${just("g"+n)}">${box("g"+n)}<span><b>${isDone("g"+n)?`Week ${n} build done`:`Build for week ${n}`}</b>${rich(WEEKS[n-1].gate)}</span></label>`;
+const gateRow=k=>{const n=weekOf(k);return`<label class="gate ${just(k)}">${box(k)}<span><b>${isDone(k)?`Week ${n} build done`:`Build for week ${n}`}</b>${rich(WEEKS[n-1].gate)}</span></label>`;};
 
 /* ---------- calendar ---------- */
 const longDay=d=>d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}), wday=d=>d.toLocaleDateString("en-GB",{weekday:"short"}), dated=s=>`${wday(D8(s))} ${short(D8(s))}`;
@@ -1333,13 +1599,13 @@ const range=(a,b)=>+a===+b?short(a):a.getMonth()===b.getMonth()?`${a.getDate()} 
 function water(seen,d){const to=level(d),from=seen.has(d)?seen.get(d):d===iso(today())?0:to;seen.set(d,to);
   return to||from?`<i class="water ${from!==to?"pour":""} ${to?"":"dry"}" style="--to:${to};--from:${from}"></i>`:"";}
 /* what a day holds, in a few words */
-function gist(d){const l=PL.days[d]||[],ts=[...new Set(l.map(k=>byId[k]?.topic).filter(Boolean))].map(t=>t.title),p=l.filter(k=>k[1]===":").length,g=l.some(k=>/^g\d/.test(k));
+function gist(d){const l=PL.days[d]||[],ts=[...new Set(l.map(k=>byId[k]?.topic).filter(Boolean))].map(t=>t.title),p=l.filter(k=>k[1]===":").length,g=l.some(isGate);
   return[...ts,g&&"This week's build",p&&plural(p,"problem")].filter(Boolean).join(", ")||(l.length?"Interview questions":"Nothing planned");}
 /* rows of Monday to Sunday. Rows that belong to the same plan week share one heading */
 function calWeeks(){const t=today(),f=D8(PL.first),l=D8(PL.last),rows=[];for(let m=monday(f);m<=l;m=plus(m,7))rows.push(m);const tm=monday(t);
   if(tm<rows[0])rows.unshift(tm);else if(tm>rows.at(-1))rows.push(tm);
   const out=[];rows.forEach(m=>{const ds=[...Array(7)].map((_,i)=>plus(m,i)),c={};
-    ds.forEach(d=>(PL.days[iso(d)]||[]).forEach(k=>{const w=byId[k]?.w||(/^g\d/.test(k)?+k.slice(1):0);if(w)c[w]=(c[w]||0)+1;}));
+    ds.forEach(d=>(PL.days[iso(d)]||[]).forEach(k=>{const w=weekOf(k);if(w)c[w]=(c[w]||0)+1;}));
     const any=ds.some(d=>sizeOf(iso(d))),w=+Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||(any?"p":m<f?"before":"after"),show=ds.map(d=>sizeOf(iso(d))||d>=f&&d<=l||+d===+t?d:null),p=out.at(-1);
     if(p&&p.w===w)p.rows.push(show);else out.push({w,rows:[show]});});
   return out.map(g=>{const all=g.rows.flat().filter(Boolean),ks=all.flatMap(d=>PL.days[iso(d)]||[]);return{...g,from:all[0],to:all.at(-1),n:all.reduce((s,d)=>s+sizeOf(iso(d)),0),done:ks.filter(isDone).length,
@@ -1361,7 +1627,7 @@ function renderDay(){const d=UI.day,D=D8(d),t=iso(today()),is=d===t,ks=PL.days[d
   /* what came back: shaky points first, then what earlier days still hold. Anything you tick here stays until you leave the page */
   const keep=(name,all,max)=>{const was=(UI[name]||[]).filter(k=>PL.at[k]!==d),open=all.filter(k=>!was.includes(k)),room=max-was.filter(k=>all.includes(k)).length;return UI[name]=[...was,...open.slice(0,Math.max(0,room))];};
   const left=is?leftover():[],once=is?keep("once",ITEMS.filter(i=>shaky(i.id)&&tk(i.id).shaky<t&&PL.at[i.id]!==d).map(i=>i.id),3):[],late=is?keep("late",left,5):[];
-  const by=f=>ks.filter(f),tops=[...new Set(ks.map(k=>byId[k]?.topic).filter(Boolean))].sort((a,b)=>TOPICS.indexOf(a)-TOPICS.indexOf(b)),ps=by(k=>k.startsWith("p:")),re=by(k=>k.startsWith("r:")),dr=by(k=>byId[k]?.kind==="drill"),gt=by(k=>/^g\d/.test(k));
+  const by=f=>ks.filter(f),tops=[...new Set(ks.map(k=>byId[k]?.topic).filter(Boolean))].sort((a,b)=>TOPICS.indexOf(a)-TOPICS.indexOf(b)),ps=by(k=>k.startsWith("p:")),re=by(k=>k.startsWith("r:")),dr=by(k=>byId[k]?.kind==="drill"),gt=by(isGate);
   const pats=[...new Set(ps.map(k=>bySlug[k.slice(2)].group))];
   const secs=[
    once.length&&["Once more","You marked these shaky. Go over them first, while they're still fresh.",once,{from:true}],
@@ -1370,9 +1636,9 @@ function renderDay(){const d=UI.day,D=D8(d),t=iso(today()),is=d===t,ks=PL.days[d
    ps.length&&[`${plural(ps.length,"problem")}: ${esc(pats.join(", "))}`,`${pats.map(g=>esc(PATTERN[g]).replace(/`([^`]+)`/g,"<code>$1</code>")).join(" ")} About 30 minutes each.`,ps],
    re.length&&["Solve again","You bookmarked these a week or more ago. Try them without your notes.",re],
    dr.length&&["Interview questions","Say each answer out loud in about a minute. Some go back to earlier weeks on purpose.",dr]].filter(Boolean);
-  const first=secs.flatMap(s=>s[2]).find(k=>!/^g\d/.test(k)&&!worked(k));UI.auto=first?"c-"+first:null;
-  const shown=new Set([...ks,...once,...late]),extra=is?[...ITEMS.map(i=>i.id),...DSA.flatMap(p=>["p:"+p.slug,"r:"+p.slug]),...WEEKS.map((_,i)=>"g"+(i+1))].filter(k=>isDone(k)&&doneOn(k)===t&&!shown.has(k)):[];
-  const moved=(PL.was[d]||0)-ks.length,wk=ks.map(k=>byId[k]?.w||(/^g\d/.test(k)?+k.slice(1):0)).find(Boolean),next=Object.keys(PL.days).filter(k=>k>d&&PL.days[k].length).sort()[0];
+  const first=secs.flatMap(s=>s[2]).find(k=>!isGate(k)&&!worked(k));UI.auto=first?"c-"+first:null;
+  const shown=new Set([...ks,...once,...late]),extra=is?[...ITEMS.map(i=>i.id),...DSA.flatMap(p=>["p:"+p.slug,"r:"+p.slug]),...GATES].filter(k=>isDone(k)&&doneOn(k)===t&&!shown.has(k)):[];
+  const moved=(PL.was[d]||0)-ks.length,wk=ks.map(weekOf).find(Boolean),next=Object.keys(PL.days).filter(k=>k>d&&PL.days[k].length).sort()[0];
   const nav=(o,l,c)=>`<button class="ghost step ${c}" data-day="${iso(plus(D,o))}" aria-label="${l}: ${longDay(plus(D,o))}" title="${dated(iso(plus(D,o)))}">${I("chev")}</button>`;
   return`<div class="crumb"><button class="ghost back" data-tab="cal">${I("chev")}Calendar</button><span>${nav(-1,"Day before","prev")}${nav(1,"Day after","next")}</span></div>
   <div class="head top"><div><h1>${longDay(D)}</h1><p class="sub">${away(d)}${wk?`, week ${wk}`:""}</p><p class="dayline" aria-live="polite">${!n?"Nothing planned for this day.":full?"All done. This day is full.":`${x} of ${n} done${sh?`, ${sh} shaky`:""}`}</p>${is||!n?startNote():""}</div>${n?`<div class="glass jar" aria-hidden="true">${water(UI.seenDay,d)}<b>${Math.round(level(d)*100)}%</b></div>`:""}</div>
@@ -1387,9 +1653,9 @@ function renderDay(){const d=UI.day,D=D8(d),t=iso(today()),is=d===t,ks=PL.days[d
 /* ---------- all topics: for looking things up. Every line shows its date ---------- */
 function renderTopics(){const cur=calWeeks().find(g=>g.from<=today()&&g.to>=today()),now=typeof cur?.w==="number"?cur.w:0;
   return`<div class="head"><h1>All topics</h1><p class="sub">The whole plan by subject, to look things up. What to do each day is on the calendar.</p></div>
-  ${WEEKS.map((w,i)=>{const n=i+1,ks=CORE.filter(x=>x.w===n).map(x=>x.id).concat("g"+n),ds=ks.map(k=>PL.at[k]).filter(Boolean).sort(),q=CORE.filter(x=>x.kind==="drill"&&x.w===n);
+  ${WEEKS.map((w,i)=>{const n=i+1,ks=CORE.filter(x=>x.w===n).map(x=>x.id).concat(GATES[i]),ds=ks.map(k=>PL.at[k]).filter(Boolean).sort(),q=CORE.filter(x=>x.kind==="drill"&&x.w===n);
    return fold("w"+n,n===now,"week",`<span><b>${n}. ${esc(w.t)}</b><span class="sub">${range(D8(ds[0]),D8(ds.at(-1)))}${n===now?", this week":""}</span></span><span class="st">${ks.filter(isDone).length} of ${ks.length}</span>`,
-    `${topicsOf(n).map(topicCard).join("")}${fold("q"+n,false,"topic",`<b>More interview questions</b><span class="st">${q.filter(x=>isDone(x.id)).length} of ${q.length}</span>`,q.map(x=>itemRow(x,{date:true})).join(""))}${gateRow(n)}`);}).join("")}
+    `${topicsOf(n).map(topicCard).join("")}${fold("q"+n,false,"topic",`<b>More interview questions</b><span class="st">${q.filter(x=>isDone(x.id)).length} of ${q.length}</span>`,q.map(x=>itemRow(x,{date:true})).join(""))}${gateRow(GATES[i])}`);}).join("")}
   <p class="foot">Problems are on the DSA page, grouped by pattern.</p>`;}
 
 /* ---------- climb chart ---------- */
@@ -1429,9 +1695,10 @@ function paceText(){const d=totalDone();if(d>=TOTAL)return"Every item in the pla
 /* ---------- core plan pieces ---------- */
 const shaker=k=>`<button class="shk quiet" data-shk="${k}" aria-pressed="${shaky(k)}" title="${shaky(k)?"Marked shaky. Click to clear":"Can't explain it yet? Mark it shaky and it comes back first tomorrow"}">Shaky</button>`;
 const facts=(k,t)=>`<ul>${t.split(/(?<=[.?!]”?)\s+(?=[A-Z`«“])/).map(x=>`<li>${terms(x,k)}</li>`).join("")}</ul>`;
+const list=(k,l,tag="ul")=>`<${tag}>${l.map(x=>`<li>${terms(x,k)}</li>`).join("")}</${tag}>`;
 const pointRow=(k,o={})=>{const x=byId[k];return row(k,{cls:"pt",title:rich(x.text),label:plain(x.text),side:shaky(k)?`<b>Shaky</b>${o.from?sideOf(k,o):""}`:sideOf(k,o,"Learn"),
-  body:`<h3>Why learn this</h3><p>${rich(x.need)}</p><h3>What to learn</h3>${facts(k,x.why)}<div class="acts">${x.read?`<a class="ref top" href="${esc(x.read)}" target="_blank" rel="noopener">${I("book")}Read<small>${esc(site(x.read))}</small></a>`:""}${askBtn(k)}${shaker(k)}</div>${fromLine(k,o)}${stamp(k)}`});};
-const anyRow=(k,o={})=>k[1]===":"?dsaItem(k,o):/^g\d/.test(k)?gateRow(+k.slice(1)):byId[k].kind==="point"?pointRow(k,o):itemRow(byId[k],o);
+  body:`<h3>Why learn this</h3><p>${rich(x.need)}</p><h3>What to learn</h3>${x.more?list(k,x.more[0]):facts(k,x.why)}${x.more?`<h3>In real life</h3><p>${terms(x.more[1],k)}</p><h3>How to learn it</h3>${list(k,x.more[2],"ol")}`:""}${x.read||x.more?"<h3>Where to learn it</h3>":""}<div class="acts">${x.read?`<a class="ref top" href="${esc(x.read)}" target="_blank" rel="noopener">${I("book")}Read<small>${esc(site(x.read))}</small></a>`:""}${(x.more?.[3]||[]).map(([l,u])=>`<a class="ref" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}${askBtn(k)}${shaker(k)}</div>${fromLine(k,o)}${stamp(k)}`});};
+const anyRow=(k,o={})=>k[1]===":"?dsaItem(k,o):isGate(k)?gateRow(k):byId[k].kind==="point"?pointRow(k,o):itemRow(byId[k],o);
 const stateOf=t=>`<span class="st">${proven(t)?"Finished":`${solid(t)} of ${t.points.length} learned${t.points.some(shaky)?`, ${t.points.filter(shaky).length} shaky`:""}`}</span>`;
 /* a fold remembers being opened or closed for as long as you stay on the page */
 const fold=(key,open,cls,head,body)=>{if(!UI.tp.has(key))UI.tp.set(key,open);return `<details class="fold ${cls}" data-keep="${key}" ${UI.tp.get(key)?"open":""}><summary>${head}</summary><div class="fb">${body}</div></details>`;};
@@ -1465,7 +1732,7 @@ function renderProgress(){const a=activity(),st=streak(a),n=l=>l.filter(x=>isDon
   return `<div class="head"><h1>${totalDone()} of ${TOTAL} done</h1><p class="sub">${esc(paceText())}</p></div>
   <section><div class="chead"><h2>Your climb</h2><div role="group" aria-label="Chart range"><button data-zoom="near" class="chip ${UI.zoom==="near"?"on":""}" aria-pressed="${UI.zoom==="near"}">Now</button><button data-zoom="all" class="chip ${UI.zoom==="all"?"on":""}" aria-pressed="${UI.zoom==="all"}">Whole plan</button></div></div><div id="chart"></div></section>
   <section class="sec"><h2>${st?`${plural(st,"day")} in a row`:"Start a streak today"}</h2><p class="sub">${plural(act7,"thing")} done in the last 7 days. Your best run is ${plural(best(a),"day")}.</p></section>
-  <section class="sec"><h2>By type</h2>${bars([["Topics finished",TOPICS.filter(proven).length,TOPICS.length],row("Points learned","point"),row("Done yourself","proof"),row("Interview questions","check","drill"),["Weekly builds",WEEKS.filter((_,i)=>isDone("g"+(i+1))).length,12],["Problems solved",DSA.filter(p=>dk(p.slug).done).length,DSA.length],["Problems re-solved",DSA.filter(p=>dk(p.slug).rev).length,DSA.length],["Optional deeper tasks",n(DEEP),DEEP.length]])}</section>
+  <section class="sec"><h2>By type</h2>${bars([["Topics finished",TOPICS.filter(proven).length,TOPICS.length],row("Points learned","point"),row("Done yourself","proof"),row("Interview questions","check","drill"),["Weekly builds",GATES.filter(isDone).length,GATES.length],["Problems solved",DSA.filter(p=>dk(p.slug).done).length,DSA.length],["Problems re-solved",DSA.filter(p=>dk(p.slug).rev).length,DSA.length],["Optional deeper tasks",n(DEEP),DEEP.length]])}</section>
   ${logs.length?`<section class="sec logs"><h2>What you wrote down</h2>${logs.map(d=>`<p><b>${short(D8(d))}</b>${esc(S.log[d])}</p>`).join("")}</section>`:""}
   <div class="sec">${fold("bw",false,"",`<b>Week by week</b>`,`<table><tr><th>Week</th><th class="n">Done</th><th class="n">Planned</th></tr>${calWeeks().filter(g=>g.n).map(g=>`<tr><td>${g.name||esc(g.title)} <span class="muted small">${range(g.from,g.to)}</span></td><td class="n">${g.done}</td><td class="n">${g.n}</td></tr>`).join("")}</table>`)}
   ${fold("bs",false,"",`<b>By skill</b>`,bars([...new Set(TOPICS.map(t=>t.area))].map(x=>{const l=TOPICS.filter(t=>t.area===x);return[names[x]||x,l.reduce((s,t)=>s+solid(t),0),l.reduce((s,t)=>s+t.points.length,0)];})))}
@@ -1496,7 +1763,7 @@ function renderApps(){const F=[["co","Company","text"],["role","Role","text"],["
 function renderGuide(){return `<div class="head"><h1>How to use</h1></div><div class="prose"><h2>The calendar</h2><p>Each box is one day of your plan. Today has a blue border. Click a box to open that day.</p>
  <ul><li><b>Water:</b> every tick pours a little into that day's box. A full box is a finished day.</li><li><b>Weekdays:</b> a few small topics and up to ${S.perDay} problems. Change the number of problems in Settings.</li><li><b>Saturdays:</b> finish the week's topics.</li><li><b>Sundays:</b> build one small project that uses what you learned.</li><li><b>Other days:</b> you can open any day to look ahead, start early or catch up.</li></ul>
  <h2>If you miss a day</h2><p>Nothing is lost. Today's page has a “Left from earlier days” list at the bottom. Finish an item there and the day it came from fills up. If the list gets long, click “Move my plan forward”, and everything unfinished gets a new date from today on.</p>
- <h2>How to learn one point</h2><ol><li><b>Read</b> the linked page for about 5 minutes. You don't need to finish it.</li><li><b>Ask AI.</b> The button opens your AI with a full question ready. Keep asking “what is this?” until nothing is fuzzy. You can also tap any word with a dashed underline.</li><li><b>Say “test me”.</b> It asks 3 questions. Pass them and tick the point. If you don't, mark it <b>Shaky</b>. It fills the box halfway and comes back at the top of tomorrow's page.</li></ol>
+ <h2>How to learn one point</h2><ol><li><b>Open the line.</b> It says why it matters and what to learn. Spring Boot lines also have a real-life example and steps to follow.</li><li><b>Read</b> the linked page for about 5 minutes. You don't need to finish it.</li><li><b>Ask AI.</b> The button opens your AI with a full question ready. Keep asking “what is this?” until nothing is fuzzy. You can also tap any word with a dashed underline.</li><li><b>Say “test me”.</b> It asks 3 questions. Pass them and tick the point. If you don't, mark it <b>Shaky</b>. It fills the box halfway and comes back at the top of tomorrow's page.</li></ol>
  <h2>The labels on each line</h2><ul><li><b>Learn:</b> read and ask until you could explain it to a friend.</li><li><b>Do it yourself:</b> write something small on your own, then use “Get my work checked”. It's short but it matters. Reading a good explanation feels like knowing it, and some interviews still don't allow AI.</li><li><b>Say it aloud:</b> an interview question. Answer in about a minute, without notes.</li><li><b>Easy, Medium, Hard:</b> a LeetCode problem. Allow about 30 minutes.</li></ul>
  <h2>Other pages</h2><ul><li><b>DSA:</b> all ${DSA.length} problems by pattern, with your notes. Bookmark one you needed help with and it comes back on a weekend, a week or more later.</li><li><b>Revisit:</b> everything shaky or bookmarked.</li><li><b>Progress:</b> how far you've come compared with the plan, and the notes you wrote.</li><li><b>All topics:</b> the whole plan by subject, with dates and optional deeper tasks.</li></ul>
  <p>Ticked something by mistake? Click Undo, or untick it.</p>
